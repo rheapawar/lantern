@@ -131,7 +131,11 @@ class Api(StoreMixin, unittest.TestCase):
         self.assertEqual(len(api.store.events), 1)
 
     def test_live_demo_is_stubbed(self):
-        r = self.c.post("/referrals", json={"patient_id": "p", "note": "n"}, headers=H("lead-rivera"))
+        # until the referral routes are built (then replaced by real tests). reason is required; note >= 20 chars
+        self.assertEqual(self.c.post("/referrals", json={"patient_id": "p", "note": "n"},
+                                     headers=H("pcp-nguyen")).status_code, 422)
+        r = self.c.post("/referrals", json={"patient_id": "p", "note": "Exertional chest tightness for 3 weeks.",
+                                            "reason": "chest_pain"}, headers=H("pcp-nguyen"))
         self.assertEqual(r.status_code, 501)
 
 

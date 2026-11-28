@@ -22,7 +22,8 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from lantern.api import auth
 from lantern.api.auth import current_user
-from lantern.api.models import (API_VERSION, AssignIn, CardView, Comment, CommentIn, EventIn, Job, QueueRow,
+from lantern.api.models import (API_VERSION, AssignIn, CardView, Comment, CommentIn, DemoPatient, EventIn, Job,
+                                PcpReferral, QueueRow,
                                 ReferralIn, Sent, SendIn, Suggestion, SuggestionIn, Tag, TagIn, TagSuggestion,
                                 User, UserRef)
 from lantern.api.store import InMemoryStore, now
@@ -356,11 +357,28 @@ def event(body: EventIn, user: User = Depends(current_user)):
     store.log_event(user.id, body.model_dump())
 
 
+# --- referrals: the thin PCP side (stands in for the EHR sending a referral order) ---------------------
+# Static paths are declared before /referrals/{job_id} so they aren't read as a job id.
+
+@app.get("/referrals/patients", response_model=list[DemoPatient])
+def demo_patients(user: User = Depends(current_user)):
+    """PCPs (and triage leads): the synthetic patients a referral can be written for."""
+    todo("demo patients")
+
+
+@app.get("/referrals/mine", response_model=list[PcpReferral])
+def my_referrals(user: User = Depends(current_user)):
+    """PCPs: the referrals they submitted - where each is, and the specialist's reply once sent."""
+    todo("my referrals")
+
+
 @app.post("/referrals", response_model=Job, status_code=202)
 def new_referral(body: ReferralIn, user: User = Depends(current_user)):
-    todo("live demo")
+    """PCPs only. Queues a background job: retriever -> red-flag floor -> LLM -> verifier -> card in the queue."""
+    todo("submit referral")
 
 
 @app.get("/referrals/{job_id}", response_model=Job)
 def referral_job(job_id: str, user: User = Depends(current_user)):
-    todo("live demo")
+    """The PCP who submitted it (or a triage lead): queued / running / done (with the case id) / failed."""
+    todo("job status")
