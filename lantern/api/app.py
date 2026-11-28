@@ -223,15 +223,40 @@ def get_card(case_id: str, user: User = Depends(current_user)):
 
 @app.put("/cards/{case_id}/specialist", response_model=CardView)
 def save_input(case_id: str, body: SpecialistInput, user: User = Depends(current_user)):
-    """Owner only, not after sending. Ids must be on this card."""
-    todo("save specialist input")
+    """Owner only, not after sending. Ids must be on this card. A draft may lack the urgency note; send checks it."""
+    rec = record(case_id)
+    forbid_unless(relation(rec, user) == "owner", "only the owner edits the card; tagged specialists can suggest")
+    not_locked(rec, "editing")
+    check_ids(rec.card, body.model_dump())
+    store.save_input(case_id, body)
+    return view(rec, user)
 
 
 @app.post("/cards/{case_id}/send", response_model=CardView)
 def send(case_id: str, body: SendIn, user: User = Depends(current_user)):
-    """Owner only. Needs confirmed urgency; econsult_answer needs plan text; redirect_to must be a fit choice.
+    """Owner only. Needs confirmed urgency (and an urgency note if it is below the red-flag floor);
+    econsult_answer needs plan text; redirect_to must be a fit choice.
     request_info keeps the card editable; the other outcomes lock it."""
-    todo("send")
+    rec = record(case_id)
+    forbid_unless(relation(rec, user) == "owner", "only the owner can send the card")
+    not_locked(rec, "sending")
+    si, floor = rec.specialist, rec.card.urgency.floor
+    problems = []
+    if si.urgency_confirmed is None:
+        problems.append("confirm the urgency before sending")
+    elif TIER_RANK[si.urgency_confirmed] > TIER_RANK[floor] and not si.urgency_note.strip():
+        problems.append(f"urgency '{si.urgency_confirmed}' is below the red-flag floor '{floor}': "
+                        "add an urgency note saying why")
+    if body.outcome == "econsult_answer" and not si.interim_plan_text.strip():
+        problems.append("an eConsult answer needs the plan text")
+    if body.outcome == "redirect" and body.redirect_to not in rec.card.fit.choices:
+        problems.append(f"redirect_to '{body.redirect_to}' is not one of this card's fit choices")
+    if problems:
+        raise HTTPException(422, "; ".join(problems))
+    store.send(case_id, {"outcome": body.outcome, "by": user.id, "at": now(), "redirect_to": body.redirect_to,
+                         "question": body.question, "message": body.message,
+                         "specialist": si.model_copy(deep=True)})
+    return view(rec, user)
 
 
 # --- allocation and tagging --------------------------------------------------------------------------

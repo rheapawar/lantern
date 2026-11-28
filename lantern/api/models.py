@@ -97,6 +97,7 @@ class InputPatch(_M):
     interim_plan_text: Optional[str] = None
     chosen_fit: Optional[str] = None
     urgency_confirmed: Optional[Tier] = None
+    urgency_note: Optional[str] = None
 
 
 class SuggestionIn(_M):

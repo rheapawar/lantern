@@ -99,7 +99,9 @@ class Api(unittest.TestCase):
 
     def test_request_info_keeps_card_open(self):
         h = H("dr-okafor")
-        self.c.put("/cards/x2/specialist", json={"urgency_confirmed": "routine"}, headers=h)
+        # routine is below this card's red-flag floor (urgent), so the urgency note is required to send
+        self.c.put("/cards/x2/specialist", json={"urgency_confirmed": "routine",
+                                                 "urgency_note": "Symptoms resolved; PCP to confirm"}, headers=h)
         v = self.c.post("/cards/x2/send", json={"outcome": "request_info", "question": "Any prior ECG?"},
                         headers=h).json()
         self.assertEqual(v["state"], "waiting_on_pcp")
@@ -334,6 +336,59 @@ class CommentsAndSuggestions(unittest.TestCase):
             "suggestions"][0]["id"]
         self.send_x2()
         self.assertEqual(self.post(f"/cards/x2/suggestions/{sid}/accept", "dr-okafor").status_code, 409)
+
+
+class EditAndSend(unittest.TestCase):
+    setUpClass = classmethod(Api.setUpClass.__func__)
+    setUp = Api.setUp
+
+    def put(self, uid, **body):
+        return self.c.put("/cards/x2/specialist", json=body, headers=H(uid))
+
+    def send(self, **body):
+        return self.c.post("/cards/x2/send", json=body, headers=H("dr-okafor"))
+
+    def test_edit_rules(self):
+        self.assertEqual(self.put("lead-rivera").status_code, 403)                         # lead can't edit
+        self.assertEqual(self.put("dr-okafor", selected_options=["start_new_drug"]).status_code, 422)
+        self.assertEqual(self.put("dr-okafor", chosen_fit="neurology").status_code, 422)
+        t, o = self.card.tests[0].id, self.card.options[0].id
+        v = self.put("dr-okafor", selected_tests=[t], selected_options=[o], interim_plan_text="x").json()
+        self.assertEqual((v["specialist"]["selected_tests"], v["state"]), ([t], "in_progress"))
+
+    def test_below_floor_needs_a_note(self):
+        self.assertEqual(self.card.urgency.floor, "urgent")
+        self.put("dr-okafor", urgency_confirmed="routine")
+        r = self.send(outcome="book_visit")
+        self.assertEqual(r.status_code, 422)
+        self.assertIn("below the red-flag floor", r.text)
+        self.assertEqual(self.send(outcome="request_info", question="ECG?").status_code, 422)   # every outcome
+        self.put("dr-okafor", urgency_confirmed="routine", urgency_note="Pain resolved on PPI; low risk")
+        v = self.send(outcome="book_visit").json()
+        self.assertEqual((v["state"], v["sent"]["specialist"]["urgency_note"], v["card"]["urgency"]["floor"]),
+                         ("sent", "Pain resolved on PPI; low risk", "urgent"))      # auditable together
+
+    def test_at_or_above_floor_needs_no_note(self):
+        self.put("dr-okafor", urgency_confirmed="emergent")
+        self.assertEqual(self.send(outcome="book_visit").status_code, 200)
+
+    def test_redirect_must_be_a_fit_choice(self):
+        self.put("dr-okafor", urgency_confirmed="urgent")
+        self.assertEqual(self.send(outcome="redirect", redirect_to="neurology").status_code, 422)
+        fit = self.card.fit.choices and next(iter(self.card.fit.choices))
+        v = self.send(outcome="redirect", redirect_to=fit).json()
+        self.assertEqual((v["sent"]["outcome"], v["sent"]["redirect_to"], v["sent"]["by"]["id"]),
+                         ("redirect", fit, "dr-okafor"))
+
+    def test_sent_copy_is_frozen_and_request_info_can_be_resent(self):
+        self.put("dr-okafor", urgency_confirmed="urgent", interim_plan_text="first")
+        self.send(outcome="request_info", question="Prior ECG?")
+        self.put("dr-okafor", urgency_confirmed="urgent", interim_plan_text="after PCP reply")
+        v = self.c.get("/cards/x2", headers=H("dr-okafor")).json()
+        self.assertEqual(v["sent"]["specialist"]["interim_plan_text"], "first")             # frozen copy
+        v = self.send(outcome="econsult_answer").json()
+        self.assertEqual((v["state"], v["sent"]["specialist"]["interim_plan_text"]), ("sent", "after PCP reply"))
+        self.assertEqual(self.send(outcome="book_visit").status_code, 409)                   # locked now
 
 
 if __name__ == "__main__":

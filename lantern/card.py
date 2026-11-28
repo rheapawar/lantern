@@ -20,7 +20,7 @@ from typing import Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
-CONTRACT_VERSION = "0.3"   # 0.3: requested_specialist
+CONTRACT_VERSION = "0.4"   # 0.3: requested_specialist; 0.4: SpecialistInput.urgency_note
 
 Tier = Literal["emergent", "urgent", "soon", "routine"]
 TIER_ORDER = ("emergent", "urgent", "soon", "routine")          # same as pathway tier_order
@@ -150,6 +150,8 @@ class SpecialistInput(_M):
     interim_plan_text: str = ""
     chosen_fit: Optional[str] = None
     urgency_confirmed: Optional[Tier] = None
+    urgency_note: str = Field("", description="why, when urgency_confirmed is below the red-flag floor "
+                                              "(required to send then; kept for re-evaluating decisions)")
 
 
 class Provenance(_M):
