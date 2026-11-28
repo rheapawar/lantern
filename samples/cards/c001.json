@@ -1,0 +1,1143 @@
+{
+  "contract_version": "0.2",
+  "case_id": "c001",
+  "specialty": "cardiology",
+  "status": "verified",
+  "reason_id": "chest_pain",
+  "reason_label": "Chest pain",
+  "referral_date": "2025-01-07",
+  "age": 70,
+  "sex": "female",
+  "note_ref": "ServiceRequest/referral-c001",
+  "note": "This is a 70 year old woman with hypertension on lisinopril and hydrochlorothiazide and type 2 diabetes (last A1c 7.3%). Over the past 3 to 4 weeks she has started getting tightness in her chest when she climbs stairs or walks uphill, and it is coming on more often, now most days. It eases within a few minutes of stopping to rest. She has never had a cardiac workup. Could you see her to evaluate for angina, and is there anything you would like done before the visit?\n",
+  "summary": "70-year-old woman with diabetes and hypertension; new, increasingly frequent exertional chest tightness relieved by rest.",
+  "urgency": {
+    "final": "urgent",
+    "floor": "urgent",
+    "model": "urgent",
+    "set_by": "floor",
+    "reason": "New exertional chest tightness is becoming more frequent and now occurs most days. This warrants same-day clinical assessment for possible acute coronary syndrome rather than waiting for the referral. The note describes relief with rest but does not establish whether symptoms are present now, occur at rest, or start with less exertion than before.",
+    "checklist_flags": [
+      {
+        "id": "cp_new_or_worsening_exertional",
+        "tier": "urgent",
+        "text": "New or worsening chest pain with exertion",
+        "why": [
+          "note: 'tightness in her chest'",
+          "note: 'more often'",
+          "note: 'walks'"
+        ]
+      }
+    ],
+    "model_flags": [
+      "cp_new_or_worsening_exertional"
+    ],
+    "advise_er": false
+  },
+  "chart": [
+    {
+      "id": "age",
+      "text": "Age",
+      "found": true,
+      "items": [
+        {
+          "value": 70,
+          "unit": "years",
+          "date": null,
+          "days_ago": null,
+          "ref": "Patient/f141dc73-62bc-de3c-9fb9-b85b78c4ccb7",
+          "display": null,
+          "from_note": false
+        }
+      ]
+    },
+    {
+      "id": "sex",
+      "text": "Sex",
+      "found": true,
+      "items": [
+        {
+          "value": "female",
+          "unit": null,
+          "date": null,
+          "days_ago": null,
+          "ref": "Patient/f141dc73-62bc-de3c-9fb9-b85b78c4ccb7",
+          "display": null,
+          "from_note": false
+        }
+      ]
+    },
+    {
+      "id": "smoking",
+      "text": "Smoking status",
+      "found": true,
+      "items": [
+        {
+          "value": "Ex-smoker (finding)",
+          "unit": null,
+          "date": "2024-04-20",
+          "days_ago": 262,
+          "ref": "Observation/f141dc73-62bc-de3c-7aad-e817b3e72015",
+          "display": null,
+          "from_note": false
+        }
+      ]
+    },
+    {
+      "id": "family_history",
+      "text": "Family history of early heart disease (from the referral note)",
+      "found": false,
+      "items": [
+        {
+          "value": "see referral note",
+          "unit": null,
+          "date": null,
+          "days_ago": null,
+          "ref": "ServiceRequest/referral-c001",
+          "display": null,
+          "from_note": true
+        }
+      ]
+    },
+    {
+      "id": "hypertension",
+      "text": "High blood pressure",
+      "found": true,
+      "items": [
+        {
+          "value": "Essential hypertension (disorder)",
+          "unit": null,
+          "date": "2023-04-15",
+          "days_ago": 633,
+          "ref": "Condition/f141dc73-62bc-de3c-6e2b-cf9cb1f0d8a4",
+          "display": null,
+          "from_note": false
+        }
+      ]
+    },
+    {
+      "id": "diabetes",
+      "text": "Diabetes",
+      "found": true,
+      "items": [
+        {
+          "value": "Diabetes mellitus type 2 (disorder)",
+          "unit": null,
+          "date": "2022-04-09",
+          "days_ago": 1004,
+          "ref": "Condition/f141dc73-62bc-de3c-e5b8-3619c522f960",
+          "display": null,
+          "from_note": false
+        }
+      ]
+    },
+    {
+      "id": "hyperlipidemia",
+      "text": "High cholesterol",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "heart_failure",
+      "text": "Heart failure",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "atrial_fibrillation",
+      "text": "Atrial fibrillation",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "prior_mi_cad",
+      "text": "Prior heart attack, coronary disease, stent or bypass",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "valve_disease",
+      "text": "Heart valve disease",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "prior_stroke_tia",
+      "text": "Prior stroke, TIA or blood clot",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "vascular_disease",
+      "text": "Vascular disease (prior heart attack, peripheral artery disease)",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "ckd",
+      "text": "Chronic kidney disease",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "copd",
+      "text": "COPD (chronic lung disease)",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "liver_disease",
+      "text": "Liver disease",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "sleep_apnea",
+      "text": "Sleep apnea",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "obesity",
+      "text": "Obesity / BMI",
+      "found": true,
+      "items": [
+        {
+          "value": 29.11,
+          "unit": "kg/m2",
+          "date": "2024-04-20",
+          "days_ago": 262,
+          "ref": "Observation/f141dc73-62bc-de3c-2ba9-f661d8043130",
+          "display": "Body mass index (BMI) [Ratio]",
+          "from_note": false
+        },
+        {
+          "value": 29.11,
+          "unit": "kg/m2",
+          "date": "2023-04-15",
+          "days_ago": 633,
+          "ref": "Observation/f141dc73-62bc-de3c-c404-43f955242bf7",
+          "display": "Body mass index (BMI) [Ratio]",
+          "from_note": false
+        },
+        {
+          "value": 29.11,
+          "unit": "kg/m2",
+          "date": "2022-04-09",
+          "days_ago": 1004,
+          "ref": "Observation/f141dc73-62bc-de3c-a9c3-83a317f231fe",
+          "display": "Body mass index (BMI) [Ratio]",
+          "from_note": false
+        }
+      ]
+    },
+    {
+      "id": "alcohol_use",
+      "text": "Heavy alcohol use",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "bleeding_history",
+      "text": "Prior bleeding",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "thyroid_disease",
+      "text": "Thyroid disease",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "egfr",
+      "text": "Kidney function (eGFR, creatinine)",
+      "found": true,
+      "items": [
+        {
+          "value": 105.91,
+          "unit": "mL/min/{1.73_m2}",
+          "date": "2024-04-20",
+          "days_ago": 262,
+          "ref": "Observation/f141dc73-62bc-de3c-532c-d4e703914a2c",
+          "display": "Glomerular filtration rate [Volume Rate/Area] in Serum or Plasma by Creatinine-based formula (MDRD)/1.73 sq M",
+          "from_note": false
+        },
+        {
+          "value": 159.24,
+          "unit": "mL/min/{1.73_m2}",
+          "date": "2023-04-15",
+          "days_ago": 633,
+          "ref": "Observation/f141dc73-62bc-de3c-1261-2a56e3a2f8e7",
+          "display": "Glomerular filtration rate [Volume Rate/Area] in Serum or Plasma by Creatinine-based formula (MDRD)/1.73 sq M",
+          "from_note": false
+        },
+        {
+          "value": 114.92,
+          "unit": "mL/min/{1.73_m2}",
+          "date": "2022-04-09",
+          "days_ago": 1004,
+          "ref": "Observation/f141dc73-62bc-de3c-9e7c-7efdf2a4e997",
+          "display": "Glomerular filtration rate [Volume Rate/Area] in Serum or Plasma by Creatinine-based formula (MDRD)/1.73 sq M",
+          "from_note": false
+        }
+      ]
+    },
+    {
+      "id": "potassium",
+      "text": "Potassium",
+      "found": true,
+      "items": [
+        {
+          "value": 5.12,
+          "unit": "mmol/L",
+          "date": "2024-04-20",
+          "days_ago": 262,
+          "ref": "Observation/f141dc73-62bc-de3c-1bf5-9453c11d3299",
+          "display": "Potassium [Moles/volume] in Blood",
+          "from_note": false
+        },
+        {
+          "value": 4.22,
+          "unit": "mmol/L",
+          "date": "2023-04-15",
+          "days_ago": 633,
+          "ref": "Observation/f141dc73-62bc-de3c-a723-f178e7039172",
+          "display": "Potassium [Moles/volume] in Blood",
+          "from_note": false
+        },
+        {
+          "value": 3.74,
+          "unit": "mmol/L",
+          "date": "2022-04-09",
+          "days_ago": 1004,
+          "ref": "Observation/f141dc73-62bc-de3c-78e3-639ef6db31ed",
+          "display": "Potassium [Moles/volume] in Blood",
+          "from_note": false
+        }
+      ]
+    },
+    {
+      "id": "magnesium",
+      "text": "Magnesium",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "calcium",
+      "text": "Calcium",
+      "found": true,
+      "items": [
+        {
+          "value": 10.18,
+          "unit": "mg/dL",
+          "date": "2024-04-20",
+          "days_ago": 262,
+          "ref": "Observation/f141dc73-62bc-de3c-1aa6-1cddbf4c14fa",
+          "display": "Calcium [Mass/volume] in Blood",
+          "from_note": false
+        },
+        {
+          "value": 9.77,
+          "unit": "mg/dL",
+          "date": "2023-04-15",
+          "days_ago": 633,
+          "ref": "Observation/f141dc73-62bc-de3c-82f0-e164c9e11928",
+          "display": "Calcium [Mass/volume] in Blood",
+          "from_note": false
+        },
+        {
+          "value": 9.05,
+          "unit": "mg/dL",
+          "date": "2022-04-09",
+          "days_ago": 1004,
+          "ref": "Observation/f141dc73-62bc-de3c-016e-df326e788481",
+          "display": "Calcium [Mass/volume] in Blood",
+          "from_note": false
+        }
+      ]
+    },
+    {
+      "id": "tsh",
+      "text": "Thyroid (TSH)",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "nt_probnp",
+      "text": "NT-proBNP",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "hemoglobin",
+      "text": "Hemoglobin",
+      "found": true,
+      "items": [
+        {
+          "value": 16.274,
+          "unit": "g/dL",
+          "date": "2022-04-09",
+          "days_ago": 1004,
+          "ref": "Observation/f141dc73-62bc-de3c-e3c6-2681a7fc8a31",
+          "display": "Hemoglobin [Mass/volume] in Blood",
+          "from_note": false
+        },
+        {
+          "value": 14.47,
+          "unit": "g/dL",
+          "date": "2017-03-11",
+          "days_ago": 2859,
+          "ref": "Observation/f141dc73-62bc-de3c-8b70-c8ef71016e10",
+          "display": "Hemoglobin [Mass/volume] in Blood",
+          "from_note": false
+        }
+      ]
+    },
+    {
+      "id": "iron",
+      "text": "Iron studies (ferritin, transferrin saturation)",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "albumin",
+      "text": "Serum albumin",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "ldl",
+      "text": "LDL / total cholesterol",
+      "found": true,
+      "items": [
+        {
+          "value": 129.73,
+          "unit": "mg/dL",
+          "date": "2024-04-20",
+          "days_ago": 262,
+          "ref": "Observation/f141dc73-62bc-de3c-f6e9-27ed327436a3",
+          "display": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by Direct assay",
+          "from_note": false
+        },
+        {
+          "value": 226.46,
+          "unit": "mg/dL",
+          "date": "2024-04-20",
+          "days_ago": 262,
+          "ref": "Observation/f141dc73-62bc-de3c-d412-9db631964479",
+          "display": "Cholesterol [Mass/volume] in Serum or Plasma",
+          "from_note": false
+        },
+        {
+          "value": 144.15,
+          "unit": "mg/dL",
+          "date": "2023-04-15",
+          "days_ago": 633,
+          "ref": "Observation/f141dc73-62bc-de3c-8fa9-a96170914616",
+          "display": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by Direct assay",
+          "from_note": false
+        }
+      ]
+    },
+    {
+      "id": "a1c",
+      "text": "Hemoglobin A1c",
+      "found": true,
+      "items": [
+        {
+          "value": 7.28,
+          "unit": "%",
+          "date": "2024-04-20",
+          "days_ago": 262,
+          "ref": "Observation/f141dc73-62bc-de3c-e5f5-044a4c8283e9",
+          "display": "Hemoglobin A1c/Hemoglobin.total in Blood",
+          "from_note": false
+        },
+        {
+          "value": 7.28,
+          "unit": "%",
+          "date": "2023-04-15",
+          "days_ago": 633,
+          "ref": "Observation/f141dc73-62bc-de3c-9dcf-edb76d54069b",
+          "display": "Hemoglobin A1c/Hemoglobin.total in Blood",
+          "from_note": false
+        },
+        {
+          "value": 7.28,
+          "unit": "%",
+          "date": "2022-04-09",
+          "days_ago": 1004,
+          "ref": "Observation/f141dc73-62bc-de3c-b26e-da7ae27a0a40",
+          "display": "Hemoglobin A1c/Hemoglobin.total in Blood",
+          "from_note": false
+        }
+      ]
+    },
+    {
+      "id": "liver_tests",
+      "text": "Liver tests (ALT, AST)",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "urine_albumin",
+      "text": "Urine albumin/creatinine ratio",
+      "found": true,
+      "items": [
+        {
+          "value": 4.16,
+          "unit": "mg/g",
+          "date": "2024-04-20",
+          "days_ago": 262,
+          "ref": "Observation/f141dc73-62bc-de3c-1225-0f25e4d5e66a",
+          "display": "Microalbumin/Creatinine [Mass Ratio] in Urine",
+          "from_note": false
+        },
+        {
+          "value": 16.83,
+          "unit": "mg/g",
+          "date": "2023-04-15",
+          "days_ago": 633,
+          "ref": "Observation/f141dc73-62bc-de3c-6d0b-45ac76261d53",
+          "display": "Microalbumin/Creatinine [Mass Ratio] in Urine",
+          "from_note": false
+        },
+        {
+          "value": 3.26,
+          "unit": "mg/g",
+          "date": "2022-04-09",
+          "days_ago": 1004,
+          "ref": "Observation/f141dc73-62bc-de3c-173c-6dd7a1034053",
+          "display": "Microalbumin/Creatinine [Mass Ratio] in Urine",
+          "from_note": false
+        }
+      ]
+    },
+    {
+      "id": "inr",
+      "text": "INR (warfarin level)",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "systolic_bp",
+      "text": "Systolic blood pressure",
+      "found": true,
+      "items": [
+        {
+          "value": 134,
+          "unit": "mm[Hg]",
+          "date": "2024-04-20",
+          "days_ago": 262,
+          "ref": "Observation/f141dc73-62bc-de3c-ef64-692503ae3c1e",
+          "display": "Systolic Blood Pressure",
+          "from_note": false
+        },
+        {
+          "value": 131,
+          "unit": "mm[Hg]",
+          "date": "2023-09-12",
+          "days_ago": 483,
+          "ref": "Observation/f141dc73-62bc-de3c-decc-d2863e56c880",
+          "display": "Systolic Blood Pressure",
+          "from_note": false
+        },
+        {
+          "value": 146,
+          "unit": "mm[Hg]",
+          "date": "2023-07-14",
+          "days_ago": 543,
+          "ref": "Observation/f141dc73-62bc-de3c-ff8f-5bb9f9b73454",
+          "display": "Systolic Blood Pressure",
+          "from_note": false
+        }
+      ]
+    },
+    {
+      "id": "diastolic_bp",
+      "text": "Diastolic blood pressure",
+      "found": true,
+      "items": [
+        {
+          "value": 94,
+          "unit": "mm[Hg]",
+          "date": "2024-04-20",
+          "days_ago": 262,
+          "ref": "Observation/f141dc73-62bc-de3c-ef64-692503ae3c1e",
+          "display": "Diastolic Blood Pressure",
+          "from_note": false
+        },
+        {
+          "value": 95,
+          "unit": "mm[Hg]",
+          "date": "2023-09-12",
+          "days_ago": 483,
+          "ref": "Observation/f141dc73-62bc-de3c-decc-d2863e56c880",
+          "display": "Diastolic Blood Pressure",
+          "from_note": false
+        },
+        {
+          "value": 102,
+          "unit": "mm[Hg]",
+          "date": "2023-07-14",
+          "days_ago": 543,
+          "ref": "Observation/f141dc73-62bc-de3c-ff8f-5bb9f9b73454",
+          "display": "Diastolic Blood Pressure",
+          "from_note": false
+        }
+      ]
+    },
+    {
+      "id": "heart_rate",
+      "text": "Recent heart rate",
+      "found": true,
+      "items": [
+        {
+          "value": 61,
+          "unit": "/min",
+          "date": "2024-04-20",
+          "days_ago": 262,
+          "ref": "Observation/f141dc73-62bc-de3c-d95c-946ddcfadb32",
+          "display": "Heart rate",
+          "from_note": false
+        },
+        {
+          "value": 79,
+          "unit": "/min",
+          "date": "2023-04-15",
+          "days_ago": 633,
+          "ref": "Observation/f141dc73-62bc-de3c-4cbc-f7fd1a008b75",
+          "display": "Heart rate",
+          "from_note": false
+        },
+        {
+          "value": 89,
+          "unit": "/min",
+          "date": "2022-04-09",
+          "days_ago": 1004,
+          "ref": "Observation/f141dc73-62bc-de3c-867e-41567f24fb77",
+          "display": "Heart rate",
+          "from_note": false
+        }
+      ]
+    },
+    {
+      "id": "weight",
+      "text": "Weight trend",
+      "found": true,
+      "items": [
+        {
+          "value": 81.1,
+          "unit": "kg",
+          "date": "2024-04-20",
+          "days_ago": 262,
+          "ref": "Observation/f141dc73-62bc-de3c-e4e9-a1000d385964",
+          "display": "Body Weight",
+          "from_note": false
+        },
+        {
+          "value": 81.1,
+          "unit": "kg",
+          "date": "2023-04-15",
+          "days_ago": 633,
+          "ref": "Observation/f141dc73-62bc-de3c-8c83-5787038d98a2",
+          "display": "Body Weight",
+          "from_note": false
+        },
+        {
+          "value": 81.1,
+          "unit": "kg",
+          "date": "2022-04-09",
+          "days_ago": 1004,
+          "ref": "Observation/f141dc73-62bc-de3c-fcf9-59907d5330c9",
+          "display": "Body Weight",
+          "from_note": false
+        }
+      ]
+    },
+    {
+      "id": "current_anticoagulant",
+      "text": "On a blood thinner",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "current_antiplatelet",
+      "text": "On aspirin or clopidogrel",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "nsaid",
+      "text": "Regular NSAID (ibuprofen, naproxen)",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "bp_meds",
+      "text": "Blood pressure medicines (number and classes)",
+      "found": true,
+      "items": [
+        {
+          "value": "Hydrochlorothiazide 25 MG Oral Tablet",
+          "unit": null,
+          "date": "2024-04-20",
+          "days_ago": 262,
+          "ref": "MedicationRequest/f141dc73-62bc-de3c-4aa4-95db6cb69ac6",
+          "display": null,
+          "from_note": false
+        },
+        {
+          "value": "lisinopril 10 MG Oral Tablet",
+          "unit": null,
+          "date": "2024-04-20",
+          "days_ago": 262,
+          "ref": "MedicationRequest/f141dc73-62bc-de3c-d2b0-334625669f49",
+          "display": null,
+          "from_note": false
+        }
+      ]
+    },
+    {
+      "id": "diuretic",
+      "text": "On a diuretic (water pill)",
+      "found": true,
+      "items": [
+        {
+          "value": "Hydrochlorothiazide 25 MG Oral Tablet",
+          "unit": null,
+          "date": "2024-04-20",
+          "days_ago": 262,
+          "ref": "MedicationRequest/f141dc73-62bc-de3c-4aa4-95db6cb69ac6",
+          "display": null,
+          "from_note": false
+        }
+      ]
+    },
+    {
+      "id": "statin",
+      "text": "Statin or ezetimibe",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "rate_control_meds",
+      "text": "Heart-rate medicines",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "av_nodal_meds",
+      "text": "Medicines that slow the heart or conduction",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "qt_meds",
+      "text": "QT-prolonging medicines",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "amlodipine",
+      "text": "On amlodipine or nifedipine (can cause ankle swelling)",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "hf_worsening_meds",
+      "text": "Medicines that can worsen heart failure",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "bp_raising_meds",
+      "text": "Medicines that raise BP",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "np_lowering_meds",
+      "text": "Heart medicines that can lower NT-proBNP",
+      "found": true,
+      "items": [
+        {
+          "value": "Hydrochlorothiazide 25 MG Oral Tablet",
+          "unit": null,
+          "date": "2024-04-20",
+          "days_ago": 262,
+          "ref": "MedicationRequest/f141dc73-62bc-de3c-4aa4-95db6cb69ac6",
+          "display": null,
+          "from_note": false
+        },
+        {
+          "value": "lisinopril 10 MG Oral Tablet",
+          "unit": null,
+          "date": "2024-04-20",
+          "days_ago": 262,
+          "ref": "MedicationRequest/f141dc73-62bc-de3c-d2b0-334625669f49",
+          "display": null,
+          "from_note": false
+        }
+      ]
+    },
+    {
+      "id": "prior_ecg",
+      "text": "Earlier ECGs",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "prior_cardiac_testing",
+      "text": "Earlier stress test or coronary angiogram",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "accompanying_symptoms",
+      "text": "Accompanying symptoms (nausea, fatigue, breathlessness, jaw/arm/back pain)",
+      "found": false,
+      "items": [
+        {
+          "value": "see referral note",
+          "unit": null,
+          "date": null,
+          "days_ago": null,
+          "ref": "ServiceRequest/referral-c001",
+          "display": null,
+          "from_note": true
+        }
+      ]
+    }
+  ],
+  "cited_facts": [
+    {
+      "fact": "age",
+      "ref": "Patient/f141dc73-62bc-de3c-9fb9-b85b78c4ccb7",
+      "statement": "Age: 70 years.",
+      "quote": ""
+    },
+    {
+      "fact": "sex",
+      "ref": "Patient/f141dc73-62bc-de3c-9fb9-b85b78c4ccb7",
+      "statement": "Sex: female.",
+      "quote": ""
+    },
+    {
+      "fact": "hypertension",
+      "ref": "Condition/f141dc73-62bc-de3c-6e2b-cf9cb1f0d8a4",
+      "statement": "Essential hypertension (disorder), 2023-04-15.",
+      "quote": ""
+    },
+    {
+      "fact": "diabetes",
+      "ref": "Condition/f141dc73-62bc-de3c-e5b8-3619c522f960",
+      "statement": "Diabetes mellitus type 2 (disorder), 2022-04-09.",
+      "quote": ""
+    },
+    {
+      "fact": "smoking",
+      "ref": "Observation/f141dc73-62bc-de3c-7aad-e817b3e72015",
+      "statement": "Ex-smoker (finding), 2024-04-20.",
+      "quote": ""
+    },
+    {
+      "fact": "prior_cardiac_testing",
+      "ref": "ServiceRequest/referral-c001",
+      "statement": "No prior cardiac workup reported.",
+      "quote": "She has never had a cardiac workup."
+    },
+    {
+      "fact": "bp_meds",
+      "ref": "MedicationRequest/f141dc73-62bc-de3c-d2b0-334625669f49",
+      "statement": "lisinopril 10 MG Oral Tablet, 2024-04-20.",
+      "quote": ""
+    },
+    {
+      "fact": "bp_meds",
+      "ref": "MedicationRequest/f141dc73-62bc-de3c-4aa4-95db6cb69ac6",
+      "statement": "Hydrochlorothiazide 25 MG Oral Tablet, 2024-04-20.",
+      "quote": ""
+    },
+    {
+      "fact": "systolic_bp",
+      "ref": "Observation/f141dc73-62bc-de3c-ef64-692503ae3c1e",
+      "statement": "Systolic BP: 134 mmHg on 2024-04-20.",
+      "quote": ""
+    },
+    {
+      "fact": "diastolic_bp",
+      "ref": "Observation/f141dc73-62bc-de3c-ef64-692503ae3c1e",
+      "statement": "Diastolic BP: 94 mmHg on 2024-04-20.",
+      "quote": ""
+    },
+    {
+      "fact": "heart_rate",
+      "ref": "Observation/f141dc73-62bc-de3c-d95c-946ddcfadb32",
+      "statement": "Heart rate: 61/min on 2024-04-20.",
+      "quote": ""
+    },
+    {
+      "fact": "ldl",
+      "ref": "Observation/f141dc73-62bc-de3c-f6e9-27ed327436a3",
+      "statement": "LDL: 129.73 mg/dL on 2024-04-20.",
+      "quote": ""
+    },
+    {
+      "fact": "a1c",
+      "ref": "Observation/f141dc73-62bc-de3c-e5f5-044a4c8283e9",
+      "statement": "Hemoglobin A1c: 7.28% on 2024-04-20.",
+      "quote": ""
+    },
+    {
+      "fact": "egfr",
+      "ref": "Observation/f141dc73-62bc-de3c-532c-d4e703914a2c",
+      "statement": "eGFR: 105.91 mL/min/1.73 m\u00b2 on 2024-04-20.",
+      "quote": ""
+    },
+    {
+      "fact": "potassium",
+      "ref": "Observation/f141dc73-62bc-de3c-1bf5-9453c11d3299",
+      "statement": "Potassium: 5.12 mmol/L on 2024-04-20.",
+      "quote": ""
+    }
+  ],
+  "tests": [
+    {
+      "id": "ecg",
+      "name": "12-lead ECG",
+      "status": "not_done",
+      "last": null,
+      "valid_days": 90,
+      "redo_if": [
+        "New or changed symptoms (chest pain, palpitations, fainting, breathlessness)",
+        "Suspected arrhythmia, ischemia or conduction change",
+        "Heart-rate, rhythm or QT-affecting medicine started or changed"
+      ],
+      "prechecked": true,
+      "include": true,
+      "why": "Obtain a 12-lead ECG at the same-day assessment if this does not delay emergency transfer. A normal ECG alone does not rule out acute coronary syndrome.",
+      "depends_on": [
+        "prior_ecg",
+        "accompanying_symptoms"
+      ]
+    },
+    {
+      "id": "lipids",
+      "name": "Lipid panel",
+      "status": "done",
+      "last": {
+        "date": "2024-04-20",
+        "ago": "9 months ago",
+        "days_ago": 262,
+        "value": 226.46,
+        "unit": "mg/dL",
+        "display": "Cholesterol [Mass/volume] in Serum or Plasma",
+        "ref": "Observation/f141dc73-62bc-de3c-d412-9db631964479"
+      },
+      "valid_days": 365,
+      "redo_if": [
+        "Statin or other cholesterol medicine started or dose changed (re-test 4-12 weeks after, per 2018 AHA/ACC cholesterol guideline summary)"
+      ],
+      "prechecked": true,
+      "include": false,
+      "why": "The existing lipid panel is within the pathway window. No lipid-lowering medication change is documented.",
+      "depends_on": [
+        "ldl",
+        "statin"
+      ]
+    },
+    {
+      "id": "a1c",
+      "name": "Hemoglobin A1c",
+      "status": "out_of_date",
+      "last": {
+        "date": "2024-04-20",
+        "ago": "9 months ago",
+        "days_ago": 262,
+        "value": 7.28,
+        "unit": "%",
+        "display": "Hemoglobin A1c/Hemoglobin.total in Blood",
+        "ref": "Observation/f141dc73-62bc-de3c-e5f5-044a4c8283e9"
+      },
+      "valid_days": 180,
+      "redo_if": [
+        "Diabetes treatment changed",
+        "Not at glycemic goal (ADA: every 3 months)"
+      ],
+      "prechecked": true,
+      "include": true,
+      "why": "Repeat for diabetes follow-up; the last result is outside the pathway window. It is not needed for acute chest-pain triage.",
+      "depends_on": [
+        "diabetes",
+        "a1c"
+      ]
+    },
+    {
+      "id": "kidney_panel",
+      "name": "Kidney panel (creatinine, eGFR, BUN, sodium)",
+      "status": "out_of_date",
+      "last": {
+        "date": "2024-04-20",
+        "ago": "9 months ago",
+        "days_ago": 262,
+        "value": 18.33,
+        "unit": "mg/dL",
+        "display": "Urea nitrogen [Mass/volume] in Blood",
+        "ref": "Observation/f141dc73-62bc-de3c-366e-5cb23a8f9ffc"
+      },
+      "valid_days": 90,
+      "redo_if": [
+        "ACE inhibitor/ARB/ARNI/MRA or diuretic started or dose changed (NICE 1.7.4: recheck 1-2 weeks after; HF 2022 7.3.3: MRA ~1 week, 4 weeks, then every 6 months)",
+        "Change in clinical condition (HF 2022 4.1.1)",
+        "Vomiting, diarrhoea or acute illness"
+      ],
+      "prechecked": true,
+      "include": true,
+      "why": "Update creatinine, eGFR and electrolytes, including potassium. Prior results are outside the pathway window, and the last potassium was 5.12 mmol/L on lisinopril. Do not delay chest-pain assessment for labs.",
+      "depends_on": [
+        "egfr",
+        "potassium",
+        "bp_meds"
+      ]
+    },
+    {
+      "id": "stress_test",
+      "name": "Stress test (type chosen by cardiology)",
+      "status": "not_done",
+      "last": null,
+      "valid_days": 365,
+      "redo_if": [
+        "New or worsening chest pain"
+      ],
+      "prechecked": false,
+      "include": false,
+      "why": "Do not arrange routine outpatient stress testing before acute coronary syndrome has been excluded. If the outpatient pathway is appropriate, cardiology can select stress testing or CCTA based on the ECG, exercise capacity and coronary history.",
+      "depends_on": [
+        "prior_ecg",
+        "prior_mi_cad",
+        "prior_cardiac_testing"
+      ]
+    },
+    {
+      "id": "ccta",
+      "name": "Coronary CT angiography (CCTA)",
+      "status": "not_recorded_in_source",
+      "last": null,
+      "valid_days": 730,
+      "redo_if": [
+        "New or worsening chest pain"
+      ],
+      "prechecked": false,
+      "include": false,
+      "why": "Do not schedule as a routine previsit test while acute triage is unresolved. If outpatient testing is appropriate, cardiology can consider CCTA as an alternative to stress testing after reviewing coronary history, renal function and contrast allergy history.",
+      "depends_on": [
+        "prior_mi_cad",
+        "prior_cardiac_testing",
+        "egfr"
+      ]
+    }
+  ],
+  "options": [
+    {
+      "id": "er_precautions",
+      "text": "Give clear 'call 911 / go to the ER if...' instructions",
+      "kind": "advice",
+      "decision_facts": [
+        {
+          "group": "Heart-attack risk and symptoms",
+          "facts": [
+            "prior_mi_cad",
+            "diabetes",
+            "age",
+            "accompanying_symptoms"
+          ]
+        }
+      ],
+      "relevant": true,
+      "why": "Clarify current symptoms today. Ongoing or rest chest tightness, symptoms that do not promptly resolve with rest, or chest tightness with marked breathlessness, sweating or fainting warrant immediate EMS/ED evaluation rather than outpatient testing.",
+      "depends_on": [
+        "age",
+        "diabetes",
+        "accompanying_symptoms"
+      ]
+    },
+    {
+      "id": "review_bp_lipid_meds",
+      "text": "Review blood pressure and cholesterol medicines",
+      "kind": "med_review",
+      "decision_facts": [
+        {
+          "group": "Blood pressure",
+          "facts": [
+            "systolic_bp",
+            "diastolic_bp",
+            "bp_meds"
+          ]
+        },
+        {
+          "group": "Cholesterol",
+          "facts": [
+            "ldl",
+            "statin"
+          ]
+        }
+      ],
+      "relevant": true,
+      "why": "Reconcile current BP and lipid medicines. Review BP treatment with updated readings and potassium; review statin use and tolerance given diabetes and the documented LDL.",
+      "depends_on": [
+        "systolic_bp",
+        "diastolic_bp",
+        "bp_meds",
+        "potassium",
+        "diabetes",
+        "ldl",
+        "statin"
+      ]
+    }
+  ],
+  "hints": [],
+  "fit": {
+    "suggested": "general_cardiology",
+    "reason": "If acute coronary syndrome is excluded and outpatient evaluation is appropriate, general cardiology can assess suspected angina in person and select the initial test.",
+    "choices": {
+      "general_cardiology": "General cardiology",
+      "interventional": "Interventional cardiology",
+      "econsult_enough": "eConsult answer is enough - no visit needed",
+      "other_specialty": "A different specialty (say which)"
+    },
+    "routing": []
+  },
+  "missing_info": [
+    "Symptoms now; timing and duration of the last episode; any rest symptoms, longer episodes, or symptoms with less exertion than before.",
+    "Associated breathlessness, sweating, nausea, unusual fatigue, jaw/arm/back discomfort, presyncope or syncope.",
+    "Current vitals, exam and 12-lead ECG; acute evaluation results if referred to the ED.",
+    "History of coronary disease, MI, PCI or bypass; any outside ECG or cardiac testing; family history of premature coronary disease.",
+    "Current medication list, including lipid-lowering therapy and recent changes; updated creatinine and electrolytes.",
+    "Exercise capacity and any prior iodinated contrast reaction if outpatient testing is being selected."
+  ],
+  "warnings": [],
+  "problems": [],
+  "specialist": {
+    "selected_tests": [],
+    "selected_options": [],
+    "interim_plan_text": "",
+    "chosen_fit": null,
+    "urgency_confirmed": null
+  },
+  "provenance": {
+    "run_id": "baseline-openai-v1",
+    "created_at": "2026-11-28T14:14:27.515107",
+    "pathway_version": "0.3-draft",
+    "model": "gpt-6.2-sol-healthcare",
+    "model_version": "gpt-6.2-sol",
+    "request_hash": "5c76671ea991",
+    "attempts": 1,
+    "tokens": {
+      "input": 9482,
+      "output": 2053,
+      "thinking": 116
+    }
+  }
+}

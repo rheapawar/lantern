@@ -1,0 +1,828 @@
+{
+  "contract_version": "0.2",
+  "case_id": "c009",
+  "specialty": "cardiology",
+  "status": "verified",
+  "reason_id": "palpitations_afib",
+  "reason_label": "Palpitations / suspected atrial fibrillation",
+  "referral_date": "2017-07-28",
+  "age": 60,
+  "sex": "male",
+  "note_ref": "ServiceRequest/referral-c009",
+  "note": "This is a 60 year old man with hyperlipidemia on simvastatin who came in today with palpitations that started a few days ago. His pulse in clinic is irregular and fast, around 130. He has never had this before and I suspect new atrial fibrillation. ECG and bloodwork are being done today. Can you see him to confirm the rhythm and advise on rate control and whether he needs a blood thinner?\n",
+  "summary": "60-year-old man with new palpitations and irregular pulse around 130; suspected AF, ECG result unavailable.",
+  "urgency": {
+    "final": "urgent",
+    "floor": "urgent",
+    "model": "urgent",
+    "set_by": "floor",
+    "reason": "New palpitations with an irregular clinic pulse around 130 and suspected, not confirmed, AF. Review the ECG and assess blood pressure and symptoms today; do not wait for the cardiology visit. Advise ER now if there is hypotension, ongoing chest pain, severe breathlessness, syncope, or new focal neurologic symptoms. If the rapid irregular pulse persists and prompt assessment is unavailable, use the ER.",
+    "checklist_flags": [
+      {
+        "id": "palp_new_af_rvr",
+        "tier": "urgent",
+        "text": "New AFib with a fast rate",
+        "why": [
+          "note: 'atrial fibrillation'",
+          "note: 'fast'"
+        ]
+      }
+    ],
+    "model_flags": [
+      "palp_new_af_rvr"
+    ],
+    "advise_er": false
+  },
+  "chart": [
+    {
+      "id": "age",
+      "text": "Age",
+      "found": true,
+      "items": [
+        {
+          "value": 60,
+          "unit": "years",
+          "date": null,
+          "days_ago": null,
+          "ref": "Patient/30730007-8756-ac68-9f3b-2ba3b7275bc7",
+          "display": null,
+          "from_note": false
+        }
+      ]
+    },
+    {
+      "id": "sex",
+      "text": "Sex",
+      "found": true,
+      "items": [
+        {
+          "value": "male",
+          "unit": null,
+          "date": null,
+          "days_ago": null,
+          "ref": "Patient/30730007-8756-ac68-9f3b-2ba3b7275bc7",
+          "display": null,
+          "from_note": false
+        }
+      ]
+    },
+    {
+      "id": "smoking",
+      "text": "Smoking status",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "family_history",
+      "text": "Family history of early heart disease (from the referral note)",
+      "found": false,
+      "items": [
+        {
+          "value": "see referral note",
+          "unit": null,
+          "date": null,
+          "days_ago": null,
+          "ref": "ServiceRequest/referral-c009",
+          "display": null,
+          "from_note": true
+        }
+      ]
+    },
+    {
+      "id": "hypertension",
+      "text": "High blood pressure",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "diabetes",
+      "text": "Diabetes",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "hyperlipidemia",
+      "text": "High cholesterol",
+      "found": true,
+      "items": [
+        {
+          "value": "Hyperlipidemia (disorder)",
+          "unit": null,
+          "date": "2007-07-16",
+          "days_ago": 3665,
+          "ref": "Condition/30730007-8756-ac68-01dc-a00dcadee9f1",
+          "display": null,
+          "from_note": false
+        }
+      ]
+    },
+    {
+      "id": "heart_failure",
+      "text": "Heart failure",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "atrial_fibrillation",
+      "text": "Atrial fibrillation",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "prior_mi_cad",
+      "text": "Prior heart attack, coronary disease, stent or bypass",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "valve_disease",
+      "text": "Heart valve disease",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "prior_stroke_tia",
+      "text": "Prior stroke, TIA or blood clot",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "vascular_disease",
+      "text": "Vascular disease (prior heart attack, peripheral artery disease)",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "ckd",
+      "text": "Chronic kidney disease",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "copd",
+      "text": "COPD (chronic lung disease)",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "liver_disease",
+      "text": "Liver disease",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "sleep_apnea",
+      "text": "Sleep apnea",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "obesity",
+      "text": "Obesity / BMI",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "alcohol_use",
+      "text": "Heavy alcohol use",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "bleeding_history",
+      "text": "Prior bleeding",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "thyroid_disease",
+      "text": "Thyroid disease",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "egfr",
+      "text": "Kidney function (eGFR, creatinine)",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "potassium",
+      "text": "Potassium",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "magnesium",
+      "text": "Magnesium",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "calcium",
+      "text": "Calcium",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "tsh",
+      "text": "Thyroid (TSH)",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "nt_probnp",
+      "text": "NT-proBNP",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "hemoglobin",
+      "text": "Hemoglobin",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "iron",
+      "text": "Iron studies (ferritin, transferrin saturation)",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "albumin",
+      "text": "Serum albumin",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "ldl",
+      "text": "LDL / total cholesterol",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "a1c",
+      "text": "Hemoglobin A1c",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "liver_tests",
+      "text": "Liver tests (ALT, AST)",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "urine_albumin",
+      "text": "Urine albumin/creatinine ratio",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "inr",
+      "text": "INR (warfarin level)",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "systolic_bp",
+      "text": "Systolic blood pressure",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "diastolic_bp",
+      "text": "Diastolic blood pressure",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "heart_rate",
+      "text": "Recent heart rate",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "weight",
+      "text": "Weight trend",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "current_anticoagulant",
+      "text": "On a blood thinner",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "current_antiplatelet",
+      "text": "On aspirin or clopidogrel",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "nsaid",
+      "text": "Regular NSAID (ibuprofen, naproxen)",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "bp_meds",
+      "text": "Blood pressure medicines (number and classes)",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "diuretic",
+      "text": "On a diuretic (water pill)",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "statin",
+      "text": "Statin or ezetimibe",
+      "found": true,
+      "items": [
+        {
+          "value": "Simvastatin 10 MG Oral Tablet",
+          "unit": null,
+          "date": "2016-09-06",
+          "days_ago": 325,
+          "ref": "MedicationRequest/30730007-8756-ac68-d8fd-5fac0eb06f65",
+          "display": null,
+          "from_note": false
+        }
+      ]
+    },
+    {
+      "id": "rate_control_meds",
+      "text": "Heart-rate medicines",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "av_nodal_meds",
+      "text": "Medicines that slow the heart or conduction",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "qt_meds",
+      "text": "QT-prolonging medicines",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "amlodipine",
+      "text": "On amlodipine or nifedipine (can cause ankle swelling)",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "hf_worsening_meds",
+      "text": "Medicines that can worsen heart failure",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "bp_raising_meds",
+      "text": "Medicines that raise BP",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "np_lowering_meds",
+      "text": "Heart medicines that can lower NT-proBNP",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "prior_ecg",
+      "text": "Earlier ECGs",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "prior_cardiac_testing",
+      "text": "Earlier stress test or coronary angiogram",
+      "found": false,
+      "items": []
+    },
+    {
+      "id": "accompanying_symptoms",
+      "text": "Accompanying symptoms (nausea, fatigue, breathlessness, jaw/arm/back pain)",
+      "found": false,
+      "items": [
+        {
+          "value": "see referral note",
+          "unit": null,
+          "date": null,
+          "days_ago": null,
+          "ref": "ServiceRequest/referral-c009",
+          "display": null,
+          "from_note": true
+        }
+      ]
+    }
+  ],
+  "cited_facts": [
+    {
+      "fact": "age",
+      "ref": "Patient/30730007-8756-ac68-9f3b-2ba3b7275bc7",
+      "statement": "Age: 60 years.",
+      "quote": ""
+    },
+    {
+      "fact": "sex",
+      "ref": "Patient/30730007-8756-ac68-9f3b-2ba3b7275bc7",
+      "statement": "Sex: male.",
+      "quote": ""
+    },
+    {
+      "fact": "hyperlipidemia",
+      "ref": "Condition/30730007-8756-ac68-01dc-a00dcadee9f1",
+      "statement": "Hyperlipidemia (disorder), dated 2007-07-16.",
+      "quote": ""
+    },
+    {
+      "fact": "statin",
+      "ref": "MedicationRequest/30730007-8756-ac68-d8fd-5fac0eb06f65",
+      "statement": "Simvastatin 10 MG Oral Tablet, dated 2016-09-06.",
+      "quote": ""
+    },
+    {
+      "fact": "accompanying_symptoms",
+      "ref": "ServiceRequest/referral-c009",
+      "statement": "Palpitations started a few days before the referral.",
+      "quote": "palpitations that started a few days ago"
+    },
+    {
+      "fact": "heart_rate",
+      "ref": "ServiceRequest/referral-c009",
+      "statement": "Clinic pulse was irregular and around 130.",
+      "quote": "His pulse in clinic is irregular and fast, around 130."
+    },
+    {
+      "fact": "atrial_fibrillation",
+      "ref": "ServiceRequest/referral-c009",
+      "statement": "New atrial fibrillation is suspected, not confirmed.",
+      "quote": "I suspect new atrial fibrillation."
+    }
+  ],
+  "tests": [
+    {
+      "id": "ecg",
+      "name": "12-lead ECG",
+      "status": "not_done",
+      "last": null,
+      "valid_days": 90,
+      "redo_if": [
+        "New or changed symptoms (chest pain, palpitations, fainting, breathlessness)",
+        "Suspected arrhythmia, ischemia or conduction change",
+        "Heart-rate, rhythm or QT-affecting medicine started or changed"
+      ],
+      "prechecked": true,
+      "include": true,
+      "why": "Review the same-day 12-lead ECG to identify the rhythm and ventricular rate. The note says it is being done, but no tracing or result is supplied.",
+      "depends_on": [
+        "atrial_fibrillation",
+        "heart_rate",
+        "accompanying_symptoms"
+      ]
+    },
+    {
+      "id": "tsh",
+      "name": "Thyroid (TSH)",
+      "status": "not_done",
+      "last": null,
+      "valid_days": 365,
+      "redo_if": [
+        "New palpitations or AFib",
+        "Amiodarone or other thyroid-affecting medicine started",
+        "Symptoms of thyroid disease"
+      ],
+      "prechecked": true,
+      "include": true,
+      "why": "Check whether the pending bloodwork includes TSH to assess for a thyroid contributor.",
+      "depends_on": [
+        "atrial_fibrillation",
+        "thyroid_disease",
+        "tsh"
+      ]
+    },
+    {
+      "id": "electrolytes",
+      "name": "Potassium and magnesium",
+      "status": "not_done",
+      "last": null,
+      "valid_days": 90,
+      "redo_if": [
+        "ACE inhibitor/ARB/ARNI/MRA or diuretic started or dose changed (NICE 1.7.4: recheck 1-2 weeks after; HF 2022 7.3.3: MRA ~1 week, 4 weeks, then every 6 months)",
+        "Vomiting or diarrhoea",
+        "New QT-prolonging medicine"
+      ],
+      "prechecked": true,
+      "include": true,
+      "why": "Check the pending bloodwork for potassium and magnesium abnormalities that could affect rhythm management.",
+      "depends_on": [
+        "heart_rate",
+        "potassium",
+        "magnesium"
+      ]
+    },
+    {
+      "id": "kidney_panel",
+      "name": "Kidney panel (creatinine, eGFR, BUN, sodium)",
+      "status": "not_done",
+      "last": null,
+      "valid_days": 90,
+      "redo_if": [
+        "ACE inhibitor/ARB/ARNI/MRA or diuretic started or dose changed (NICE 1.7.4: recheck 1-2 weeks after; HF 2022 7.3.3: MRA ~1 week, 4 weeks, then every 6 months)",
+        "Change in clinical condition (HF 2022 4.1.1)",
+        "Vomiting, diarrhoea or acute illness"
+      ],
+      "prechecked": true,
+      "include": true,
+      "why": "Review baseline kidney function before any anticoagulant selection or dosing decision.",
+      "depends_on": [
+        "atrial_fibrillation",
+        "ckd",
+        "egfr"
+      ]
+    },
+    {
+      "id": "liver_panel",
+      "name": "Liver tests (ALT, AST, bilirubin)",
+      "status": "not_done",
+      "last": null,
+      "valid_days": 180,
+      "redo_if": [
+        "Liver-affecting medicine started (e.g. amiodarone)",
+        "Blood-thinner decision pending"
+      ],
+      "prechecked": true,
+      "include": true,
+      "why": "Review baseline liver function for the possible anticoagulation decision.",
+      "depends_on": [
+        "atrial_fibrillation",
+        "liver_disease",
+        "liver_tests"
+      ]
+    },
+    {
+      "id": "cbc",
+      "name": "Complete blood count",
+      "status": "not_done",
+      "last": null,
+      "valid_days": 90,
+      "redo_if": [
+        "Bleeding",
+        "Blood thinner or antiplatelet started"
+      ],
+      "prechecked": true,
+      "include": true,
+      "why": "Check baseline hemoglobin and platelet count for the possible anticoagulation decision.",
+      "depends_on": [
+        "atrial_fibrillation",
+        "hemoglobin",
+        "bleeding_history"
+      ]
+    },
+    {
+      "id": "ambulatory_monitor",
+      "name": "Holter / event monitor",
+      "status": "not_done",
+      "last": null,
+      "valid_days": 365,
+      "redo_if": [
+        "New or different palpitations or fainting",
+        "Rhythm medicine started or changed"
+      ],
+      "prechecked": true,
+      "include": false,
+      "why": "Review the 12-lead ECG first. Consider monitoring if it is nondiagnostic and palpitations recur.",
+      "depends_on": [
+        "atrial_fibrillation",
+        "accompanying_symptoms"
+      ]
+    },
+    {
+      "id": "echo",
+      "name": "Echocardiogram",
+      "status": "not_done",
+      "last": null,
+      "valid_days": 365,
+      "redo_if": [
+        "Significant clinical change (new or worse symptoms)",
+        "Treatment started that could change heart function (e.g. heart failure medicines, revascularization, cardiotoxic chemotherapy)",
+        "New murmur"
+      ],
+      "prechecked": true,
+      "include": true,
+      "why": "If AF is confirmed, obtain a baseline transthoracic echo for ventricular function and valve disease, if feasible before the visit. Do not delay the acute assessment or visit for it.",
+      "depends_on": [
+        "atrial_fibrillation",
+        "heart_failure",
+        "valve_disease",
+        "prior_cardiac_testing"
+      ]
+    }
+  ],
+  "options": [
+    {
+      "id": "cut_caffeine_alcohol",
+      "text": "Cut back caffeine and alcohol",
+      "kind": "advice",
+      "decision_facts": [
+        {
+          "group": "Alcohol use",
+          "facts": [
+            "alcohol_use"
+          ]
+        }
+      ],
+      "relevant": false,
+      "why": "Alcohol intake and any caffeine-related symptom trigger are not documented.",
+      "depends_on": [
+        "alcohol_use",
+        "accompanying_symptoms"
+      ]
+    },
+    {
+      "id": "risk_factor_modification",
+      "text": "Address weight, alcohol, sleep apnea and activity (AFib risk factors)",
+      "kind": "advice",
+      "decision_facts": [
+        {
+          "group": "AFib drivers",
+          "facts": [
+            "obesity",
+            "sleep_apnea",
+            "alcohol_use",
+            "hypertension"
+          ]
+        }
+      ],
+      "relevant": false,
+      "why": "No specific AF risk-factor intervention can be selected from the available history; reassess after initial evaluation.",
+      "depends_on": [
+        "obesity",
+        "sleep_apnea",
+        "alcohol_use",
+        "hypertension"
+      ]
+    },
+    {
+      "id": "anticoag_decision",
+      "text": "Blood-thinner (stroke prevention) decision - for the specialist",
+      "kind": "specialist_decision",
+      "decision_facts": [
+        {
+          "group": "Is AFib confirmed?",
+          "facts": [
+            "atrial_fibrillation"
+          ]
+        },
+        {
+          "group": "Stroke risk (CHA2DS2-VASc parts)",
+          "facts": [
+            "age",
+            "sex",
+            "heart_failure",
+            "hypertension",
+            "diabetes",
+            "prior_stroke_tia",
+            "vascular_disease"
+          ]
+        },
+        {
+          "group": "Bleeding risk",
+          "facts": [
+            "bleeding_history",
+            "alcohol_use",
+            "nsaid",
+            "current_antiplatelet",
+            "hemoglobin"
+          ]
+        },
+        {
+          "group": "Dosing (kidney and liver)",
+          "facts": [
+            "egfr",
+            "liver_tests"
+          ]
+        },
+        {
+          "group": "Current treatment",
+          "facts": [
+            "current_anticoagulant",
+            "inr"
+          ]
+        }
+      ],
+      "relevant": true,
+      "why": "The referral asks about anticoagulation. Confirm the rhythm and verify stroke-risk history, bleeding risks, valve history, organ function and current therapy. The available facts do not establish a complete stroke-risk score.",
+      "depends_on": [
+        "atrial_fibrillation",
+        "age",
+        "sex",
+        "heart_failure",
+        "hypertension",
+        "diabetes",
+        "prior_stroke_tia",
+        "vascular_disease",
+        "bleeding_history",
+        "alcohol_use",
+        "nsaid",
+        "current_antiplatelet",
+        "hemoglobin",
+        "ckd",
+        "egfr",
+        "liver_disease",
+        "liver_tests",
+        "valve_disease",
+        "current_anticoagulant",
+        "inr"
+      ]
+    },
+    {
+      "id": "rate_control_decision",
+      "text": "Heart-rate control medicine decision - for the specialist",
+      "kind": "specialist_decision",
+      "decision_facts": [
+        {
+          "group": "Current rate and treatment",
+          "facts": [
+            "heart_rate",
+            "rate_control_meds"
+          ]
+        },
+        {
+          "group": "Limits on rate medicines",
+          "facts": [
+            "heart_failure",
+            "systolic_bp",
+            "copd"
+          ]
+        }
+      ],
+      "relevant": true,
+      "why": "The rapid irregular pulse makes this a same-day decision for the evaluating clinician after ECG and stability assessment, not a decision to defer to the referral visit.",
+      "depends_on": [
+        "atrial_fibrillation",
+        "heart_rate",
+        "systolic_bp",
+        "accompanying_symptoms",
+        "rate_control_meds",
+        "av_nodal_meds",
+        "heart_failure",
+        "copd"
+      ]
+    }
+  ],
+  "hints": [],
+  "fit": {
+    "suggested": "general_cardiology",
+    "reason": "General cardiology is the initial referral fit for suspected first-episode AF and review of rate or rhythm management and stroke prevention, after same-day assessment.",
+    "choices": {
+      "electrophysiology": "Electrophysiology (heart rhythm)",
+      "general_cardiology": "General cardiology",
+      "econsult_enough": "eConsult answer is enough - no visit needed",
+      "other_specialty": "A different specialty (say which)"
+    },
+    "routing": []
+  },
+  "missing_info": [
+    "Same-day 12-lead ECG tracing and interpretation; current pulse, BP, oxygen saturation and clinical stability.",
+    "Whether palpitations are ongoing or intermittent, exact onset or last known normal rhythm, and any chest pain, breathlessness, presyncope or syncope, focal neurologic symptoms or heart failure signs.",
+    "Which blood tests were drawn and their results: CBC, potassium, magnesium, kidney function, liver tests and TSH.",
+    "History of hypertension, diabetes, heart failure or reduced ejection fraction, stroke/TIA or systemic embolism, MI or peripheral arterial disease, mitral stenosis or mechanical valve.",
+    "Medication reconciliation, including rate-slowing drugs, anticoagulants and adherence, INR if taking warfarin, antiplatelets and NSAIDs.",
+    "Prior bleeding or anemia, known kidney or liver disease, weight, asthma or COPD, alcohol use, caffeine or stimulant triggers, and sleep apnea history."
+  ],
+  "warnings": [
+    "test 'ambulatory_monitor' is not done but left unticked"
+  ],
+  "problems": [],
+  "specialist": {
+    "selected_tests": [],
+    "selected_options": [],
+    "interim_plan_text": "",
+    "chosen_fit": null,
+    "urgency_confirmed": null
+  },
+  "provenance": {
+    "run_id": "baseline-openai-v1",
+    "created_at": "2026-11-28T14:15:20.174471",
+    "pathway_version": "0.3-draft",
+    "model": "gpt-6.2-sol-healthcare",
+    "model_version": "gpt-6.2-sol",
+    "request_hash": "176b5b9c6f7f",
+    "attempts": 1,
+    "tokens": {
+      "input": 6297,
+      "output": 1774,
+      "thinking": 209
+    }
+  }
+}
