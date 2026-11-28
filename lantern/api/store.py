@@ -1,6 +1,6 @@
 """Workflow store: cards from a pipeline run + who owns them, tags, comments, suggestions, sends, events.
 
-InMemoryStore is for the frontend and tests; Day 3's Postgres store implements the same methods.
+InMemoryStore is for the frontend and tests; Postgres store implements the same methods.
 It holds no permission logic (that's in app.py) and no clinical logic.
 """
 import datetime as dt
