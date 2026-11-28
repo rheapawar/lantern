@@ -2373,7 +2373,7 @@
     },
     "/events": {
       "post": {
-        "description": "Anyone signed in; an event about a card needs permission to open that card.",
+        "description": "Anyone signed in; an event about a card needs permission to open that card. Server time is stored too.",
         "operationId": "event_events_post",
         "requestBody": {
           "content": {

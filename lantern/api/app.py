@@ -340,8 +340,10 @@ def decide(case_id: str, sid: str, decision: Literal["accept", "reject"], user: 
 
 @app.post("/events", status_code=204)
 def event(body: EventIn, user: User = Depends(current_user)):
-    """Anyone signed in; an event about a card needs permission to open that card."""
-    todo("events")
+    """Anyone signed in; an event about a card needs permission to open that card. Server time is stored too."""
+    if body.case_id is not None:
+        forbid_unless(can_view(record(body.case_id), user), "you can't open this card, so you can't log events on it")
+    store.log_event(user.id, body.model_dump())
 
 
 @app.post("/referrals", response_model=Job, status_code=202)

@@ -41,7 +41,10 @@ Switching provider later = new env vars, no code change. In a hospital this beco
 launch (also OAuth 2 / OIDC). `LANTERN_AUTH=dev` refuses to start when `LANTERN_ENV=production`.
 
 ## Not built yet
-- Route bodies (everything except `/me` and `/specialists`) - target tests in `tests/todo_api_routes.py`.
+- Route bodies are built (tests: `tests/test_api_routes.py`), except the live demo below. Status codes: unknown card
+  or suggestion -> 404, not allowed -> 403, card already sent -> 409, bad input -> 422; checked in that order.
+  After sending, only comments and tag/untag still work. Confirming an urgency below the card's red-flag floor
+  needs `urgency_note` to send (contract 0.4).
 - Real sign-in (`auth.py` TODO) - steps above.
 - `POST /referrals` + `GET /referrals/{job}` (live demo) return 501; the shapes are fixed.
 - The store is in memory (resets on restart). Day 3's Postgres store implements the same methods (`store.py`).

@@ -391,5 +391,25 @@ class EditAndSend(unittest.TestCase):
         self.assertEqual(self.send(outcome="book_visit").status_code, 409)                   # locked now
 
 
+class Events(unittest.TestCase):
+    setUpClass = classmethod(Api.setUpClass.__func__)
+    setUp = Api.setUp
+
+    def post(self, uid, **body):
+        return self.c.post("/events", json=body, headers=H(uid))
+
+    def test_card_events_need_card_access(self):
+        self.assertEqual(self.post("lead-rivera", type="card_opened", case_id="x1").status_code, 204)
+        self.assertEqual(self.post("dr-okafor", type="card_opened", case_id="nope").status_code, 404)
+        self.assertEqual(self.post("dr-okafor", type="nonsense").status_code, 422)
+
+    def test_event_is_stored_with_user_and_server_time(self):
+        self.post("dr-okafor", type="source_viewed", case_id="x2", ref="Observation/ldl")
+        e = api.store.events[0]
+        self.assertEqual((e["user"], e["type"], e["case_id"], e["ref"]), ("dr-okafor", "source_viewed", "x2",
+                                                                          "Observation/ldl"))
+        self.assertIsNotNone(e["server_at"])
+
+
 if __name__ == "__main__":
     unittest.main()
