@@ -8,7 +8,7 @@ from sqlalchemy.engine import make_url
 
 from lantern.cases import ROOT
 
-TABLES = ("events", "sends", "suggestions", "comments", "tags", "cards", "referrals")
+TABLES = ("jobs", "events", "sends", "suggestions", "comments", "tags", "cards", "referrals")
 _ready = {}
 
 

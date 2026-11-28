@@ -9,6 +9,7 @@ What lives where:
                in and out); a few fields copied into columns for filtering. Written by the importer, never
                edited by the API.
   tags, comments, suggestions, sends, events   the workflow around a card (sends keep their full history)
+  jobs         PCP referrals being turned into cards in the background (queued -> running -> done / failed)
   card_items   a VIEW, not a table: the card's facts / cited facts / tests / options unpacked one per row,
                derived from cards.card whenever it is read (migrations/versions/*_initial_tables.py)
 Never stored here: label.json (the answer key stays with eval.py) or anything held out.
@@ -45,6 +46,7 @@ class Referral(Base):
     received_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     state: Mapped[str] = mapped_column(String, default="new")
     owner: Mapped[Optional[str]] = mapped_column(String, index=True)
+    referred_by: Mapped[Optional[str]] = mapped_column(String, index=True, doc="PCP user id; None for imported cases")
     specialist: Mapped[dict] = mapped_column(JSONB, default=dict, doc="the owner's working SpecialistInput")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     __table_args__ = (CheckConstraint(_in("state", STATES), name="referral_state"),
@@ -124,3 +126,25 @@ class EventRow(Base):
     ref: Mapped[Optional[str]] = mapped_column(String)
     client_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
     server_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+JOB_STATUSES = ("queued", "running", "done", "failed")
+
+
+class JobRow(Base):
+    """A PCP referral being turned into a card. The note and patient are kept so a failed job can be inspected."""
+    __tablename__ = "jobs"
+    job_id: Mapped[str] = mapped_column(String, primary_key=True)
+    status: Mapped[str] = mapped_column(String, default="queued")
+    patient_id: Mapped[str] = mapped_column(String)
+    reason: Mapped[str] = mapped_column(String)
+    note: Mapped[str] = mapped_column(Text)
+    requested_specialist: Mapped[Optional[str]] = mapped_column(String)
+    submitted_by: Mapped[str] = mapped_column(String, index=True)
+    submitted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    started_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
+    finished_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
+    case_id: Mapped[Optional[str]] = mapped_column(String)
+    error: Mapped[Optional[str]] = mapped_column(Text)
+    __table_args__ = (CheckConstraint(_in("status", JOB_STATUSES), name="job_status"),
+                      Index("ix_jobs_status", "status"))
