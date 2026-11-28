@@ -1,0 +1,43 @@
+# Lantern API
+
+    LANTERN_AUTH=dev LANTERN_RUN=runs/<run_id> .venv/bin/uvicorn lantern.api.app:app --reload
+    curl -H "Authorization: Bearer dev:lead-rivera" "localhost:8000/queue?view=all"
+
+Spec for the frontend: `schemas/openapi.json` (regenerate with `python3 tools/export_schemas.py`;
+a test fails if it's stale). Docs UI: http://localhost:8000/docs
+
+## Who can do what (the spec for the route bodies you're building)
+
+| | triage lead | owner | tagged | others |
+|---|---|---|---|---|
+| queue (`mine`/`tagged`/`all`) | yes | yes | yes | yes |
+| unassigned pool, assign | yes | | | |
+| open card, comment | yes | yes | yes | |
+| tag / untag | yes | yes | untag self | |
+| edit ticks, plan, fit, urgency; send | | yes | | |
+| suggest changes | | | yes | |
+| accept / reject suggestions | | yes | | |
+
+A referral that names a specialist (`cases/requested_specialists.yaml` -> meta.json -> card) goes straight to
+them; everything else lands in the unassigned pool. Send outcomes: `book_visit`, `econsult_answer` (needs plan
+text), `redirect` (needs `redirect_to`, a fit id), `request_info` (needs `question`; card stays editable).
+Sending needs a confirmed urgency and locks the card.
+
+## Sign-in (hosted OIDC provider, e.g. Auth0)
+
+1. In the provider, create an **API** (its identifier is `OIDC_AUDIENCE`) and a **single-page application**
+   for the React app (callback/logout URL `http://localhost:5173`).
+2. Make the access token carry the user's email (Auth0: a post-login Action adding a namespaced claim such as
+   `https://lantern/email`), and set `OIDC_EMAIL_CLAIM` to that claim name.
+3. Put the real emails in `config/users.yaml`. Only those can get in; roles come from that file.
+4. Run with `LANTERN_AUTH=oidc OIDC_ISSUER=https://<tenant>/ OIDC_AUDIENCE=<api id>`.
+
+Switching provider later = new env vars, no code change. In a hospital this becomes its SSO or a SMART on FHIR
+launch (also OAuth 2 / OIDC). `LANTERN_AUTH=dev` refuses to start when `LANTERN_ENV=production`.
+
+## Not built yet
+- Route bodies (everything except `/me` and `/specialists`) - target tests in `tests/todo_api_routes.py`.
+- Real sign-in (`auth.py` TODO) - steps above.
+- `POST /referrals` + `GET /referrals/{job}` (live demo) return 501; the shapes are fixed.
+- The store is in memory (resets on restart). Day 3's Postgres store implements the same methods (`store.py`).
+- Assignment suggestions (match the card's fit to a subspecialty, then fewest open cards) - later.

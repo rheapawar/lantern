@@ -1,0 +1,2573 @@
+{
+  "components": {
+    "schemas": {
+      "AssignIn": {
+        "additionalProperties": false,
+        "properties": {
+          "user_id": {
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_id"
+        ],
+        "title": "AssignIn",
+        "type": "object"
+      },
+      "Card": {
+        "additionalProperties": false,
+        "properties": {
+          "age": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Age"
+          },
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "chart": {
+            "items": {
+              "$ref": "#/components/schemas/ChartFact"
+            },
+            "title": "Chart",
+            "type": "array"
+          },
+          "cited_facts": {
+            "items": {
+              "$ref": "#/components/schemas/CitedFact"
+            },
+            "title": "Cited Facts",
+            "type": "array"
+          },
+          "contract_version": {
+            "default": "0.3",
+            "title": "Contract Version",
+            "type": "string"
+          },
+          "fit": {
+            "$ref": "#/components/schemas/Fit"
+          },
+          "hints": {
+            "items": {
+              "$ref": "#/components/schemas/Hint"
+            },
+            "title": "Hints",
+            "type": "array"
+          },
+          "missing_info": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Missing Info",
+            "type": "array"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "note_ref": {
+            "title": "Note Ref",
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/OptionRow"
+            },
+            "title": "Options",
+            "type": "array"
+          },
+          "problems": {
+            "description": "verifier errors from the last attempt",
+            "items": {
+              "type": "string"
+            },
+            "title": "Problems",
+            "type": "array"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/Provenance"
+          },
+          "reason_id": {
+            "title": "Reason Id",
+            "type": "string"
+          },
+          "reason_label": {
+            "title": "Reason Label",
+            "type": "string"
+          },
+          "referral_date": {
+            "format": "date",
+            "title": "Referral Date",
+            "type": "string"
+          },
+          "requested_specialist": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "user id the PCP asked for (referral), if any",
+            "title": "Requested Specialist"
+          },
+          "sex": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sex"
+          },
+          "specialist": {
+            "$ref": "#/components/schemas/SpecialistInput"
+          },
+          "specialty": {
+            "title": "Specialty",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "verified",
+              "needs_manual_review",
+              "error"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "one line for the queue; None unless verified",
+            "title": "Summary"
+          },
+          "tests": {
+            "items": {
+              "$ref": "#/components/schemas/TestRow"
+            },
+            "title": "Tests",
+            "type": "array"
+          },
+          "urgency": {
+            "$ref": "#/components/schemas/Urgency"
+          },
+          "warnings": {
+            "description": "verifier warnings",
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "case_id",
+          "specialty",
+          "status",
+          "reason_id",
+          "reason_label",
+          "referral_date",
+          "note_ref",
+          "note",
+          "urgency",
+          "chart",
+          "tests",
+          "options",
+          "fit",
+          "provenance"
+        ],
+        "title": "Card",
+        "type": "object"
+      },
+      "CardView": {
+        "additionalProperties": false,
+        "properties": {
+          "can_assign": {
+            "description": "triage lead",
+            "title": "Can Assign",
+            "type": "boolean"
+          },
+          "can_edit": {
+            "description": "owner, and not sent",
+            "title": "Can Edit",
+            "type": "boolean"
+          },
+          "card": {
+            "$ref": "#/components/schemas/Card"
+          },
+          "comments": {
+            "items": {
+              "$ref": "#/components/schemas/Comment"
+            },
+            "title": "Comments",
+            "type": "array"
+          },
+          "days_waiting": {
+            "title": "Days Waiting",
+            "type": "integer"
+          },
+          "my_relation": {
+            "enum": [
+              "owner",
+              "tagged",
+              "none"
+            ],
+            "title": "My Relation",
+            "type": "string"
+          },
+          "owner": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UserRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "received_at": {
+            "format": "date-time",
+            "title": "Received At",
+            "type": "string"
+          },
+          "requested_specialist": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UserRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sent": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Sent"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "specialist": {
+            "$ref": "#/components/schemas/SpecialistInput"
+          },
+          "state": {
+            "enum": [
+              "new",
+              "in_progress",
+              "waiting_on_pcp",
+              "sent"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "suggestions": {
+            "items": {
+              "$ref": "#/components/schemas/Suggestion"
+            },
+            "title": "Suggestions",
+            "type": "array"
+          },
+          "tag_suggestions": {
+            "items": {
+              "$ref": "#/components/schemas/TagSuggestion"
+            },
+            "title": "Tag Suggestions",
+            "type": "array"
+          },
+          "tags": {
+            "items": {
+              "$ref": "#/components/schemas/Tag"
+            },
+            "title": "Tags",
+            "type": "array"
+          }
+        },
+        "required": [
+          "card",
+          "state",
+          "received_at",
+          "days_waiting",
+          "specialist",
+          "my_relation",
+          "can_edit",
+          "can_assign"
+        ],
+        "title": "CardView",
+        "type": "object"
+      },
+      "ChartFact": {
+        "additionalProperties": false,
+        "properties": {
+          "found": {
+            "title": "Found",
+            "type": "boolean"
+          },
+          "id": {
+            "description": "pathway fact id",
+            "title": "Id",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ChartItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "found"
+        ],
+        "title": "ChartFact",
+        "type": "object"
+      },
+      "ChartItem": {
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date"
+          },
+          "days_ago": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Days Ago"
+          },
+          "display": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display"
+          },
+          "from_note": {
+            "default": false,
+            "title": "From Note",
+            "type": "boolean"
+          },
+          "ref": {
+            "description": "FHIR id, or the note ref for facts taken from the referral",
+            "title": "Ref",
+            "type": "string"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "value": {
+            "title": "Value"
+          }
+        },
+        "required": [
+          "ref"
+        ],
+        "title": "ChartItem",
+        "type": "object"
+      },
+      "CitedFact": {
+        "additionalProperties": false,
+        "description": "A fact the model chose to put in front of the specialist (verifier checked ref and quote).",
+        "properties": {
+          "fact": {
+            "title": "Fact",
+            "type": "string"
+          },
+          "quote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "exact note words, required when ref is the note",
+            "title": "Quote"
+          },
+          "ref": {
+            "title": "Ref",
+            "type": "string"
+          },
+          "statement": {
+            "title": "Statement",
+            "type": "string"
+          }
+        },
+        "required": [
+          "fact",
+          "ref",
+          "statement"
+        ],
+        "title": "CitedFact",
+        "type": "object"
+      },
+      "Comment": {
+        "additionalProperties": false,
+        "properties": {
+          "at": {
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "author": {
+            "$ref": "#/components/schemas/UserRef"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "author",
+          "at",
+          "text"
+        ],
+        "title": "Comment",
+        "type": "object"
+      },
+      "CommentIn": {
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "CommentIn",
+        "type": "object"
+      },
+      "DecisionGroup": {
+        "additionalProperties": false,
+        "properties": {
+          "facts": {
+            "description": "pathway fact ids; the screen shows their chart values next to the option",
+            "items": {
+              "type": "string"
+            },
+            "title": "Facts",
+            "type": "array"
+          },
+          "group": {
+            "description": "heading shown beside the option, e.g. 'Heart-attack risk and symptoms'",
+            "title": "Group",
+            "type": "string"
+          }
+        },
+        "required": [
+          "group",
+          "facts"
+        ],
+        "title": "DecisionGroup",
+        "type": "object"
+      },
+      "EventIn": {
+        "additionalProperties": false,
+        "properties": {
+          "at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "client time; server time is also stored",
+            "title": "At"
+          },
+          "case_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Case Id"
+          },
+          "ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "source ref for source_viewed",
+            "title": "Ref"
+          },
+          "type": {
+            "enum": [
+              "queue_viewed",
+              "card_opened",
+              "card_closed",
+              "source_viewed"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "title": "EventIn",
+        "type": "object"
+      },
+      "Fit": {
+        "additionalProperties": false,
+        "properties": {
+          "choices": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "fit id -> text, from the pathway",
+            "title": "Choices",
+            "type": "object"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "routing": {
+            "description": "chart-based suggestions (code)",
+            "items": {
+              "$ref": "#/components/schemas/Route"
+            },
+            "title": "Routing",
+            "type": "array"
+          },
+          "suggested": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "model's pick; None unless verified",
+            "title": "Suggested"
+          }
+        },
+        "required": [
+          "choices"
+        ],
+        "title": "Fit",
+        "type": "object"
+      },
+      "FlagHit": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "tier": {
+            "enum": [
+              "emergent",
+              "urgent",
+              "soon",
+              "routine"
+            ],
+            "title": "Tier",
+            "type": "string"
+          },
+          "why": {
+            "description": "what matched, from the checklist",
+            "items": {
+              "type": "string"
+            },
+            "title": "Why",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "tier",
+          "text"
+        ],
+        "title": "FlagHit",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "Hint": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "why": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Why",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ],
+        "title": "Hint",
+        "type": "object"
+      },
+      "InputPatch": {
+        "additionalProperties": false,
+        "description": "Partial SpecialistInput: only the fields given are proposed.",
+        "properties": {
+          "chosen_fit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chosen Fit"
+          },
+          "interim_plan_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Interim Plan Text"
+          },
+          "selected_options": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selected Options"
+          },
+          "selected_tests": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selected Tests"
+          },
+          "urgency_confirmed": {
+            "anyOf": [
+              {
+                "enum": [
+                  "emergent",
+                  "urgent",
+                  "soon",
+                  "routine"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Urgency Confirmed"
+          }
+        },
+        "title": "InputPatch",
+        "type": "object"
+      },
+      "Job": {
+        "additionalProperties": false,
+        "properties": {
+          "case_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Case Id"
+          },
+          "job_id": {
+            "title": "Job Id",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "running",
+              "done",
+              "failed"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id",
+          "status"
+        ],
+        "title": "Job",
+        "type": "object"
+      },
+      "LastResult": {
+        "additionalProperties": false,
+        "properties": {
+          "ago": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ago"
+          },
+          "date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date"
+          },
+          "days_ago": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Days Ago"
+          },
+          "display": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display"
+          },
+          "ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ref"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "value": {
+            "title": "Value"
+          }
+        },
+        "title": "LastResult",
+        "type": "object"
+      },
+      "OptionRow": {
+        "additionalProperties": false,
+        "description": "Never pre-ticked: the specialist decides. `relevant` only sorts and highlights.",
+        "properties": {
+          "decision_facts": {
+            "description": "from the pathway (code)",
+            "items": {
+              "$ref": "#/components/schemas/DecisionGroup"
+            },
+            "title": "Decision Facts",
+            "type": "array"
+          },
+          "depends_on": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Depends On",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "pathway option kind, e.g. advice, med_review",
+            "title": "Kind"
+          },
+          "relevant": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Relevant"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "why": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Why"
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ],
+        "title": "OptionRow",
+        "type": "object"
+      },
+      "Provenance": {
+        "additionalProperties": false,
+        "properties": {
+          "attempts": {
+            "default": 0,
+            "title": "Attempts",
+            "type": "integer"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "model_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Version"
+          },
+          "pathway_version": {
+            "title": "Pathway Version",
+            "type": "string"
+          },
+          "request_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request Hash"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "tokens": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tokens"
+          }
+        },
+        "required": [
+          "run_id",
+          "created_at",
+          "pathway_version"
+        ],
+        "title": "Provenance",
+        "type": "object"
+      },
+      "QueueRow": {
+        "additionalProperties": false,
+        "properties": {
+          "advise_er": {
+            "title": "Advise Er",
+            "type": "boolean"
+          },
+          "age": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Age"
+          },
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "days_waiting": {
+            "title": "Days Waiting",
+            "type": "integer"
+          },
+          "my_relation": {
+            "default": "none",
+            "enum": [
+              "owner",
+              "tagged",
+              "none"
+            ],
+            "title": "My Relation",
+            "type": "string"
+          },
+          "owner": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UserRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reason_label": {
+            "title": "Reason Label",
+            "type": "string"
+          },
+          "requested_specialist": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UserRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sex": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sex"
+          },
+          "state": {
+            "enum": [
+              "new",
+              "in_progress",
+              "waiting_on_pcp",
+              "sent"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "status": {
+            "description": "engine status: verified / needs_manual_review / error",
+            "title": "Status",
+            "type": "string"
+          },
+          "summary": {
+            "description": "model summary, or the note's first sentence when the model failed",
+            "title": "Summary",
+            "type": "string"
+          },
+          "tagged": {
+            "items": {
+              "$ref": "#/components/schemas/UserRef"
+            },
+            "title": "Tagged",
+            "type": "array"
+          },
+          "tier": {
+            "enum": [
+              "emergent",
+              "urgent",
+              "soon",
+              "routine"
+            ],
+            "title": "Tier",
+            "type": "string"
+          }
+        },
+        "required": [
+          "case_id",
+          "tier",
+          "advise_er",
+          "reason_label",
+          "summary",
+          "status",
+          "state",
+          "days_waiting"
+        ],
+        "title": "QueueRow",
+        "type": "object"
+      },
+      "ReferralIn": {
+        "additionalProperties": false,
+        "description": "Live demo (not built yet): a note + a synthetic patient in, a card out.",
+        "properties": {
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "patient_id": {
+            "title": "Patient Id",
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "requested_specialist": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "user id",
+            "title": "Requested Specialist"
+          }
+        },
+        "required": [
+          "patient_id",
+          "note"
+        ],
+        "title": "ReferralIn",
+        "type": "object"
+      },
+      "Route": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "suggest_fit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "None = a note for the specialist, not a fit change",
+            "title": "Suggest Fit"
+          },
+          "why": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Why",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "note"
+        ],
+        "title": "Route",
+        "type": "object"
+      },
+      "SendIn": {
+        "additionalProperties": false,
+        "properties": {
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "optional cover note to the PCP",
+            "title": "Message"
+          },
+          "outcome": {
+            "enum": [
+              "book_visit",
+              "econsult_answer",
+              "redirect",
+              "request_info"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          },
+          "question": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "required for 'request_info'",
+            "title": "Question"
+          },
+          "redirect_to": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "a pathway fit id, required for 'redirect'",
+            "title": "Redirect To"
+          }
+        },
+        "required": [
+          "outcome"
+        ],
+        "title": "SendIn",
+        "type": "object"
+      },
+      "Sent": {
+        "additionalProperties": false,
+        "properties": {
+          "at": {
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "by": {
+            "$ref": "#/components/schemas/UserRef"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          },
+          "outcome": {
+            "enum": [
+              "book_visit",
+              "econsult_answer",
+              "redirect",
+              "request_info"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          },
+          "question": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Question"
+          },
+          "redirect_to": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Redirect To"
+          },
+          "specialist": {
+            "$ref": "#/components/schemas/SpecialistInput",
+            "description": "frozen copy of what was sent"
+          }
+        },
+        "required": [
+          "outcome",
+          "by",
+          "at",
+          "specialist"
+        ],
+        "title": "Sent",
+        "type": "object"
+      },
+      "SpecialistInput": {
+        "additionalProperties": false,
+        "properties": {
+          "chosen_fit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chosen Fit"
+          },
+          "interim_plan_text": {
+            "default": "",
+            "title": "Interim Plan Text",
+            "type": "string"
+          },
+          "selected_options": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Selected Options",
+            "type": "array"
+          },
+          "selected_tests": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Selected Tests",
+            "type": "array"
+          },
+          "urgency_confirmed": {
+            "anyOf": [
+              {
+                "enum": [
+                  "emergent",
+                  "urgent",
+                  "soon",
+                  "routine"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Urgency Confirmed"
+          }
+        },
+        "title": "SpecialistInput",
+        "type": "object"
+      },
+      "Suggestion": {
+        "additionalProperties": false,
+        "properties": {
+          "at": {
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "author": {
+            "$ref": "#/components/schemas/UserRef"
+          },
+          "changes": {
+            "$ref": "#/components/schemas/InputPatch"
+          },
+          "decided_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decided At"
+          },
+          "decided_by": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UserRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "status": {
+            "default": "pending",
+            "enum": [
+              "pending",
+              "accepted",
+              "rejected"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "author",
+          "at",
+          "changes"
+        ],
+        "title": "Suggestion",
+        "type": "object"
+      },
+      "SuggestionIn": {
+        "additionalProperties": false,
+        "properties": {
+          "changes": {
+            "$ref": "#/components/schemas/InputPatch"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "required": [
+          "changes"
+        ],
+        "title": "SuggestionIn",
+        "type": "object"
+      },
+      "Tag": {
+        "additionalProperties": false,
+        "properties": {
+          "at": {
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "by": {
+            "$ref": "#/components/schemas/UserRef"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "user": {
+            "$ref": "#/components/schemas/UserRef"
+          }
+        },
+        "required": [
+          "user",
+          "by",
+          "at"
+        ],
+        "title": "Tag",
+        "type": "object"
+      },
+      "TagIn": {
+        "additionalProperties": false,
+        "properties": {
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "user_id": {
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_id"
+        ],
+        "title": "TagIn",
+        "type": "object"
+      },
+      "TagSuggestion": {
+        "additionalProperties": false,
+        "description": "Code-derived (routing rules / fit point at a subspecialty other than the owner's). Owner confirms.",
+        "properties": {
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/UserRef"
+            },
+            "title": "Candidates",
+            "type": "array"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "subspecialty": {
+            "title": "Subspecialty",
+            "type": "string"
+          }
+        },
+        "required": [
+          "subspecialty",
+          "reason",
+          "candidates"
+        ],
+        "title": "TagSuggestion",
+        "type": "object"
+      },
+      "TestRow": {
+        "additionalProperties": false,
+        "properties": {
+          "depends_on": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Depends On",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "include": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "model's suggestion; None unless verified",
+            "title": "Include"
+          },
+          "last": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LastResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "prechecked": {
+            "description": "from the pathway (code)",
+            "title": "Prechecked",
+            "type": "boolean"
+          },
+          "redo_if": {
+            "items": {},
+            "title": "Redo If",
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "done",
+              "out_of_date",
+              "not_done",
+              "not_recorded_in_source"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "valid_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid Days"
+          },
+          "why": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Why"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "status",
+          "prechecked"
+        ],
+        "title": "TestRow",
+        "type": "object"
+      },
+      "Urgency": {
+        "additionalProperties": false,
+        "properties": {
+          "advise_er": {
+            "description": "final == emergent; the card shows 'advise ER now'",
+            "title": "Advise Er",
+            "type": "boolean"
+          },
+          "checklist_flags": {
+            "description": "always from code, never the model",
+            "items": {
+              "$ref": "#/components/schemas/FlagHit"
+            },
+            "title": "Checklist Flags",
+            "type": "array"
+          },
+          "final": {
+            "description": "max(floor, model) - never below the floor",
+            "enum": [
+              "emergent",
+              "urgent",
+              "soon",
+              "routine"
+            ],
+            "title": "Final",
+            "type": "string"
+          },
+          "floor": {
+            "description": "set by the plain-code red-flag checklist",
+            "enum": [
+              "emergent",
+              "urgent",
+              "soon",
+              "routine"
+            ],
+            "title": "Floor",
+            "type": "string"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "enum": [
+                  "emergent",
+                  "urgent",
+                  "soon",
+                  "routine"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "the model's suggestion; None unless verified",
+            "title": "Model"
+          },
+          "model_flags": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Model Flags",
+            "type": "array"
+          },
+          "reason": {
+            "description": "model's urgency_reason, or a code-written line from the flags",
+            "title": "Reason",
+            "type": "string"
+          },
+          "set_by": {
+            "description": "'model' only when the model raised it above the floor",
+            "enum": [
+              "floor",
+              "model"
+            ],
+            "title": "Set By",
+            "type": "string"
+          }
+        },
+        "required": [
+          "final",
+          "floor",
+          "set_by",
+          "reason",
+          "advise_er"
+        ],
+        "title": "Urgency",
+        "type": "object"
+      },
+      "User": {
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "id": {
+            "description": "stable id, e.g. 'dr-patel'",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "triage_lead",
+              "specialist"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "subspecialty": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "a pathway fit id, e.g. 'electrophysiology'",
+            "title": "Subspecialty"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "email",
+          "role"
+        ],
+        "title": "User",
+        "type": "object"
+      },
+      "UserRef": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "subspecialty": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subspecialty"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "UserRef",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "Lantern API",
+    "version": "0.1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/cards/{case_id}": {
+      "get": {
+        "description": "Owner, tagged specialists and triage leads only.",
+        "operationId": "get_card_cards__case_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Card"
+      }
+    },
+    "/cards/{case_id}/assign": {
+      "post": {
+        "description": "Triage lead only.",
+        "operationId": "assign_cards__case_id__assign_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Assign"
+      }
+    },
+    "/cards/{case_id}/comments": {
+      "post": {
+        "description": "Anyone who can open the card.",
+        "operationId": "comment_cards__case_id__comments_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommentIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Comment"
+      }
+    },
+    "/cards/{case_id}/send": {
+      "post": {
+        "description": "Owner only. Needs confirmed urgency; econsult_answer needs plan text; redirect_to must be a fit choice.\nrequest_info keeps the card editable; the other outcomes lock it.",
+        "operationId": "send_cards__case_id__send_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Send"
+      }
+    },
+    "/cards/{case_id}/specialist": {
+      "put": {
+        "description": "Owner only, not after sending. Ids must be on this card.",
+        "operationId": "save_input_cards__case_id__specialist_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpecialistInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Save Input"
+      }
+    },
+    "/cards/{case_id}/suggestions": {
+      "post": {
+        "description": "Tagged specialists only; the owner edits directly.",
+        "operationId": "suggest_cards__case_id__suggestions_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SuggestionIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Suggest"
+      }
+    },
+    "/cards/{case_id}/suggestions/{sid}/{decision}": {
+      "post": {
+        "description": "Owner only; a suggestion is decided once.",
+        "operationId": "decide_cards__case_id__suggestions__sid___decision__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "title": "Case Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "title": "Sid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "decision",
+            "required": true,
+            "schema": {
+              "enum": [
+                "accept",
+                "reject"
+              ],
+              "title": "Decision",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Decide"
+      }
+    },
+    "/cards/{case_id}/tags": {
+      "post": {
+        "description": "Owner or triage lead.",
+        "operationId": "add_tag_cards__case_id__tags_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "title": "Case Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TagIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Add Tag"
+      }
+    },
+    "/cards/{case_id}/tags/{user_id}": {
+      "delete": {
+        "description": "Owner, triage lead, or the tagged person themselves.",
+        "operationId": "remove_tag_cards__case_id__tags__user_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "case_id",
+            "required": true,
+            "schema": {
+              "title": "Case Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "user_id",
+            "required": true,
+            "schema": {
+              "title": "User Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Remove Tag"
+      }
+    },
+    "/events": {
+      "post": {
+        "description": "Anyone signed in; an event about a card needs permission to open that card.",
+        "operationId": "event_events_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EventIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Event"
+      }
+    },
+    "/me": {
+      "get": {
+        "operationId": "me_me_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Me"
+      }
+    },
+    "/queue": {
+      "get": {
+        "description": "Rows sorted by tier (emergent first), then longest wait. 'unassigned' is for triage leads only.",
+        "operationId": "queue_queue_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "view",
+            "required": false,
+            "schema": {
+              "default": "mine",
+              "enum": [
+                "mine",
+                "tagged",
+                "unassigned",
+                "all"
+              ],
+              "title": "View",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "state",
+            "required": false,
+            "schema": {
+              "default": "open",
+              "enum": [
+                "open",
+                "sent",
+                "any"
+              ],
+              "title": "State",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/QueueRow"
+                  },
+                  "title": "Response Queue Queue Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Queue"
+      }
+    },
+    "/referrals": {
+      "post": {
+        "operationId": "new_referral_referrals_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReferralIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "New Referral"
+      }
+    },
+    "/referrals/{job_id}": {
+      "get": {
+        "operationId": "referral_job_referrals__job_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Referral Job"
+      }
+    },
+    "/specialists": {
+      "get": {
+        "operationId": "specialists_specialists_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/User"
+                  },
+                  "title": "Response Specialists Specialists Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Specialists"
+      }
+    }
+  }
+}
