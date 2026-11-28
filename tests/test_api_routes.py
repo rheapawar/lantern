@@ -119,5 +119,64 @@ class Api(unittest.TestCase):
         self.assertEqual(r.status_code, 501)
 
 
+class GetCard(unittest.TestCase):
+    """GET /cards/{id} on its own (ownership/tags set through the store, not the routes still to build)."""
+    setUpClass = classmethod(Api.setUpClass.__func__)     # same fixture cards as Api, without rerunning its tests
+    setUp = Api.setUp
+
+    def get(self, cid, uid):
+        return self.c.get(f"/cards/{cid}", headers=H(uid))
+
+    def test_unknown_card_is_404_before_permission(self):
+        self.assertEqual(self.get("nope", "dr-chen").status_code, 404)
+
+    def test_outsider_gets_403(self):
+        self.assertEqual(self.get("x2", "dr-chen").status_code, 403)          # x2 is dr-okafor's
+
+    def test_owner(self):
+        v = self.get("x2", "dr-okafor").json()
+        self.assertEqual((v["my_relation"], v["can_edit"], v["can_assign"]), ("owner", True, False))
+        self.assertEqual(v["owner"]["name"], "Dr. Okafor")
+        self.assertEqual(v["requested_specialist"]["id"], "dr-okafor")
+        self.assertEqual(v["tag_suggestions"], [])
+
+    def test_lead_sees_any_card_but_cannot_edit(self):
+        v = self.get("x1", "lead-rivera").json()
+        self.assertEqual((v["my_relation"], v["can_edit"], v["can_assign"]), ("none", False, True))
+        self.assertIsNone(v["owner"])
+
+    def test_tagged_reads_but_cannot_edit(self):
+        api.store.add_tag("x2", "dr-haddad", "dr-okafor", "HF view?")
+        v = self.get("x2", "dr-haddad").json()
+        self.assertEqual((v["my_relation"], v["can_edit"]), ("tagged", False))
+        self.assertEqual((v["tags"][0]["user"]["name"], v["tags"][0]["by"]["id"]), ("Dr. Haddad", "dr-okafor"))
+
+    def test_waiting_on_pcp_stays_editable_sent_does_not(self):
+        from lantern.api.store import now
+        sent = {"outcome": "request_info", "by": "dr-okafor", "at": now(), "question": "Prior ECG?",
+                "specialist": api.store.get("x2").specialist}
+        api.store.send("x2", sent)
+        self.assertTrue(self.get("x2", "dr-okafor").json()["can_edit"])
+        api.store.send("x2", {**sent, "outcome": "book_visit", "question": None})
+        v = self.get("x2", "dr-okafor").json()
+        self.assertEqual((v["state"], v["can_edit"]), ("sent", False))
+        self.assertEqual(v["sent"]["by"]["id"], "dr-okafor")
+
+    def test_days_waiting_stops_at_send(self):
+        import datetime as dt
+        from lantern.api.store import now
+        r = api.store.get("x2")
+        r.received_at = now() - dt.timedelta(days=10)
+        self.assertEqual(self.get("x2", "dr-okafor").json()["days_waiting"], 10)
+        api.store.send("x2", {"outcome": "book_visit", "by": "dr-okafor", "at": now() - dt.timedelta(days=6),
+                              "specialist": r.specialist})
+        self.assertEqual(self.get("x2", "dr-okafor").json()["days_waiting"], 4)
+
+    def test_unknown_user_id_does_not_crash(self):
+        api.store.get("x1").owner = "dr-departed"
+        self.assertEqual(self.get("x1", "lead-rivera").json()["owner"], {"id": "dr-departed", "name": "dr-departed",
+                                                                         "subspecialty": None})
+
+
 if __name__ == "__main__":
     unittest.main()

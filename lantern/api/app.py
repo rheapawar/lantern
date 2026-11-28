@@ -47,6 +47,78 @@ def todo(what):
     raise HTTPException(501, f"not built yet: {what}")
 
 
+# --- permission helpers (the README table is the spec; all permission logic lives here) ---------------
+
+def forbid_unless(ok, message):
+    if not ok:
+        raise HTTPException(403, message)
+
+
+def record(case_id):
+    """The case's store record, or 404. Runs before any permission check."""
+    rec = store.get(case_id)
+    if rec is None:
+        raise HTTPException(404, f"no such card: {case_id}")
+    return rec
+
+
+def relation(rec, user):
+    """'owner', 'tagged' or 'none'. A triage lead who is neither is 'none' (lead rights show as can_assign)."""
+    if rec.owner == user.id:
+        return "owner"
+    if any(t["user"] == user.id for t in rec.tags):
+        return "tagged"
+    return "none"
+
+
+def is_lead(user):
+    return user.role == "triage_lead"
+
+
+def can_view(rec, user):
+    """Owner, tagged specialists and triage leads open cards; anyone else gets 403."""
+    return relation(rec, user) != "none" or is_lead(user)
+
+
+def can_edit(rec, user):
+    """Owner, and not sent. 'waiting_on_pcp' (request_info) stays editable."""
+    return relation(rec, user) == "owner" and rec.state != "sent"
+
+
+def can_see_tag_suggestions(rec, user):
+    return relation(rec, user) in ("owner", "tagged") or is_lead(user)
+
+
+def ref(user_id):
+    """UserRef for a user id; an id missing from config/users.yaml shows as itself instead of crashing."""
+    if user_id is None:
+        return None
+    u = auth.users().get(user_id)
+    return UserRef(id=u.id, name=u.name, subspecialty=u.subspecialty) if u else UserRef(id=user_id, name=user_id)
+
+
+def days_waiting(rec):
+    """Whole days from received to now - or to the send time, once sent."""
+    end = rec.sent["at"] if rec.sent and rec.state == "sent" else now()
+    return max(0, (end - rec.received_at).days)
+
+
+def view(rec, user):
+    """The CardView the screen gets. Copies and converts only (ids -> UserRefs); no decisions."""
+    return CardView(
+        card=rec.card, state=rec.state, received_at=rec.received_at, days_waiting=days_waiting(rec),
+        owner=ref(rec.owner), requested_specialist=ref(rec.requested),
+        tags=[Tag(user=ref(t["user"]), by=ref(t["by"]), at=t["at"], note=t.get("note")) for t in rec.tags],
+        tag_suggestions=[] if can_see_tag_suggestions(rec, user) else [],      # built in a later step
+        specialist=rec.specialist,
+        comments=[Comment(id=c["id"], author=ref(c["author"]), at=c["at"], text=c["text"]) for c in rec.comments],
+        suggestions=[Suggestion(id=s["id"], author=ref(s["author"]), at=s["at"], changes=s["changes"],
+                                note=s.get("note"), status=s["status"], decided_by=ref(s.get("decided_by")),
+                                decided_at=s.get("decided_at")) for s in rec.suggestions],
+        sent=Sent(**{**rec.sent, "by": ref(rec.sent["by"])}) if rec.sent else None,
+        my_relation=relation(rec, user), can_edit=can_edit(rec, user), can_assign=is_lead(user))
+
+
 # --- who am I / who's on the team (done: use these as the pattern) ---------------------------------
 
 @app.get("/me", response_model=User)
@@ -73,7 +145,10 @@ def queue(view: Literal["mine", "tagged", "unassigned", "all"] = "mine",
 @app.get("/cards/{case_id}", response_model=CardView)
 def get_card(case_id: str, user: User = Depends(current_user)):
     """Owner, tagged specialists and triage leads only."""
-    todo("get card")
+    rec = record(case_id)
+    forbid_unless(can_view(rec, user), "you can't open this card: only its owner, tagged specialists and "
+                                       "triage leads can")
+    return view(rec, user)
 
 
 @app.put("/cards/{case_id}/specialist", response_model=CardView)

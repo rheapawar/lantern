@@ -10,13 +10,18 @@ a test fails if it's stale). Docs UI: http://localhost:8000/docs
 
 | | triage lead | owner | tagged | others |
 |---|---|---|---|---|
-| queue (`mine`/`tagged`/`all`) | yes | yes | yes | yes |
-| unassigned pool, assign | yes | | | |
-| open card, comment | yes | yes | yes | |
+| queue `mine` / `tagged` | yes | yes | yes | yes |
+| queue `all`, unassigned pool, assign | yes | | | |
+| open card (`GET /cards/{id}`; anyone else gets 403), comment | yes | yes | yes | |
+| see tag suggestions on the card | yes | yes | yes | |
 | tag / untag | yes | yes | untag self | |
-| edit ticks, plan, fit, urgency; send | | yes | | |
+| edit ticks, plan, fit, urgency; send - until sent (`request_info` -> `waiting_on_pcp` stays editable) | | yes | | |
 | suggest changes | | | yes | |
 | accept / reject suggestions | | yes | | |
+
+On the card: `can_edit` = you are the owner and the state is not `sent`; `can_assign` = you are a triage lead.
+`my_relation` is `owner`, `tagged` or `none` (a triage lead who is neither sees `none`). Unknown case id -> 404,
+checked before permission.
 
 A referral that names a specialist (`cases/requested_specialists.yaml` -> meta.json -> card) goes straight to
 them; everything else lands in the unassigned pool. Send outcomes: `book_visit`, `econsult_answer` (needs plan
