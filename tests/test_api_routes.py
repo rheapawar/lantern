@@ -240,5 +240,51 @@ class Queue(unittest.TestCase):
         self.assertEqual(r["summary"], fixtures.NOTE.split(". ")[0] + ".")
 
 
+class AssignAndTags(unittest.TestCase):
+    setUpClass = classmethod(Api.setUpClass.__func__)
+    setUp = Api.setUp
+
+    def post(self, url, uid, **body):
+        return self.c.post(url, json=body, headers=H(uid))
+
+    def send_x2(self):
+        from lantern.api.store import now
+        api.store.send("x2", {"outcome": "book_visit", "by": "dr-okafor", "at": now(),
+                              "specialist": api.store.get("x2").specialist})
+
+    def test_assign_unknown_user_and_locked(self):
+        self.assertEqual(self.post("/cards/x1/assign", "lead-rivera", user_id="dr-nobody").status_code, 422)
+        self.assertEqual(self.post("/cards/nope/assign", "lead-rivera", user_id="dr-chen").status_code, 404)
+        self.send_x2()
+        self.assertEqual(self.post("/cards/x2/assign", "lead-rivera", user_id="dr-chen").status_code, 409)
+
+    def test_assign_drops_new_owner_from_tags(self):
+        self.post("/cards/x1/tags", "lead-rivera", user_id="dr-chen")
+        v = self.post("/cards/x1/assign", "lead-rivera", user_id="dr-chen").json()
+        self.assertEqual((v["owner"]["id"], v["tags"]), ("dr-chen", []))
+
+    def test_tagging_rules(self):
+        self.assertEqual(self.post("/cards/x2/tags", "dr-okafor", user_id="dr-okafor").status_code, 422)  # owner
+        self.assertEqual(self.post("/cards/x2/tags", "dr-okafor", user_id="dr-nobody").status_code, 422)
+        self.post("/cards/x2/tags", "dr-okafor", user_id="dr-haddad", note="HF?")
+        v = self.post("/cards/x2/tags", "dr-okafor", user_id="dr-haddad").json()                         # no-op
+        self.assertEqual([(t["user"]["id"], t["by"]["id"], t["note"]) for t in v["tags"]],
+                         [("dr-haddad", "dr-okafor", "HF?")])
+        self.assertEqual(self.post("/cards/x2/tags", "dr-haddad", user_id="dr-chen").status_code, 403)    # tagged can't tag
+
+    def test_tag_and_untag_still_allowed_after_sending(self):
+        self.send_x2()
+        self.assertEqual(self.post("/cards/x2/tags", "dr-okafor", user_id="dr-chen").status_code, 200)
+        self.assertEqual(self.c.delete("/cards/x2/tags/dr-chen", headers=H("dr-chen")).status_code, 200)  # untag self
+
+    def test_untag_permissions(self):
+        self.post("/cards/x2/tags", "dr-okafor", user_id="dr-haddad")
+        self.post("/cards/x2/tags", "dr-okafor", user_id="dr-chen")
+        self.assertEqual(self.c.delete("/cards/x2/tags/dr-haddad", headers=H("dr-chen")).status_code, 403)
+        self.assertEqual(self.c.delete("/cards/x2/tags/dr-moreau", headers=H("dr-okafor")).status_code, 404)
+        v = self.c.delete("/cards/x2/tags/dr-haddad", headers=H("lead-rivera")).json()
+        self.assertEqual([t["user"]["id"] for t in v["tags"]], ["dr-chen"])
+
+
 if __name__ == "__main__":
     unittest.main()

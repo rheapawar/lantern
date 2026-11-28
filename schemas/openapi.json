@@ -1945,7 +1945,7 @@
     },
     "/cards/{case_id}/assign": {
       "post": {
-        "description": "Triage lead only.",
+        "description": "Triage lead only; not after sending. The new owner is dropped from the tags.",
         "operationId": "assign_cards__case_id__assign_post",
         "parameters": [
           {
@@ -2257,7 +2257,7 @@
     },
     "/cards/{case_id}/tags": {
       "post": {
-        "description": "Owner or triage lead.",
+        "description": "Owner or triage lead; still allowed after sending. Tagging the owner is refused; re-tagging is a no-op.",
         "operationId": "add_tag_cards__case_id__tags_post",
         "parameters": [
           {
@@ -2307,7 +2307,7 @@
     },
     "/cards/{case_id}/tags/{user_id}": {
       "delete": {
-        "description": "Owner, triage lead, or the tagged person themselves.",
+        "description": "Owner, triage lead, or the tagged person themselves; still allowed after sending.",
         "operationId": "remove_tag_cards__case_id__tags__user_id__delete",
         "parameters": [
           {

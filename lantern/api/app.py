@@ -90,6 +90,19 @@ def can_see_tag_suggestions(rec, user):
     return relation(rec, user) in ("owner", "tagged") or is_lead(user)
 
 
+def known_user(user_id):
+    """422 unless the id is in config/users.yaml."""
+    if user_id not in auth.users():
+        raise HTTPException(422, f"unknown user: {user_id}")
+    return user_id
+
+
+def not_locked(rec, what):
+    """409 once the card is sent ('waiting_on_pcp' is not locked)."""
+    if rec.state == "sent":
+        raise HTTPException(409, f"this card has been sent; {what} is locked")
+
+
 def ref(user_id):
     """UserRef for a user id; an id missing from config/users.yaml shows as itself instead of crashing."""
     if user_id is None:
@@ -213,20 +226,35 @@ def send(case_id: str, body: SendIn, user: User = Depends(current_user)):
 
 @app.post("/cards/{case_id}/assign", response_model=CardView)
 def assign(case_id: str, body: AssignIn, user: User = Depends(current_user)):
-    """Triage lead only."""
-    todo("assign")
+    """Triage lead only; not after sending. The new owner is dropped from the tags."""
+    rec = record(case_id)
+    forbid_unless(is_lead(user), "only a triage lead can assign cards")
+    not_locked(rec, "assignment")
+    store.assign(case_id, known_user(body.user_id))
+    return view(rec, user)
 
 
 @app.post("/cards/{case_id}/tags", response_model=CardView)
 def add_tag(case_id: str, body: TagIn, user: User = Depends(current_user)):
-    """Owner or triage lead."""
-    todo("tag")
+    """Owner or triage lead; still allowed after sending. Tagging the owner is refused; re-tagging is a no-op."""
+    rec = record(case_id)
+    forbid_unless(relation(rec, user) == "owner" or is_lead(user), "only the owner or a triage lead can tag")
+    if known_user(body.user_id) == rec.owner:
+        raise HTTPException(422, f"{body.user_id} already owns this card")
+    store.add_tag(case_id, body.user_id, user.id, body.note)
+    return view(rec, user)
 
 
 @app.delete("/cards/{case_id}/tags/{user_id}", response_model=CardView)
 def remove_tag(case_id: str, user_id: str, user: User = Depends(current_user)):
-    """Owner, triage lead, or the tagged person themselves."""
-    todo("untag")
+    """Owner, triage lead, or the tagged person themselves; still allowed after sending."""
+    rec = record(case_id)
+    forbid_unless(relation(rec, user) == "owner" or is_lead(user) or user_id == user.id,
+                  "only the owner, a triage lead or the tagged person can remove a tag")
+    if not any(t["user"] == user_id for t in rec.tags):
+        raise HTTPException(404, f"{user_id} is not tagged on this card")
+    store.remove_tag(case_id, user_id)
+    return view(rec, user)
 
 
 # --- comments and suggestions ------------------------------------------------------------------------
