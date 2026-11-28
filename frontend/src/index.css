@@ -1,15 +1,104 @@
+/* Lantern theme: soft warm white, stone, lamp-brown accent (from the pitch deck).
+   Urgency colours are muted but distinct; every use also carries a text label. */
 :root {
-  --bg: #ffffff;
-  --fg: #1a1a1a;
-  --muted: #5c5c5c;
-  --line: #d9d9d9;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  line-height: 1.45;
+  --bg: #ebe7df;          /* stone */
+  --surface: #fffdf9;     /* soft white panel */
+  --surface-2: #f5f0e8;   /* cream, for nested areas */
+  --fg: #1f1a17;
+  --muted: #6b625a;
+  --line: #ddd5ca;
+  --accent: #6e4530;      /* lamp brown */
+  --accent-soft: #efe4d8;
+  --focus: #b0743f;
+
+  --emergent: #a3261b;  --emergent-bg: #fbe9e6;
+  --urgent: #9c4f0f;    --urgent-bg: #fbeedd;
+  --soon: #6f5d12;      --soon-bg: #f5efd6;
+  --routine: #46644a;   --routine-bg: #e7eee5;
+  --warn: #8a5a00;      --warn-bg: #fdf3dc;
+
+  --serif: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
+  --sans: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.5;
   color: var(--fg);
   background: var(--bg);
+  -webkit-font-smoothing: antialiased;
 }
+
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
   background: var(--bg);
+  min-height: 100vh;
+}
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  margin: 0;
+}
+
+a { color: var(--accent); }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+button, select, input, textarea { font: inherit; color: inherit; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- app shell ---------- */
+.shell-header {
+  display: flex; align-items: center; gap: 24px;
+  padding: 14px 32px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.wordmark {
+  font-family: var(--serif); font-size: 30px; font-weight: 500;
+  color: var(--fg); text-decoration: none; line-height: 1;
+}
+.wordmark-dot {
+  display: inline-block; width: 10px; height: 10px; margin-left: 4px;
+  border-radius: 50%; background: radial-gradient(circle, #f6d9a8, #c98a4a);
+  box-shadow: 0 0 10px #e7b67a;
+  vertical-align: super;
+}
+.shell-spacer { flex: 1; }
+.mode-pill {
+  font-size: 12px; color: var(--muted);
+  border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px;
+}
+.user-picker { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.user-picker select {
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px;
+  padding: 5px 8px; color: var(--fg);
+}
+.shell-main { max-width: 1120px; margin: 0 auto; padding: 32px; }
+
+.empty-state {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  padding: 40px; text-align: center; color: var(--muted);
+}
+.empty-state h2 { color: var(--fg); font-size: 28px; margin-bottom: 8px; }
+
+.error-box {
+  background: var(--emergent-bg); color: var(--emergent);
+  border: 1px solid currentColor; border-radius: 6px; padding: 10px 14px;
+}
+
+@media (max-width: 720px) {
+  .shell-header { padding: 12px 16px; flex-wrap: wrap; gap: 12px; }
+  .shell-main { padding: 20px 16px; }
 }
