@@ -28,6 +28,20 @@ them; everything else lands in the unassigned pool. Send outcomes: `book_visit`,
 text), `redirect` (needs `redirect_to`, a fit id), `request_info` (needs `question`; card stays editable).
 Sending needs a confirmed urgency and locks the card.
 
+## Storage: in memory or Postgres
+
+In memory (default) is for tests and frontend work and resets on restart. Postgres keeps everything:
+
+    docker compose up -d                                         # Postgres 16 in Docker, data in a named volume
+    .venv/bin/alembic upgrade head                               # create / update the tables
+    .venv/bin/python -m lantern.db.import_run runs/<run_id>      # load a run's cards (repeatable; keeps workflow)
+    LANTERN_STORE=postgres LANTERN_AUTH=dev .venv/bin/uvicorn lantern.api.app:app --reload
+
+Both stores have the same methods and pass the same route tests (`tests/test_api_routes.py` runs each class on
+both; the Postgres runs use a separate `lantern_test` database and skip if Postgres isn't up). Tables:
+`lantern/db/models.py`; item-level analysis: the `card_items` view (one row per fact / cited fact / test /
+option, derived from the stored cards). Held-out runs and `label.json` never go into the database.
+
 ## Sign-in (hosted OIDC provider, e.g. Auth0)
 
 1. In the provider, create an **API** (its identifier is `OIDC_AUDIENCE`) and a **single-page application**
@@ -47,5 +61,4 @@ launch (also OAuth 2 / OIDC). `LANTERN_AUTH=dev` refuses to start when `LANTERN_
   needs `urgency_note` to send (contract 0.4).
 - Real sign-in (`auth.py` TODO) - steps above.
 - `POST /referrals` + `GET /referrals/{job}` (live demo) return 501; the shapes are fixed.
-- The store is in memory (resets on restart). Day 3's Postgres store implements the same methods (`store.py`).
 - Assignment suggestions (match the card's fit to a subspecialty, then fewest open cards) - later.

@@ -6,9 +6,11 @@ and work until they pass. Add your own for edge cases you decide.
 """
 import json
 import os
+import sys
 import unittest
 
 os.environ["LANTERN_AUTH"] = "dev"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.environ.pop("LANTERN_RUN", None)
 
 from fastapi.testclient import TestClient  # noqa: E402
@@ -29,7 +31,19 @@ def H(uid):
     return {"Authorization": f"Bearer dev:{uid}"}
 
 
-class Api(unittest.TestCase):
+class StoreMixin:
+    """Which store the route tests run against. The Postgres variants at the bottom override both methods."""
+
+    def new_store(self):
+        return InMemoryStore()
+
+    def set_record(self, case_id, **fields):
+        """Test-only setup the routes don't offer (backdate received_at, set an unknown owner)."""
+        for k, v in fields.items():
+            setattr(api.store.get(case_id), k, v)
+
+
+class Api(StoreMixin, unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         case = fixtures.case()
@@ -38,7 +52,7 @@ class Api(unittest.TestCase):
                               {"run_id": "t", "created_at": "2026-11-28T00:00:00", "pathway_version": P["version"]})
 
     def setUp(self):
-        api.store = InMemoryStore()
+        api.store = self.new_store()
         api.store.add_card(self.card.model_copy(update={"case_id": "x1"}))                       # unassigned
         api.store.add_card(self.card.model_copy(update={"case_id": "x2", "requested_specialist": "dr-okafor"}))
         self.c = TestClient(api.app)
@@ -121,7 +135,7 @@ class Api(unittest.TestCase):
         self.assertEqual(r.status_code, 501)
 
 
-class GetCard(unittest.TestCase):
+class GetCard(StoreMixin, unittest.TestCase):
     """GET /cards/{id} on its own (ownership/tags set through the store, not the routes still to build)."""
     setUpClass = classmethod(Api.setUpClass.__func__)     # same fixture cards as Api, without rerunning its tests
     setUp = Api.setUp
@@ -167,27 +181,26 @@ class GetCard(unittest.TestCase):
     def test_days_waiting_stops_at_send(self):
         import datetime as dt
         from lantern.api.store import now
-        r = api.store.get("x2")
-        r.received_at = now() - dt.timedelta(days=10)
+        self.set_record("x2", received_at=now() - dt.timedelta(days=10))
         self.assertEqual(self.get("x2", "dr-okafor").json()["days_waiting"], 10)
         api.store.send("x2", {"outcome": "book_visit", "by": "dr-okafor", "at": now() - dt.timedelta(days=6),
-                              "specialist": r.specialist})
+                              "specialist": api.store.get("x2").specialist})
         self.assertEqual(self.get("x2", "dr-okafor").json()["days_waiting"], 4)
 
     def test_unknown_user_id_does_not_crash(self):
-        api.store.get("x1").owner = "dr-departed"
+        self.set_record("x1", owner="dr-departed")
         self.assertEqual(self.get("x1", "lead-rivera").json()["owner"], {"id": "dr-departed", "name": "dr-departed",
                                                                          "subspecialty": None})
 
 
-class Queue(unittest.TestCase):
+class Queue(StoreMixin, unittest.TestCase):
     """GET /queue: views, lead-only views, open/sent filter, order, row contents."""
     setUpClass = classmethod(Api.setUpClass.__func__)
 
     def setUp(self):
         import datetime as dt
         from lantern.api.store import now
-        api.store = InMemoryStore()
+        api.store = self.new_store()
         tier = lambda t: self.card.urgency.model_copy(update={"final": t, "advise_er": t == "emergent"})
         add = lambda cid, t, days, **kw: api.store.add_card(
             self.card.model_copy(update={"case_id": cid, "urgency": tier(t), **kw}), now() - dt.timedelta(days=days))
@@ -242,7 +255,7 @@ class Queue(unittest.TestCase):
         self.assertEqual(r["summary"], fixtures.NOTE.split(". ")[0] + ".")
 
 
-class AssignAndTags(unittest.TestCase):
+class AssignAndTags(StoreMixin, unittest.TestCase):
     setUpClass = classmethod(Api.setUpClass.__func__)
     setUp = Api.setUp
 
@@ -288,7 +301,7 @@ class AssignAndTags(unittest.TestCase):
         self.assertEqual([t["user"]["id"] for t in v["tags"]], ["dr-chen"])
 
 
-class CommentsAndSuggestions(unittest.TestCase):
+class CommentsAndSuggestions(StoreMixin, unittest.TestCase):
     setUpClass = classmethod(Api.setUpClass.__func__)
 
     def setUp(self):
@@ -338,7 +351,7 @@ class CommentsAndSuggestions(unittest.TestCase):
         self.assertEqual(self.post(f"/cards/x2/suggestions/{sid}/accept", "dr-okafor").status_code, 409)
 
 
-class EditAndSend(unittest.TestCase):
+class EditAndSend(StoreMixin, unittest.TestCase):
     setUpClass = classmethod(Api.setUpClass.__func__)
     setUp = Api.setUp
 
@@ -391,7 +404,7 @@ class EditAndSend(unittest.TestCase):
         self.assertEqual(self.send(outcome="book_visit").status_code, 409)                   # locked now
 
 
-class Events(unittest.TestCase):
+class Events(StoreMixin, unittest.TestCase):
     setUpClass = classmethod(Api.setUpClass.__func__)
     setUp = Api.setUp
 
@@ -409,6 +422,34 @@ class Events(unittest.TestCase):
         self.assertEqual((e["user"], e["type"], e["case_id"], e["ref"]), ("dr-okafor", "source_viewed", "x2",
                                                                           "Observation/ldl"))
         self.assertIsNotNone(e["server_at"])
+
+
+# --- every route test above, again on PostgresStore ---------------------------------------------------
+import pg  # noqa: E402  (tests/pg.py)
+
+
+class PostgresMixin:
+    @classmethod
+    def setUpClass(cls):
+        cls.engine = pg.engine_or_skip()
+        super().setUpClass()
+
+    def new_store(self):
+        from lantern.db.store import PostgresStore
+        pg.wipe(self.engine)
+        return PostgresStore(engine=self.engine)
+
+    def set_record(self, case_id, **fields):
+        from lantern.db.models import Referral
+        with api.store.Session.begin() as s:
+            ref = s.get(Referral, case_id)
+            for k, v in fields.items():
+                setattr(ref, k, v)
+
+
+for _cls in (Api, GetCard, Queue, AssignAndTags, CommentsAndSuggestions, EditAndSend, Events):
+    globals()[_cls.__name__ + "OnPostgres"] = type(_cls.__name__ + "OnPostgres", (PostgresMixin, _cls), {})
+del _cls
 
 
 if __name__ == "__main__":
