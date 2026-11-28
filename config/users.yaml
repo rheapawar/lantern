@@ -1,0 +1,10 @@
+# Who can sign in, and their role. The email must match what the sign-in provider puts in the token.
+# Replace the example emails with real accounts you control before turning on real sign-in.
+# subspecialty is a pathway fit id (pathways/cardiology.json -> fits).
+users:
+  - {id: lead-rivera,  name: "Dr. Rivera (triage lead)", email: "triage@example.org",  role: triage_lead, subspecialty: general_cardiology}
+  - {id: dr-okafor,    name: "Dr. Okafor",  email: "okafor@example.org",  role: specialist, subspecialty: general_cardiology}
+  - {id: dr-lindqvist, name: "Dr. Lindqvist", email: "lindqvist@example.org", role: specialist, subspecialty: electrophysiology}
+  - {id: dr-haddad,    name: "Dr. Haddad",  email: "haddad@example.org",  role: specialist, subspecialty: heart_failure}
+  - {id: dr-chen,      name: "Dr. Chen",    email: "chen@example.org",    role: specialist, subspecialty: hypertension_preventive}
+  - {id: dr-moreau,    name: "Dr. Moreau",  email: "moreau@example.org",  role: specialist, subspecialty: interventional}
