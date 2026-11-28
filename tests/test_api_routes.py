@@ -286,5 +286,55 @@ class AssignAndTags(unittest.TestCase):
         self.assertEqual([t["user"]["id"] for t in v["tags"]], ["dr-chen"])
 
 
+class CommentsAndSuggestions(unittest.TestCase):
+    setUpClass = classmethod(Api.setUpClass.__func__)
+
+    def setUp(self):
+        Api.setUp(self)
+        api.store.add_tag("x2", "dr-haddad", "dr-okafor", None)
+        self.t = self.card.tests[0].id
+
+    def post(self, url, uid, **body):
+        return self.c.post(url, json=body, headers=H(uid))
+
+    def send_x2(self):
+        from lantern.api.store import now
+        api.store.send("x2", {"outcome": "book_visit", "by": "dr-okafor", "at": now(),
+                              "specialist": api.store.get("x2").specialist})
+
+    def test_comments(self):
+        self.assertEqual(self.post("/cards/x2/comments", "dr-chen", text="hi").status_code, 403)    # can't open
+        self.assertEqual(self.post("/cards/x2/comments", "dr-haddad", text="").status_code, 422)
+        self.send_x2()
+        v = self.post("/cards/x2/comments", "lead-rivera", text="still discussable").json()        # after sending
+        self.assertEqual((v["comments"][0]["author"]["id"], v["comments"][0]["text"]),
+                         ("lead-rivera", "still discussable"))
+
+    def test_who_can_suggest(self):
+        body = {"changes": {"selected_tests": [self.t]}}
+        self.assertIn("edits the card directly", self.post("/cards/x2/suggestions", "dr-okafor", **body).text)
+        self.assertEqual(self.post("/cards/x2/suggestions", "lead-rivera", **body).status_code, 403)
+        self.assertEqual(self.post("/cards/x2/suggestions", "dr-haddad", changes={}).status_code, 422)
+        self.assertEqual(self.post("/cards/x2/suggestions", "dr-haddad",
+                                   changes={"selected_options": ["start_new_drug"]}).status_code, 422)
+        self.send_x2()
+        self.assertEqual(self.post("/cards/x2/suggestions", "dr-haddad", **body).status_code, 409)
+
+    def test_decide_once_reject_keeps_input(self):
+        sid = self.post("/cards/x2/suggestions", "dr-haddad", changes={"selected_tests": [self.t]}).json()[
+            "suggestions"][0]["id"]
+        self.assertEqual(self.post(f"/cards/x2/suggestions/nope/accept", "dr-okafor").status_code, 404)
+        v = self.post(f"/cards/x2/suggestions/{sid}/reject", "dr-okafor").json()
+        self.assertEqual((v["suggestions"][0]["status"], v["specialist"]["selected_tests"], v["state"]),
+                         ("rejected", [], "new"))
+        self.assertEqual(self.post(f"/cards/x2/suggestions/{sid}/accept", "dr-okafor").status_code, 409)
+
+    def test_no_deciding_after_sending(self):
+        sid = self.post("/cards/x2/suggestions", "dr-haddad", changes={"selected_tests": [self.t]}).json()[
+            "suggestions"][0]["id"]
+        self.send_x2()
+        self.assertEqual(self.post(f"/cards/x2/suggestions/{sid}/accept", "dr-okafor").status_code, 409)
+
+
 if __name__ == "__main__":
     unittest.main()

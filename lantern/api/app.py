@@ -103,6 +103,18 @@ def not_locked(rec, what):
         raise HTTPException(409, f"this card has been sent; {what} is locked")
 
 
+def check_ids(card, changes: dict):
+    """422 unless every ticked test/option and the chosen fit belong to THIS card (used by edit and suggest)."""
+    bad = []
+    tests, options = {t.id for t in card.tests}, {o.id for o in card.options}
+    bad += [f"test '{t}'" for t in (changes.get("selected_tests") or []) if t not in tests]
+    bad += [f"option '{o}'" for o in (changes.get("selected_options") or []) if o not in options]
+    if changes.get("chosen_fit") and changes["chosen_fit"] not in card.fit.choices:
+        bad.append(f"fit '{changes['chosen_fit']}'")
+    if bad:
+        raise HTTPException(422, "not on this card: " + ", ".join(bad))
+
+
 def ref(user_id):
     """UserRef for a user id; an id missing from config/users.yaml shows as itself instead of crashing."""
     if user_id is None:
@@ -261,20 +273,42 @@ def remove_tag(case_id: str, user_id: str, user: User = Depends(current_user)):
 
 @app.post("/cards/{case_id}/comments", response_model=CardView)
 def comment(case_id: str, body: CommentIn, user: User = Depends(current_user)):
-    """Anyone who can open the card."""
-    todo("comment")
+    """Anyone who can open the card; still allowed after sending."""
+    rec = record(case_id)
+    forbid_unless(can_view(rec, user), "you can't open this card, so you can't comment on it")
+    store.add_comment(case_id, user.id, body.text)
+    return view(rec, user)
 
 
 @app.post("/cards/{case_id}/suggestions", response_model=CardView)
 def suggest(case_id: str, body: SuggestionIn, user: User = Depends(current_user)):
-    """Tagged specialists only; the owner edits directly."""
-    todo("suggest")
+    """Tagged specialists only (the owner edits directly); not after sending. Ids must be on this card."""
+    rec = record(case_id)
+    rel = relation(rec, user)
+    forbid_unless(rel == "tagged", "the owner edits the card directly" if rel == "owner"
+                  else "only tagged specialists can suggest changes")
+    not_locked(rec, "suggesting")
+    changes = body.changes.model_dump(exclude_none=True)
+    if not changes:
+        raise HTTPException(422, "a suggestion needs at least one change")
+    check_ids(rec.card, changes)
+    store.add_suggestion(case_id, user.id, changes, body.note)
+    return view(rec, user)
 
 
 @app.post("/cards/{case_id}/suggestions/{sid}/{decision}", response_model=CardView)
 def decide(case_id: str, sid: str, decision: Literal["accept", "reject"], user: User = Depends(current_user)):
-    """Owner only; a suggestion is decided once."""
-    todo("accept/reject suggestion")
+    """Owner only; not after sending; a suggestion is decided once. Accepting merges it into the owner's input."""
+    rec = record(case_id)
+    forbid_unless(relation(rec, user) == "owner", "only the owner can accept or reject suggestions")
+    not_locked(rec, "deciding suggestions")
+    s = next((x for x in rec.suggestions if x["id"] == sid), None)
+    if s is None:
+        raise HTTPException(404, f"no such suggestion: {sid}")
+    if s["status"] != "pending":
+        raise HTTPException(409, f"this suggestion was already {s['status']}")
+    store.decide_suggestion(case_id, sid, decision == "accept", user.id)
+    return view(rec, user)
 
 
 # --- events and live demo ----------------------------------------------------------------------------

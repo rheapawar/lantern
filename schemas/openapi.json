@@ -1995,7 +1995,7 @@
     },
     "/cards/{case_id}/comments": {
       "post": {
-        "description": "Anyone who can open the card.",
+        "description": "Anyone who can open the card; still allowed after sending.",
         "operationId": "comment_cards__case_id__comments_post",
         "parameters": [
           {
@@ -2145,7 +2145,7 @@
     },
     "/cards/{case_id}/suggestions": {
       "post": {
-        "description": "Tagged specialists only; the owner edits directly.",
+        "description": "Tagged specialists only (the owner edits directly); not after sending. Ids must be on this card.",
         "operationId": "suggest_cards__case_id__suggestions_post",
         "parameters": [
           {
@@ -2195,7 +2195,7 @@
     },
     "/cards/{case_id}/suggestions/{sid}/{decision}": {
       "post": {
-        "description": "Owner only; a suggestion is decided once.",
+        "description": "Owner only; not after sending; a suggestion is decided once. Accepting merges it into the owner's input.",
         "operationId": "decide_cards__case_id__suggestions__sid___decision__post",
         "parameters": [
           {
