@@ -15,7 +15,7 @@ from sqlalchemy import delete, select
 from lantern.api.store import Record, now
 from lantern.card import Card, SpecialistInput
 from lantern.db.engine import make_engine, make_sessionmaker
-from lantern.db.models import (CardRow, CommentRow, EventRow, Referral, SendRow, SuggestionRow, TagRow)
+from lantern.db.models import (CardRow, CommentRow, EventRow, JobRow, Referral, SendRow, SuggestionRow, TagRow)
 
 
 def _jsonable(d):
@@ -29,7 +29,7 @@ class PostgresStore:
         self.Session = make_sessionmaker(self.engine)
 
     # --- loading --------------------------------------------------------------------------------------
-    def add_card(self, card: Card, received_at=None, owner=None):
+    def add_card(self, card: Card, received_at=None, owner=None, referred_by=None):
         """Add a referral + its card, or - if the case already exists - replace only the card (re-import of a
         run): the referral's workflow (owner, state, input, tags, comments, sends) is kept."""
         card = Card.model_validate(card.model_dump(mode="json"))
@@ -40,7 +40,8 @@ class PostgresStore:
                                referral_date=card.referral_date, note=card.note,
                                requested_specialist=card.requested_specialist,
                                received_at=received_at or now(), state="new",
-                               owner=owner or card.requested_specialist, specialist=SpecialistInput().model_dump())
+                               owner=owner or card.requested_specialist, referred_by=referred_by,
+                               specialist=SpecialistInput().model_dump())
                 s.add(ref)
                 s.flush()
             row = s.get(CardRow, card.case_id) or CardRow(case_id=card.case_id)
@@ -65,7 +66,7 @@ class PostgresStore:
     def _record(self, s, ref):
         cardrow = s.get(CardRow, ref.case_id)
         r = Record(Card.model_validate(cardrow.card), ref.received_at)
-        r.state, r.owner, r.requested = ref.state, ref.owner, ref.requested_specialist
+        r.state, r.owner, r.requested, r.referred_by = ref.state, ref.owner, ref.requested_specialist, ref.referred_by
         r.specialist = SpecialistInput.model_validate(ref.specialist or {})
         r.tags = [{"user": t.user_id, "by": t.by, "at": t.at, "note": t.note}
                   for t in s.scalars(select(TagRow).where(TagRow.case_id == ref.case_id).order_by(TagRow.id))]
@@ -92,6 +93,54 @@ class PostgresStore:
         with self.Session() as s:
             refs = s.scalars(select(Referral).join(CardRow, CardRow.case_id == Referral.case_id)).all()
             return [self._record(s, ref) for ref in refs]
+
+    def referrals_by(self, user_id):
+        with self.Session() as s:
+            refs = s.scalars(select(Referral).join(CardRow, CardRow.case_id == Referral.case_id)
+                             .where(Referral.referred_by == user_id)).all()
+            return [self._record(s, ref) for ref in refs]
+
+    # --- jobs (PCP referrals being turned into cards) -------------------------------------------------
+    JOB_FIELDS = ("job_id", "status", "patient_id", "reason", "note", "requested_specialist", "submitted_by",
+                  "submitted_at", "started_at", "finished_at", "case_id", "error")
+
+    def _job(self, row):
+        return {k: getattr(row, k) for k in self.JOB_FIELDS}
+
+    def create_job(self, job: dict):
+        with self.Session.begin() as s:
+            row = JobRow(status="queued", **job)
+            s.add(row)
+            s.flush()
+            return self._job(row)
+
+    def get_job(self, job_id):
+        with self.Session() as s:
+            row = s.get(JobRow, job_id)
+            return self._job(row) if row else None
+
+    def update_job(self, job_id, **fields):
+        with self.Session.begin() as s:
+            row = s.get(JobRow, job_id, with_for_update=True)
+            for k, v in fields.items():
+                setattr(row, k, v)
+
+    def jobs_for(self, user_id):
+        with self.Session() as s:
+            return [self._job(r) for r in s.scalars(select(JobRow).where(JobRow.submitted_by == user_id)
+                                                     .order_by(JobRow.submitted_at))]
+
+    def count_jobs(self, *statuses):
+        with self.Session() as s:
+            return len(s.scalars(select(JobRow.job_id).where(JobRow.status.in_(statuses))).all())
+
+    def fail_unfinished_jobs(self, why):
+        """At startup: a job still queued/running belonged to a process that is gone."""
+        with self.Session.begin() as s:
+            rows = s.scalars(select(JobRow).where(JobRow.status.in_(("queued", "running")))).all()
+            for r in rows:
+                r.status, r.error, r.finished_at = "failed", why, now()
+            return len(rows)
 
     def sends(self, case_id):
         """Every send for a case, oldest first (the in-memory store only keeps the latest)."""
