@@ -1,0 +1,5 @@
+# Referrals where the PCP named a specialist (demo data; user ids from config/users.yaml).
+# Training cases only. These go straight to that specialist instead of the unassigned pool.
+c009: dr-lindqvist
+c018: dr-haddad
+c033: dr-chen

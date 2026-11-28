@@ -138,6 +138,16 @@ def label_template(row, bundle, fmap, pathway, plan):
     }
 
 
+def requested_specialists():
+    """Optional cases/requested_specialists.yaml: {case_id: user id}. Demo data for referrals that name someone."""
+    p = os.path.join(ROOT, "cases", "requested_specialists.yaml")
+    if not os.path.exists(p):
+        return {}
+    import yaml
+    with open(p) as fh:
+        return yaml.safe_load(fh) or {}
+
+
 def build(row, fmap, pathway, plan=None, cases_dir=None):
     cid, cutoff = row["case_id"], row["referral_date"]
     d = os.path.join(cases_dir or os.path.join(ROOT, "cases"), cid)
@@ -156,6 +166,9 @@ def build(row, fmap, pathway, plan=None, cases_dir=None):
     meta = {"case_id": cid, "specialty": pathway["specialty"], "reason": row["reason"], "referral_date": cutoff,
             "patient_id": row["patient_id"], "referral_visit_id": row["referral_visit_id"],
             "referral_note_written": os.path.exists(ref_path)}
+    req = requested_specialists().get(cid)
+    if req:
+        meta["requested_specialist"] = req          # the PCP named a specialist (a user id in config/users.yaml)
     with open(os.path.join(d, "meta.json"), "w") as fh:
         json.dump(meta, fh, indent=2)
     with open(os.path.join(d, "chart_summary.md"), "w") as fh:

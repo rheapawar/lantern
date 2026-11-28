@@ -20,7 +20,7 @@ from typing import Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
-CONTRACT_VERSION = "0.2"
+CONTRACT_VERSION = "0.3"   # 0.3: requested_specialist
 
 Tier = Literal["emergent", "urgent", "soon", "routine"]
 TIER_ORDER = ("emergent", "urgent", "soon", "routine")          # same as pathway tier_order
@@ -175,6 +175,7 @@ class Card(_M):
     sex: Optional[str] = None
     note_ref: str
     note: str
+    requested_specialist: Optional[str] = Field(None, description="user id the PCP asked for (referral), if any")
     summary: Optional[str] = Field(None, description="one line for the queue; None unless verified")
 
     urgency: Urgency
@@ -247,6 +248,7 @@ def build_card(case, prep, outcome, pathway, provenance) -> Card:
         reason_id=reason, reason_label=r["label"], referral_date=case["meta"]["referral_date"],
         age=_first_value(ctx["facts"], "age"), sex=_first_value(ctx["facts"], "sex"),
         note_ref=ctx["note_ref"], note=case["note"], summary=ans.get("summary"),
+        requested_specialist=case["meta"].get("requested_specialist"),
         urgency=Urgency(final=final, floor=floor, model=model_u if ok else None,
                         set_by="model" if raised else "floor", reason=why,
                         checklist_flags=[FlagHit(**{k: h.get(k) for k in ("id", "tier", "text")},
