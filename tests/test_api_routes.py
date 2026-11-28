@@ -178,5 +178,67 @@ class GetCard(unittest.TestCase):
                                                                          "subspecialty": None})
 
 
+class Queue(unittest.TestCase):
+    """GET /queue: views, lead-only views, open/sent filter, order, row contents."""
+    setUpClass = classmethod(Api.setUpClass.__func__)
+
+    def setUp(self):
+        import datetime as dt
+        from lantern.api.store import now
+        api.store = InMemoryStore()
+        tier = lambda t: self.card.urgency.model_copy(update={"final": t, "advise_er": t == "emergent"})
+        add = lambda cid, t, days, **kw: api.store.add_card(
+            self.card.model_copy(update={"case_id": cid, "urgency": tier(t), **kw}), now() - dt.timedelta(days=days))
+        add("r-old", "routine", 20)
+        add("u-new", "urgent", 1)
+        add("u-old", "urgent", 9)
+        add("e-new", "emergent", 0)
+        add("mine", "soon", 3, requested_specialist="dr-okafor")
+        api.store.add_tag("u-old", "dr-haddad", "lead-rivera", None)
+        self.c = TestClient(api.app)
+
+    def ids(self, url, uid):
+        r = self.c.get(url, headers=H(uid))
+        self.assertEqual(r.status_code, 200, r.text)
+        return [x["case_id"] for x in r.json()]
+
+    def test_all_is_lead_only_and_ordered_by_tier_then_wait(self):
+        self.assertEqual(self.ids("/queue?view=all", "lead-rivera"), ["e-new", "u-old", "u-new", "mine", "r-old"])
+        for v in ("all", "unassigned"):
+            self.assertEqual(self.c.get(f"/queue?view={v}", headers=H("dr-okafor")).status_code, 403)
+
+    def test_mine_tagged_unassigned(self):
+        self.assertEqual(self.ids("/queue?view=mine", "dr-okafor"), ["mine"])
+        self.assertEqual(self.ids("/queue?view=tagged", "dr-haddad"), ["u-old"])
+        self.assertEqual(self.ids("/queue?view=unassigned", "lead-rivera"), ["e-new", "u-old", "u-new", "r-old"])
+        self.assertEqual(self.ids("/queue", "dr-chen"), [])                      # default view=mine
+
+    def test_open_and_sent_filter(self):
+        from lantern.api.store import now
+        si = api.store.get("u-new").specialist
+        api.store.send("u-new", {"outcome": "book_visit", "by": "lead-rivera", "at": now(), "specialist": si})
+        api.store.send("r-old", {"outcome": "request_info", "by": "lead-rivera", "at": now(), "question": "?",
+                                 "specialist": si})
+        open_ids = self.ids("/queue?view=all", "lead-rivera")
+        self.assertNotIn("u-new", open_ids)
+        self.assertIn("r-old", open_ids)                                          # waiting_on_pcp is open
+        self.assertEqual(self.ids("/queue?view=all&state=sent", "lead-rivera"), ["u-new"])
+        self.assertEqual(len(self.ids("/queue?view=all&state=any", "lead-rivera")), 5)
+
+    def test_row_contents(self):
+        rows = {r["case_id"]: r for r in self.c.get("/queue?view=all", headers=H("lead-rivera")).json()}
+        self.assertTrue(rows["e-new"]["advise_er"])
+        self.assertEqual(rows["mine"]["owner"]["name"], "Dr. Okafor")
+        self.assertEqual(rows["u-old"]["tagged"][0]["id"], "dr-haddad")
+        self.assertEqual(rows["u-old"]["days_waiting"], 9)
+        self.assertEqual(rows["mine"]["my_relation"], "none")
+        self.assertEqual(self.c.get("/queue?view=mine", headers=H("dr-okafor")).json()[0]["my_relation"], "owner")
+
+    def test_summary_falls_back_to_first_note_sentence(self):
+        r = self.c.get("/queue?view=all", headers=H("lead-rivera")).json()[0]
+        self.assertEqual(r["status"], "error")                                   # fixture card has no model answer
+        self.assertEqual(r["summary"], fixtures.NOTE.split(". ")[0] + ".")
+
+
 if __name__ == "__main__":
     unittest.main()

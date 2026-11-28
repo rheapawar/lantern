@@ -13,6 +13,7 @@ live here, in one place - the table in lantern/api/README.md is the spec:
   anyone else: queue rows only (no card detail)
 """
 import os
+import re
 from contextlib import asynccontextmanager
 from typing import Literal
 
@@ -103,6 +104,46 @@ def days_waiting(rec):
     return max(0, (end - rec.received_at).days)
 
 
+TIER_RANK = {"emergent": 0, "urgent": 1, "soon": 2, "routine": 3}
+SUMMARY_MAX = 200
+
+
+def row_summary(card):
+    """The model's one-line summary, or - when the model failed - the referral note's first sentence."""
+    if card.summary:
+        return card.summary
+    text = " ".join(card.note.split())
+    m = re.search(r"(?<=[.!?])\s", text)
+    first = text[:m.start()] if m else text
+    return first if len(first) <= SUMMARY_MAX else first[:SUMMARY_MAX - 1].rstrip() + "…"
+
+
+def queue_row(rec, user):
+    c = rec.card
+    return QueueRow(case_id=c.case_id, tier=c.urgency.final, advise_er=c.urgency.advise_er, age=c.age, sex=c.sex,
+                    reason_label=c.reason_label, summary=row_summary(c), status=c.status, state=rec.state,
+                    days_waiting=days_waiting(rec), owner=ref(rec.owner), requested_specialist=ref(rec.requested),
+                    tagged=[ref(t["user"]) for t in rec.tags], my_relation=relation(rec, user))
+
+
+def in_view(rec, view_name, user):
+    if view_name == "mine":
+        return rec.owner == user.id
+    if view_name == "tagged":
+        return any(t["user"] == user.id for t in rec.tags)
+    if view_name == "unassigned":
+        return rec.owner is None
+    return True                                     # 'all'
+
+
+def in_state(rec, state):
+    if state == "open":
+        return rec.state != "sent"                  # waiting_on_pcp is still open
+    if state == "sent":
+        return rec.state == "sent"
+    return True                                     # 'any'
+
+
 def view(rec, user):
     """The CardView the screen gets. Copies and converts only (ids -> UserRefs); no decisions."""
     return CardView(
@@ -136,8 +177,12 @@ def specialists(user: User = Depends(current_user)):
 @app.get("/queue", response_model=list[QueueRow])
 def queue(view: Literal["mine", "tagged", "unassigned", "all"] = "mine",
           state: Literal["open", "sent", "any"] = "open", user: User = Depends(current_user)):
-    """Rows sorted by tier (emergent first), then longest wait. 'unassigned' is for triage leads only."""
-    todo("queue")
+    """Rows sorted by tier (emergent first), then longest wait. 'unassigned' and 'all' are for triage leads only."""
+    forbid_unless(view not in ("unassigned", "all") or is_lead(user),
+                  f"the '{view}' queue is for triage leads only")
+    recs = [r for r in store.all() if in_view(r, view, user) and in_state(r, state)]
+    recs.sort(key=lambda r: (TIER_RANK[r.card.urgency.final], -days_waiting(r), r.received_at))
+    return [queue_row(r, user) for r in recs]
 
 
 # --- one card ----------------------------------------------------------------------------------------

@@ -2406,7 +2406,7 @@
     },
     "/queue": {
       "get": {
-        "description": "Rows sorted by tier (emergent first), then longest wait. 'unassigned' is for triage leads only.",
+        "description": "Rows sorted by tier (emergent first), then longest wait. 'unassigned' and 'all' are for triage leads only.",
         "operationId": "queue_queue_get",
         "parameters": [
           {
