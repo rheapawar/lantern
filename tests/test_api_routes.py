@@ -16,6 +16,7 @@ os.environ.pop("LANTERN_RUN", None)
 from fastapi.testclient import TestClient  # noqa: E402
 
 from lantern.api import app as api  # noqa: E402
+from lantern.api import worker  # noqa: E402
 from lantern.card import build_card  # noqa: E402
 from lantern.cases import ROOT  # noqa: E402
 from lantern.chart import load_map  # noqa: E402
@@ -130,13 +131,9 @@ class Api(StoreMixin, unittest.TestCase):
                                      headers=H("dr-chen")).status_code, 204)
         self.assertEqual(len(api.store.events), 1)
 
-    def test_live_demo_is_stubbed(self):
-        # until the referral routes are built (then replaced by real tests). reason is required; note >= 20 chars
-        self.assertEqual(self.c.post("/referrals", json={"patient_id": "p", "note": "n"},
-                                     headers=H("pcp-nguyen")).status_code, 422)
-        r = self.c.post("/referrals", json={"patient_id": "p", "note": "Exertional chest tightness for 3 weeks.",
-                                            "reason": "chest_pain"}, headers=H("pcp-nguyen"))
-        self.assertEqual(r.status_code, 501)
+    def test_pcp_cannot_open_cards_or_the_queue(self):
+        self.assertEqual(self.c.get("/cards/x2", headers=H("pcp-nguyen")).status_code, 403)
+        self.assertEqual(self.c.get("/queue", headers=H("pcp-nguyen")).status_code, 403)
 
 
 class GetCard(StoreMixin, unittest.TestCase):
@@ -428,6 +425,91 @@ class Events(StoreMixin, unittest.TestCase):
         self.assertIsNotNone(e["server_at"])
 
 
+class Referrals(StoreMixin, unittest.TestCase):
+    """The thin PCP side: submit, track, read the reply. Fake model, fixture patient, jobs run synchronously."""
+    setUpClass = classmethod(Api.setUpClass.__func__)
+    NOTE = "New palpitations for two weeks with a racing heart on stairs; no fainting. Please advise."
+
+    def setUp(self):
+        from test_worker import Fake
+        Api.setUp(self)
+        r = worker.Runner(lambda: api.store, provider=Fake(), source=lambda cid: fixtures.case(),
+                          patients=lambda: {"p-fix": "fixture"})
+        r.submit = r.run                                  # run jobs inline so tests don't wait on threads
+        self._old_runner, api.runner = api.runner, r
+
+    def tearDown(self):
+        api.runner = self._old_runner
+
+    def submit(self, uid="pcp-nguyen", **kw):
+        body = {"patient_id": "p-fix", "note": self.NOTE, "reason": "palpitations_afib", **kw}
+        return self.c.post("/referrals", json=body, headers=H(uid))
+
+    def test_patients_list(self):
+        p = self.c.get("/referrals/patients", headers=H("pcp-nguyen")).json()
+        self.assertEqual([(x["patient_id"], x["age"]) for x in p], [("p-fix", 70)])
+        self.assertEqual(self.c.get("/referrals/patients", headers=H("dr-okafor")).status_code, 403)
+        self.assertEqual(self.c.get("/referrals/patients", headers=H("lead-rivera")).status_code, 200)
+
+    def test_submit_runs_and_lands_in_the_queue(self):
+        r = self.submit(requested_specialist="dr-lindqvist")
+        self.assertEqual(r.status_code, 202, r.text)
+        job = self.c.get(f"/referrals/{r.json()['job_id']}", headers=H("pcp-nguyen")).json()
+        self.assertEqual((job["status"], job["submitted_by"]["id"]), ("done", "pcp-nguyen"), job.get("error"))
+        mine = self.c.get("/queue?view=mine", headers=H("dr-lindqvist")).json()
+        self.assertEqual([x["case_id"] for x in mine], [job["case_id"]])
+        self.assertEqual(mine[0]["referred_by"]["id"], "pcp-nguyen")
+        v = self.c.get(f"/cards/{job['case_id']}", headers=H("dr-lindqvist")).json()
+        self.assertEqual((v["card"]["note"], v["referred_by"]["name"]), (self.NOTE, "Dr. Nguyen (PCP)"))
+
+    def test_submit_validation_and_permissions(self):
+        self.assertEqual(self.submit(uid="dr-okafor").status_code, 403)                  # specialists don't submit
+        self.assertEqual(self.submit(reason="neurology").status_code, 422)
+        self.assertEqual(self.submit(patient_id="someone-else").status_code, 422)
+        self.assertEqual(self.submit(requested_specialist="pcp-adeyemi").status_code, 422)  # a PCP isn't a specialist
+        self.assertEqual(self.submit(note="too short").status_code, 422)
+
+    def test_job_status_permissions(self):
+        jid = self.submit().json()["job_id"]
+        self.assertEqual(self.c.get(f"/referrals/{jid}", headers=H("pcp-adeyemi")).status_code, 403)
+        self.assertEqual(self.c.get(f"/referrals/{jid}", headers=H("lead-rivera")).status_code, 200)
+        self.assertEqual(self.c.get("/referrals/nope", headers=H("pcp-nguyen")).status_code, 404)
+
+    def test_too_many_queued(self):
+        for i in range(worker.MAX_QUEUED):
+            api.store.create_job({"job_id": f"q{i}", "patient_id": "p-fix", "reason": "palpitations_afib",
+                                  "note": self.NOTE, "requested_specialist": None, "submitted_by": "pcp-adeyemi",
+                                  "submitted_at": api.now()})
+        self.assertEqual(self.submit().status_code, 429)
+
+    def test_pcp_sees_status_then_the_reply(self):
+        case_id = self.c.get(f"/referrals/{self.submit(requested_specialist='dr-lindqvist').json()['job_id']}",
+                             headers=H("pcp-nguyen")).json()["case_id"]
+        mine = self.c.get("/referrals/mine", headers=H("pcp-nguyen")).json()
+        self.assertEqual([(m["case_id"], m["state"], m["reply"]) for m in mine], [(case_id, "new", None)])
+        self.assertEqual(self.c.get("/referrals/mine", headers=H("pcp-adeyemi")).json(), [])     # only their own
+        self.assertEqual(self.c.get("/referrals/mine", headers=H("dr-lindqvist")).status_code, 403)
+        h = H("dr-lindqvist")
+        card = self.c.get(f"/cards/{case_id}", headers=h).json()["card"]
+        t = card["tests"][0]
+        self.c.put(f"/cards/{case_id}/specialist", headers=h,
+                   json={"urgency_confirmed": card["urgency"]["floor"], "selected_tests": [t["id"]],
+                         "interim_plan_text": "Holter, then clinic."})
+        self.c.post(f"/cards/{case_id}/send", headers=h, json={"outcome": "econsult_answer", "message": "Thanks"})
+        reply = self.c.get("/referrals/mine", headers=H("pcp-nguyen")).json()[0]["reply"]
+        self.assertEqual((reply["outcome"], reply["by"]["id"], reply["plan_text"], reply["tests_requested"],
+                          reply["message"]), ("econsult_answer", "dr-lindqvist", "Holter, then clinic.", [t["name"]],
+                                              "Thanks"))
+
+    def test_pcps_are_not_on_the_team(self):
+        team = {u["role"] for u in self.c.get("/specialists", headers=H("lead-rivera")).json()}
+        self.assertNotIn("pcp", team)
+        self.assertEqual(self.c.post("/cards/x1/assign", json={"user_id": "pcp-nguyen"},
+                                     headers=H("lead-rivera")).status_code, 422)
+        self.assertEqual(self.c.post("/cards/x2/tags", json={"user_id": "pcp-nguyen"},
+                                     headers=H("dr-okafor")).status_code, 422)
+
+
 # --- every route test above, again on PostgresStore ---------------------------------------------------
 import pg  # noqa: E402  (tests/pg.py)
 
@@ -451,7 +533,7 @@ class PostgresMixin:
                 setattr(ref, k, v)
 
 
-for _cls in (Api, GetCard, Queue, AssignAndTags, CommentsAndSuggestions, EditAndSend, Events):
+for _cls in (Api, GetCard, Queue, AssignAndTags, CommentsAndSuggestions, EditAndSend, Events, Referrals):
     globals()[_cls.__name__ + "OnPostgres"] = type(_cls.__name__ + "OnPostgres", (PostgresMixin, _cls), {})
 del _cls
 

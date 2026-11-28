@@ -25,7 +25,9 @@ class Skeleton(unittest.TestCase):
         self.assertEqual(self.c.get("/me").status_code, 401)
         self.assertEqual(self.c.get("/me", headers=H("nobody")).status_code, 401)
         self.assertEqual(self.c.get("/me", headers=H("dr-okafor")).json()["role"], "specialist")
-        self.assertEqual(len(self.c.get("/specialists", headers=H("dr-okafor")).json()), len(auth.users()))
+        team = self.c.get("/specialists", headers=H("dr-okafor")).json()          # the clinical team: no PCPs
+        self.assertEqual(len(team), sum(1 for u in auth.users().values() if u.role != "pcp"))
+        self.assertNotIn("pcp", {u["role"] for u in team})
 
     def test_no_dev_signin_in_production(self):
         os.environ["LANTERN_ENV"] = "production"

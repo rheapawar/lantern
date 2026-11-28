@@ -8,16 +8,20 @@ a test fails if it's stale). Docs UI: http://localhost:8000/docs
 
 ## Who can do what (the spec for the route bodies you're building)
 
-| | triage lead | owner | tagged | others |
-|---|---|---|---|---|
-| queue `mine` / `tagged` | yes | yes | yes | yes |
-| queue `all`, unassigned pool, assign | yes | | | |
-| open card (`GET /cards/{id}`; anyone else gets 403), comment | yes | yes | yes | |
-| see tag suggestions on the card | yes | yes | yes | |
-| tag / untag | yes | yes | untag self | |
-| edit ticks, plan, fit, urgency; send - until sent (`request_info` -> `waiting_on_pcp` stays editable) | | yes | | |
-| suggest changes | | | yes | |
-| accept / reject suggestions | | yes | | |
+| | triage lead | owner | tagged | other specialists | PCP |
+|---|---|---|---|---|---|
+| queue `mine` / `tagged` | yes | yes | yes | yes | |
+| queue `all`, unassigned pool, assign | yes | | | | |
+| open card (`GET /cards/{id}`; anyone else gets 403), comment | yes | yes | yes | | |
+| see tag suggestions on the card | yes | yes | yes | | |
+| tag / untag | yes | yes | untag self | | |
+| edit ticks, plan, fit, urgency; send - until sent (`request_info` -> `waiting_on_pcp` stays editable) | | yes | | | |
+| suggest changes | | | yes | | |
+| accept / reject suggestions | | yes | | | |
+| demo patients (`GET /referrals/patients`) | yes | | | | yes |
+| submit a referral (`POST /referrals`) | | | | | yes |
+| referral job status (`GET /referrals/{job}`) | yes | | | | own only |
+| my referrals + the specialist's reply (`GET /referrals/mine`) | | | | | own only |
 
 On the card: `can_edit` = you are the owner and the state is not `sent`; `can_assign` = you are a triage lead.
 `my_relation` is `owner`, `tagged` or `none` (a triage lead who is neither sees `none`). Unknown case id -> 404,
@@ -27,6 +31,17 @@ A referral that names a specialist (`cases/requested_specialists.yaml` -> meta.j
 them; everything else lands in the unassigned pool. Send outcomes: `book_visit`, `econsult_answer` (needs plan
 text), `redirect` (needs `redirect_to`, a fit id), `request_info` (needs `question`; card stays editable).
 Sending needs a confirmed urgency and locks the card.
+
+## The PCP side (a thin stand-in for the EHR)
+
+In the real product a PCP never opens Lantern: they place a referral order in the EHR, which sends it to Lantern
+(e.g. a FHIR ServiceRequest via SMART on FHIR / CDS Hooks), and the reply comes back to their inbox. For the demo,
+PCP users (`role: pcp` in `config/users.yaml`) stand in for that:
+`GET /referrals/patients` -> `POST /referrals` (note + reason, optional requested specialist) -> poll
+`GET /referrals/{job}` -> the card appears in the specialists' queue -> `GET /referrals/mine` shows the reply.
+Demo patients are the training cases' patients only (charts already cut at a date; held-out patients can't be
+picked). Jobs run in the API process (`lantern/api/worker.py`, 2 at a time, 429 past 10 queued); a restart marks
+unfinished jobs failed. PCPs can't see the queue or open specialist cards, and can't be assigned or tagged.
 
 ## Storage: in memory or Postgres
 
@@ -55,10 +70,9 @@ Switching provider later = new env vars, no code change. In a hospital this beco
 launch (also OAuth 2 / OIDC). `LANTERN_AUTH=dev` refuses to start when `LANTERN_ENV=production`.
 
 ## Not built yet
-- Route bodies are built (tests: `tests/test_api_routes.py`), except the live demo below. Status codes: unknown card
+- Route bodies are all built (tests: `tests/test_api_routes.py`). Status codes: unknown card
   or suggestion -> 404, not allowed -> 403, card already sent -> 409, bad input -> 422; checked in that order.
   After sending, only comments and tag/untag still work. Confirming an urgency below the card's red-flag floor
   needs `urgency_note` to send (contract 0.4).
 - Real sign-in (`auth.py` TODO) - steps above.
-- `POST /referrals` + `GET /referrals/{job}` (live demo) return 501; the shapes are fixed.
 - Assignment suggestions (match the card's fit to a subspecialty, then fewest open cards) - later.

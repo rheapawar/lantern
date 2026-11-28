@@ -14,16 +14,17 @@ live here, in one place - the table in lantern/api/README.md is the spec:
 """
 import os
 import re
+import uuid
 from contextlib import asynccontextmanager
 from typing import Literal
 
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
-from lantern.api import auth
+from lantern.api import auth, worker
 from lantern.api.auth import current_user
 from lantern.api.models import (API_VERSION, AssignIn, CardView, Comment, CommentIn, DemoPatient, EventIn, Job,
-                                PcpReferral, QueueRow,
+                                PcpReferral, PcpReply, QueueRow,
                                 ReferralIn, Sent, SendIn, Suggestion, SuggestionIn, Tag, TagIn, TagSuggestion,
                                 User, UserRef)
 from lantern.api.store import InMemoryStore, now
@@ -36,6 +37,7 @@ async def lifespan(_app):
     run = os.environ.get("LANTERN_RUN")
     if run:
         store.load_run(run, known_users=set(auth.users()))
+    store.fail_unfinished_jobs(worker.RESTARTED)
     yield
 
 
@@ -53,6 +55,7 @@ def make_store():
 
 
 store = make_store()
+runner = worker.Runner(lambda: store)        # turns PCP referrals into cards in the background
 
 
 def todo(what):
@@ -87,9 +90,21 @@ def is_lead(user):
     return user.role == "triage_lead"
 
 
+def is_pcp(user):
+    return user.role == "pcp"
+
+
+def known_clinician(user_id):
+    """422 unless the id is a specialist or triage lead (PCPs can't own, be tagged on, or be requested)."""
+    u = auth.users().get(known_user(user_id))
+    if u.role == "pcp":
+        raise HTTPException(422, f"{user_id} is a PCP, not a specialist")
+    return user_id
+
+
 def can_view(rec, user):
-    """Owner, tagged specialists and triage leads open cards; anyone else gets 403."""
-    return relation(rec, user) != "none" or is_lead(user)
+    """Owner, tagged specialists and triage leads open cards; anyone else (PCPs included) gets 403."""
+    return not is_pcp(user) and (relation(rec, user) != "none" or is_lead(user))
 
 
 def can_edit(rec, user):
@@ -159,6 +174,7 @@ def queue_row(rec, user):
     return QueueRow(case_id=c.case_id, tier=c.urgency.final, advise_er=c.urgency.advise_er, age=c.age, sex=c.sex,
                     reason_label=c.reason_label, summary=row_summary(c), status=c.status, state=rec.state,
                     days_waiting=days_waiting(rec), owner=ref(rec.owner), requested_specialist=ref(rec.requested),
+                    referred_by=ref(rec.referred_by),
                     tagged=[ref(t["user"]) for t in rec.tags], my_relation=relation(rec, user))
 
 
@@ -184,7 +200,7 @@ def view(rec, user):
     """The CardView the screen gets. Copies and converts only (ids -> UserRefs); no decisions."""
     return CardView(
         card=rec.card, state=rec.state, received_at=rec.received_at, days_waiting=days_waiting(rec),
-        owner=ref(rec.owner), requested_specialist=ref(rec.requested),
+        owner=ref(rec.owner), requested_specialist=ref(rec.requested), referred_by=ref(rec.referred_by),
         tags=[Tag(user=ref(t["user"]), by=ref(t["by"]), at=t["at"], note=t.get("note")) for t in rec.tags],
         tag_suggestions=[] if can_see_tag_suggestions(rec, user) else [],      # built in a later step
         specialist=rec.specialist,
@@ -205,7 +221,7 @@ def me(user: User = Depends(current_user)):
 
 @app.get("/specialists", response_model=list[User])
 def specialists(user: User = Depends(current_user)):
-    return list(auth.users().values())
+    return [u for u in auth.users().values() if u.role != "pcp"]      # the clinical team (pickers for assign/tag)
 
 
 # --- queue -------------------------------------------------------------------------------------------
@@ -214,6 +230,7 @@ def specialists(user: User = Depends(current_user)):
 def queue(view: Literal["mine", "tagged", "unassigned", "all"] = "mine",
           state: Literal["open", "sent", "any"] = "open", user: User = Depends(current_user)):
     """Rows sorted by tier (emergent first), then longest wait. 'unassigned' and 'all' are for triage leads only."""
+    forbid_unless(not is_pcp(user), "PCPs see their referrals at /referrals/mine")
     forbid_unless(view not in ("unassigned", "all") or is_lead(user),
                   f"the '{view}' queue is for triage leads only")
     recs = [r for r in store.all() if in_view(r, view, user) and in_state(r, state)]
@@ -278,7 +295,7 @@ def assign(case_id: str, body: AssignIn, user: User = Depends(current_user)):
     rec = record(case_id)
     forbid_unless(is_lead(user), "only a triage lead can assign cards")
     not_locked(rec, "assignment")
-    store.assign(case_id, known_user(body.user_id))
+    store.assign(case_id, known_clinician(body.user_id))
     return view(record(case_id), user)     # re-read: the response shows the saved state
 
 
@@ -287,7 +304,7 @@ def add_tag(case_id: str, body: TagIn, user: User = Depends(current_user)):
     """Owner or triage lead; still allowed after sending. Tagging the owner is refused; re-tagging is a no-op."""
     rec = record(case_id)
     forbid_unless(relation(rec, user) == "owner" or is_lead(user), "only the owner or a triage lead can tag")
-    if known_user(body.user_id) == rec.owner:
+    if known_clinician(body.user_id) == rec.owner:
         raise HTTPException(422, f"{body.user_id} already owns this card")
     store.add_tag(case_id, body.user_id, user.id, body.note)
     return view(record(case_id), user)     # re-read: the response shows the saved state
@@ -357,28 +374,85 @@ def event(body: EventIn, user: User = Depends(current_user)):
     store.log_event(user.id, body.model_dump())
 
 
+_demo_patients = {}
+
+
+def demo_patient_list():
+    """Built once per process from the training cases' charts (runner.patients / runner.source)."""
+    key = id(runner)
+    if key not in _demo_patients:
+        _demo_patients.clear()
+        _demo_patients[key] = sorted((worker.describe_patient(runner.source(cid)) | {"patient_id": pid}
+                                      for pid, cid in runner.patients().items()),
+                                     key=lambda p: (p["age"] or 0, p["patient_id"]))
+    return _demo_patients[key]
+
+
+def job_view(job):
+    return Job(job_id=job["job_id"], status=job["status"], case_id=job["case_id"], error=job["error"],
+               reason=job["reason"], submitted_by=ref(job["submitted_by"]), submitted_at=job["submitted_at"])
+
+
+def pcp_referral(rec):
+    """What a PCP sees: status and the reply - never the specialist card itself."""
+    reply = None
+    if rec.sent:
+        si = rec.sent["specialist"]
+        si = si if hasattr(si, "selected_tests") else SpecialistInput.model_validate(si)
+        tests = {t.id: t.name for t in rec.card.tests}
+        options = {o.id: o.text for o in rec.card.options}
+        reply = PcpReply(outcome=rec.sent["outcome"], at=rec.sent["at"], by=ref(rec.sent["by"]),
+                         urgency=si.urgency_confirmed, question=rec.sent.get("question"),
+                         message=rec.sent.get("message"), redirect_to=rec.sent.get("redirect_to"),
+                         plan_text=si.interim_plan_text, tests_requested=[tests.get(t, t) for t in si.selected_tests],
+                         options_chosen=[options.get(o, o) for o in si.selected_options])
+    return PcpReferral(case_id=rec.card.case_id, reason_label=rec.card.reason_label, submitted_at=rec.received_at,
+                       state=rec.state, requested_specialist=ref(rec.requested), handled_by=ref(rec.owner),
+                       reply=reply)
+
+
 # --- referrals: the thin PCP side (stands in for the EHR sending a referral order) ---------------------
 # Static paths are declared before /referrals/{job_id} so they aren't read as a job id.
 
 @app.get("/referrals/patients", response_model=list[DemoPatient])
 def demo_patients(user: User = Depends(current_user)):
     """PCPs (and triage leads): the synthetic patients a referral can be written for."""
-    todo("demo patients")
+    forbid_unless(is_pcp(user) or is_lead(user), "only PCPs and triage leads submit referrals")
+    return [DemoPatient(**p) for p in demo_patient_list()]
 
 
 @app.get("/referrals/mine", response_model=list[PcpReferral])
 def my_referrals(user: User = Depends(current_user)):
     """PCPs: the referrals they submitted - where each is, and the specialist's reply once sent."""
-    todo("my referrals")
+    forbid_unless(is_pcp(user), "this list is for PCPs")
+    recs = sorted(store.referrals_by(user.id), key=lambda r: r.received_at, reverse=True)
+    return [pcp_referral(r) for r in recs]
 
 
 @app.post("/referrals", response_model=Job, status_code=202)
 def new_referral(body: ReferralIn, user: User = Depends(current_user)):
     """PCPs only. Queues a background job: retriever -> red-flag floor -> LLM -> verifier -> card in the queue."""
-    todo("submit referral")
+    forbid_unless(is_pcp(user), "only PCPs submit referrals")
+    if body.reason not in worker._pathway()["reasons"]:
+        raise HTTPException(422, f"unknown referral reason: {body.reason}")
+    if body.patient_id not in runner.patients():
+        raise HTTPException(422, f"not a demo patient: {body.patient_id} (see GET /referrals/patients)")
+    if body.requested_specialist:
+        known_clinician(body.requested_specialist)
+    if store.count_jobs("queued", "running") >= worker.MAX_QUEUED:
+        raise HTTPException(429, "too many referrals are being processed - try again in a minute")
+    job = store.create_job({"job_id": uuid.uuid4().hex[:12], "patient_id": body.patient_id, "reason": body.reason,
+                            "note": body.note, "requested_specialist": body.requested_specialist,
+                            "submitted_by": user.id, "submitted_at": now()})
+    runner.submit(job["job_id"])
+    return job_view(store.get_job(job["job_id"]))
 
 
 @app.get("/referrals/{job_id}", response_model=Job)
 def referral_job(job_id: str, user: User = Depends(current_user)):
     """The PCP who submitted it (or a triage lead): queued / running / done (with the case id) / failed."""
-    todo("job status")
+    job = store.get_job(job_id)
+    if job is None:
+        raise HTTPException(404, f"no such referral job: {job_id}")
+    forbid_unless(job["submitted_by"] == user.id or is_lead(user), "this referral was submitted by someone else")
+    return job_view(job)
