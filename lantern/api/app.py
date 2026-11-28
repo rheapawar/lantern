@@ -41,7 +41,17 @@ async def lifespan(_app):
 app = FastAPI(title="Lantern API", version=API_VERSION, lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=os.environ.get("LANTERN_CORS", "http://localhost:5173").split(","),
                    allow_methods=["*"], allow_headers=["*"])
-store = InMemoryStore()
+
+
+def make_store():
+    """LANTERN_STORE=postgres -> PostgresStore (DATABASE_URL in .env); otherwise in memory (tests, frontend work)."""
+    if os.environ.get("LANTERN_STORE", "memory") == "postgres":
+        from lantern.db.store import PostgresStore
+        return PostgresStore()
+    return InMemoryStore()
+
+
+store = make_store()
 
 
 def todo(what):
@@ -229,7 +239,7 @@ def save_input(case_id: str, body: SpecialistInput, user: User = Depends(current
     not_locked(rec, "editing")
     check_ids(rec.card, body.model_dump())
     store.save_input(case_id, body)
-    return view(rec, user)
+    return view(record(case_id), user)     # re-read: the response shows the saved state
 
 
 @app.post("/cards/{case_id}/send", response_model=CardView)
@@ -256,7 +266,7 @@ def send(case_id: str, body: SendIn, user: User = Depends(current_user)):
     store.send(case_id, {"outcome": body.outcome, "by": user.id, "at": now(), "redirect_to": body.redirect_to,
                          "question": body.question, "message": body.message,
                          "specialist": si.model_copy(deep=True)})
-    return view(rec, user)
+    return view(record(case_id), user)     # re-read: the response shows the saved state
 
 
 # --- allocation and tagging --------------------------------------------------------------------------
@@ -268,7 +278,7 @@ def assign(case_id: str, body: AssignIn, user: User = Depends(current_user)):
     forbid_unless(is_lead(user), "only a triage lead can assign cards")
     not_locked(rec, "assignment")
     store.assign(case_id, known_user(body.user_id))
-    return view(rec, user)
+    return view(record(case_id), user)     # re-read: the response shows the saved state
 
 
 @app.post("/cards/{case_id}/tags", response_model=CardView)
@@ -279,7 +289,7 @@ def add_tag(case_id: str, body: TagIn, user: User = Depends(current_user)):
     if known_user(body.user_id) == rec.owner:
         raise HTTPException(422, f"{body.user_id} already owns this card")
     store.add_tag(case_id, body.user_id, user.id, body.note)
-    return view(rec, user)
+    return view(record(case_id), user)     # re-read: the response shows the saved state
 
 
 @app.delete("/cards/{case_id}/tags/{user_id}", response_model=CardView)
@@ -291,7 +301,7 @@ def remove_tag(case_id: str, user_id: str, user: User = Depends(current_user)):
     if not any(t["user"] == user_id for t in rec.tags):
         raise HTTPException(404, f"{user_id} is not tagged on this card")
     store.remove_tag(case_id, user_id)
-    return view(rec, user)
+    return view(record(case_id), user)     # re-read: the response shows the saved state
 
 
 # --- comments and suggestions ------------------------------------------------------------------------
@@ -302,7 +312,7 @@ def comment(case_id: str, body: CommentIn, user: User = Depends(current_user)):
     rec = record(case_id)
     forbid_unless(can_view(rec, user), "you can't open this card, so you can't comment on it")
     store.add_comment(case_id, user.id, body.text)
-    return view(rec, user)
+    return view(record(case_id), user)     # re-read: the response shows the saved state
 
 
 @app.post("/cards/{case_id}/suggestions", response_model=CardView)
@@ -318,7 +328,7 @@ def suggest(case_id: str, body: SuggestionIn, user: User = Depends(current_user)
         raise HTTPException(422, "a suggestion needs at least one change")
     check_ids(rec.card, changes)
     store.add_suggestion(case_id, user.id, changes, body.note)
-    return view(rec, user)
+    return view(record(case_id), user)     # re-read: the response shows the saved state
 
 
 @app.post("/cards/{case_id}/suggestions/{sid}/{decision}", response_model=CardView)
@@ -333,7 +343,7 @@ def decide(case_id: str, sid: str, decision: Literal["accept", "reject"], user: 
     if s["status"] != "pending":
         raise HTTPException(409, f"this suggestion was already {s['status']}")
     store.decide_suggestion(case_id, sid, decision == "accept", user.id)
-    return view(rec, user)
+    return view(record(case_id), user)     # re-read: the response shows the saved state
 
 
 # --- events and live demo ----------------------------------------------------------------------------

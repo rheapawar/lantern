@@ -21,7 +21,8 @@ if config.config_file_name is not None:
 from lantern.db.engine import database_url  # noqa: E402
 from lantern.db.models import Base  # noqa: E402
 
-config.set_main_option("sqlalchemy.url", database_url().replace("%", "%%"))
+if not config.get_main_option("sqlalchemy.url"):        # tests pass their own database (tests/pg.py)
+    config.set_main_option("sqlalchemy.url", database_url().replace("%", "%%"))
 target_metadata = Base.metadata
 
 # other values from the config, defined by the needs of env.py,
