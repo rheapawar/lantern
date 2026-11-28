@@ -105,3 +105,37 @@ class Store(unittest.TestCase):
         t = now() - dt.timedelta(days=3)
         self.s.add_card(card("a1"), received_at=t)
         self.assertEqual(self.reopen().get("a1").received_at, t)
+
+
+class ImportRun(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.engine = pg.engine_or_skip()
+
+    def setUp(self):
+        from lantern.db.store import PostgresStore
+        pg.wipe(self.engine)
+        self.s = PostgresStore(engine=self.engine)
+
+    def run_dir(self, d, final=False):
+        for cid in ("a1", "a2"):
+            with open(os.path.join(d, f"{cid}.json"), "w") as fh:
+                json.dump({"card": card(cid).model_dump(mode="json")}, fh)
+        with open(os.path.join(d, "manifest.json"), "w") as fh:
+            json.dump({"run_id": "r9", "final": final}, fh)
+        return d
+
+    def test_import_then_reimport(self):
+        import tempfile
+        from lantern.db.import_run import import_run
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(import_run(self.run_dir(d), self.s, set()), {"run_id": "r9", "cards": 2, "new": 2, "updated": 0})
+            self.assertEqual(import_run(d, self.s, set()), {"run_id": "r9", "cards": 2, "new": 0, "updated": 2})
+
+    def test_heldout_runs_are_refused(self):
+        import tempfile
+        from lantern.db.import_run import import_run
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaises(SystemExit):
+                import_run(self.run_dir(d, final=True), self.s, set())
+        self.assertEqual(self.s.all(), [])
