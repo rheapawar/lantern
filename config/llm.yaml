@@ -7,7 +7,7 @@ model: gpt-6.2-sol-healthcare  # undated alias - each card records the exact mod
 reasoning_effort: medium       # openai reasoning models: low | medium | high
 temperature: null              # null = the model's default
 max_output_tokens: 16000       # includes reasoning tokens
-timeout_seconds: 600
+timeout_seconds: 120         # normal calls take 20-80 s; a hung call (e.g. laptop slept) fails fast and is retried
 prompt: prompts/referral_card.md
 
 # Rate limiting / retries
