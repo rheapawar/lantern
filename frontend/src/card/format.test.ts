@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { ChartFact } from '../api/schema'
-import { agoLabel, formatValue, groupChart, pathwayGroups, prettyUnit } from './format'
+import { agoLabel, formatValue, groupChart, missingPart, partName, pathwayGroups, prettyUnit } from './format'
 
 const fact = (id: string, ref?: string, from_note = false): ChartFact => ({
   id, text: id, found: !!ref,
@@ -75,5 +75,14 @@ describe('pathwayGroups', () => {
   it('never drops a fact whose group the card does not list', () => {
     const out = pathwayGroups([f('x', 'Unknown group')], [{ group: 'Kidney', facts: [] }])!
     expect(out.other.found.map((x) => x.id)).toEqual(['x'])
+  })
+})
+
+describe('multi-part tests', () => {
+  it('reads missing parts and names the part of the last result', () => {
+    expect(missingPart('magnesium: never measured')).toBe('magnesium never measured')
+    expect(missingPart('ALT: last 3 years ago')).toBe('ALT last 3 years ago')
+    expect(partName('Potassium [Moles/volume] in Blood')).toBe('Potassium')
+    expect(partName(null)).toBeNull()
   })
 })

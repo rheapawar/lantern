@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react'
 import type { CardView, ChartFact, SpecialistInput } from '../api/schema'
 import { Source } from './Source'
-import { TEST_STATUS_LABEL, formatValue } from './format'
+import { TEST_STATUS_LABEL, formatValue, missingPart, partName } from './format'
 
 function Suggest({ children }: { children: ReactNode }) {
   return <span className="suggest"><span className="suggest-k">Model</span> {children}</span>
@@ -50,12 +50,19 @@ function Tests({ view, verified, draft, editable, update }: EditProps) {
               {t.prechecked && <span className="pill">Pathway pre-tick</span>}
               {t.last && (
                 <span className="last">
-                  Last: <Source caseId={card.case_id} src={t.last}>{formatValue(t.last.value, t.last.unit)}</Source>
+                  Last: {(t.missing_parts ?? []).length > 0 && partName(t.last.display) && <>{partName(t.last.display)} </>}
+                  <Source caseId={card.case_id} src={t.last}>{formatValue(t.last.value, t.last.unit)}</Source>
                   {t.last.ago && <span className="muted"> · {t.last.ago}</span>}
                 </span>
               )}
               {t.valid_days != null && <span className="muted">valid {t.valid_days} days</span>}
             </div>
+            {/* multi-part tests: why "not done" can sit next to a recent result */}
+            {(t.missing_parts ?? []).length > 0 && (
+              <p className="missing-parts">
+                <span className="qlabel">Incomplete</span> {(t.missing_parts ?? []).map(missingPart).join('; ')}
+              </p>
+            )}
             {verified && t.include != null && (
               <div className="check-model">
                 <Suggest>{t.include ? 'would include' : 'would leave out'}</Suggest>

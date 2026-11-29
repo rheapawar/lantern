@@ -386,7 +386,7 @@ export interface components {
             cited_facts?: components["schemas"]["CitedFact"][];
             /**
              * Contract Version
-             * @default 0.5
+             * @default 0.6
              */
             contract_version: string;
             fit: components["schemas"]["Fit"];
@@ -1112,6 +1112,11 @@ export interface components {
              */
             include?: boolean | null;
             last?: components["schemas"]["LastResult"] | null;
+            /**
+             * Missing Parts
+             * @description multi-part test not fully done: the parts with no result inside the window, e.g. 'magnesium: never measured'
+             */
+            missing_parts?: string[];
             /** Name */
             name: string;
             /**

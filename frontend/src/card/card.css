@@ -145,6 +145,7 @@
 .tstatus-out_of_date { color: var(--warn); background: var(--warn-bg); }
 .tstatus-not_done, .tstatus-not_recorded_in_source { color: var(--muted); background: var(--surface-2); }
 .last { color: var(--fg); }
+.missing-parts { margin: 4px 0 0 26px; font-size: 12px; color: var(--warn); }
 
 /* model suggestion: dashed and labelled, never looks like a decision */
 .suggest {

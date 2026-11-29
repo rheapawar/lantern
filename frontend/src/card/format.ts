@@ -27,6 +27,17 @@ export function agoLabel(days?: number | null): string | null {
   return `${Math.round(days / 365)} years ago`
 }
 
+// Multi-part tests (contract 0.6). "magnesium: never measured" -> "magnesium never measured".
+export function missingPart(s: string): string {
+  return s.replace(/^([^:]+):\s*/, '$1 ')
+}
+
+// the part a multi-part test's last result belongs to: "Potassium [Moles/volume] in Blood" -> "Potassium"
+export function partName(display?: string | null): string | null {
+  const name = display?.split(' [')[0]?.trim()
+  return name ? name : null
+}
+
 export const TEST_STATUS_LABEL: Record<TestRow['status'], string> = {
   done: 'Done, in date',
   out_of_date: 'Out of date',
