@@ -86,6 +86,22 @@ class Synthetic(unittest.TestCase):
         self.assertEqual(status(inside, "ecg")["status"], "not_done")
         self.assertEqual(status(inside, "ccta")["status"], "not_recorded_in_source")
 
+    def test_multi_part_test_needs_every_part(self):
+        status = lambda c: next(x for x in c["tests"] if x["id"] == "electrolytes")
+        k, mg = obs("2823-3", 4.1, "2026-05-20"), obs("19123-9", 2.0, "2026-05-20")
+        only_k = self.ctx(k, reason="palpitations_afib")
+        self.assertEqual((status(only_k)["status"], status(only_k)["missing_parts"]), ("not_done", ["magnesium: never measured"]))
+        self.assertEqual(status(only_k)["last"]["date"], "2026-05-20")              # the potassium is still shown
+        both = self.ctx(k, mg, reason="palpitations_afib")
+        self.assertEqual((status(both)["status"], status(both)["missing_parts"]), ("done", []))
+        old_mg = self.ctx(k, obs("19123-9", 2.0, "2020-01-01"), reason="palpitations_afib")
+        self.assertEqual(status(old_mg)["status"], "out_of_date")
+        self.assertEqual(status(old_mg)["missing_parts"], ["magnesium: last 6 years ago"])
+
+    def test_single_code_tests_are_unchanged(self):
+        t = next(x for x in self.ctx(obs("3016-3", 2.1, "2026-05-01"), reason="palpitations_afib")["tests"] if x["id"] == "tsh")
+        self.assertEqual((t["status"], t["missing_parts"]), ("done", []))
+
     def test_prechecked_follows_the_pathway(self):
         c = self.ctx()
         pre = {t["id"]: t["prechecked"] for t in c["tests"]}

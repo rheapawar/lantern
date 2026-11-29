@@ -89,6 +89,16 @@ class Store(unittest.TestCase):
         self.assertEqual((r.card.summary, r.owner, len(r.comments)), ("re-run summary", "dr-chen", 1))
         self.assertEqual(len(self.s.all()), 1)
 
+    def test_reimport_syncs_requested_specialist_without_overriding_an_owner(self):
+        self.s.add_card(card("a1"))
+        self.s.add_card(card("a2"))
+        self.s.assign("a2", "dr-chen")
+        self.s.add_card(card("a1", requested_specialist="dr-okafor"))
+        self.s.add_card(card("a2", requested_specialist="dr-okafor"))
+        a1, a2 = self.reopen().get("a1"), self.reopen().get("a2")
+        self.assertEqual((a1.requested, a1.owner), ("dr-okafor", "dr-okafor"))      # unowned -> the requested one
+        self.assertEqual((a2.requested, a2.owner), ("dr-okafor", "dr-chen"))        # assignment kept
+
     def test_load_run_is_idempotent(self):
         import tempfile
         with tempfile.TemporaryDirectory() as d:

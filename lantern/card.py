@@ -20,7 +20,7 @@ from typing import Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
-CONTRACT_VERSION = "0.5"   # 0.3: requested_specialist; 0.4: SpecialistInput.urgency_note; 0.5: chart groups
+CONTRACT_VERSION = "0.6"   # 0.3: requested_specialist; 0.4: urgency_note; 0.5: chart groups; 0.6: missing_parts
 
 Tier = Literal["emergent", "urgent", "soon", "routine"]
 TIER_ORDER = ("emergent", "urgent", "soon", "routine")          # same as pathway tier_order
@@ -110,6 +110,8 @@ class TestRow(_M):
     valid_days: Optional[int] = None
     redo_if: list = Field(default_factory=list)
     prechecked: bool = Field(description="from the pathway (code)")
+    missing_parts: list[str] = Field(default_factory=list, description="multi-part test not fully done: the parts "
+                                     "with no result inside the window, e.g. 'magnesium: never measured'")
     include: Optional[bool] = Field(None, description="model's suggestion; None unless verified")
     why: Optional[str] = None
     depends_on: list[str] = Field(default_factory=list)
@@ -244,6 +246,7 @@ def build_card(case, prep, outcome, pathway, provenance) -> Card:
         a = tests_ans.get(t["id"], {})
         tests.append(TestRow(id=t["id"], name=t["name"], status=t["status"], last=t["last"],
                              valid_days=t["valid_days"], redo_if=t["redo_if"], prechecked=t["prechecked"],
+                             missing_parts=t.get("missing_parts", []),
                              include=a.get("include"), why=a.get("why"), depends_on=a.get("depends_on", [])))
 
     opt_ans = {o["option"]: o for o in ans.get("options", [])}

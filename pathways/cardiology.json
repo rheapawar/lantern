@@ -48,7 +48,7 @@
     "copd": {"text": "COPD (chronic lung disease)"},
     "liver_disease": {"text": "Liver disease"},
     "sleep_apnea": {"text": "Sleep apnea"},
-    "obesity": {"text": "Obesity / BMI"},
+    "obesity": {"text": "Body mass index (BMI)"},
     "alcohol_use": {"text": "Heavy alcohol use"},
     "bleeding_history": {"text": "Prior bleeding"},
     "thyroid_disease": {"text": "Thyroid disease"},

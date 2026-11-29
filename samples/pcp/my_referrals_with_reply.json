@@ -1,8 +1,8 @@
 [
  {
-  "case_id": "live-1ab538",
+  "case_id": "live-bca3be",
   "reason_label": "Heart failure symptoms",
-  "submitted_at": "2026-11-29T08:09:20.034622Z",
+  "submitted_at": "2026-11-29T17:52:37.617430Z",
   "state": "sent",
   "requested_specialist": {
    "id": "dr-haddad",
@@ -16,7 +16,7 @@
   },
   "reply": {
    "outcome": "econsult_answer",
-   "at": "2026-11-29T08:09:20.063848Z",
+   "at": "2026-11-29T17:52:37.646569Z",
    "by": {
     "id": "dr-haddad",
     "name": "Dr. Haddad",

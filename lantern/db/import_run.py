@@ -22,10 +22,12 @@ def import_run(run_dir, store=None, known_users=None):
     if store is None:
         from lantern.db.store import PostgresStore
         store = PostgresStore()
-    before = {r.card.case_id for r in store.all()}
+    import glob
+    in_run = {os.path.basename(f)[:-5] for f in glob.glob(os.path.join(run_dir, "*.json"))
+              if not f.endswith("manifest.json")}
+    before = {r.card.case_id for r in store.all()} & in_run          # only this run's cases count
     n = store.load_run(run_dir, known_users=set(auth.users()) if known_users is None else known_users)
-    after = {r.card.case_id for r in store.all()}
-    return {"run_id": manifest.get("run_id"), "cards": n, "new": len(after - before), "updated": len(after & before)}
+    return {"run_id": manifest.get("run_id"), "cards": n, "new": len(in_run - before), "updated": len(before)}
 
 
 def main():

@@ -1,6 +1,6 @@
 {
  "card": {
-  "contract_version": "0.5",
+  "contract_version": "0.6",
   "case_id": "c028",
   "specialty": "cardiology",
   "status": "verified",
@@ -12,13 +12,13 @@
   "note_ref": "ServiceRequest/referral-c028",
   "note": "Patient: 57 year old man.\nBackground: Hyperlipidemia on simvastatin, otherwise no known heart history. He fainted twice this week, once at home and once getting out of his car, both brief with quick recovery.\nQuestion: ECG today shows complete heart block with a ventricular rate around 38. Could he be scheduled for a clinic appointment to discuss a pacemaker?\nDone so far: ECG today. Last labs (kidney function, potassium) in January were normal.\n",
   "requested_specialist": null,
-  "summary": "Emergent: complete heart block at about 38 bpm with two syncopal episodes this week; not appropriate for outpatient scheduling.",
+  "summary": "Emergency evaluation now, not a clinic appointment: complete heart block at approximately 38 bpm with recurrent syncope.",
   "urgency": {
    "final": "emergent",
    "floor": "emergent",
    "model": "emergent",
    "set_by": "floor",
-   "reason": "The referral reports two syncopal episodes this week and an ECG showing complete heart block with a ventricular rate around 38 bpm. Brief episodes with quick recovery do not lower the urgency.",
+   "reason": "The referral reports complete heart block with a ventricular rate around 38 and two syncopal episodes this week. Brief episodes with quick recovery do not lower the urgency.",
    "checklist_flags": [
     {
      "id": "palp_syncope",
@@ -251,7 +251,7 @@
    },
    {
     "id": "obesity",
-    "text": "Obesity / BMI",
+    "text": "Body mass index (BMI)",
     "found": true,
     "items": [
      {
@@ -949,14 +949,20 @@
    {
     "fact": "accompanying_symptoms",
     "ref": "ServiceRequest/referral-c028",
-    "statement": "Two syncopal episodes this week, both brief with quick recovery.",
+    "statement": "Two brief syncopal episodes this week, one at home and one while getting out of his car, with quick recovery.",
     "quote": "He fainted twice this week, once at home and once getting out of his car, both brief with quick recovery."
    },
    {
     "fact": "heart_rate",
     "ref": "ServiceRequest/referral-c028",
-    "statement": "ECG on the referral date reportedly shows complete heart block with a ventricular rate around 38 bpm.",
+    "statement": "The referral ECG showed complete heart block with a ventricular rate around 38.",
     "quote": "ECG today shows complete heart block with a ventricular rate around 38."
+   },
+   {
+    "fact": "heart_rate",
+    "ref": "Observation/27cca774-3306-e72e-b34d-d9794ca2bb37",
+    "statement": "Historical heart rate: 63 /min on 2025-01-16 (246 days before referral).",
+    "quote": ""
    },
    {
     "fact": "age",
@@ -971,39 +977,33 @@
     "quote": ""
    },
    {
-    "fact": "prior_mi_cad",
-    "ref": "ServiceRequest/referral-c028",
-    "statement": "No known heart history per referral; prior MI or coronary disease is not specifically documented.",
-    "quote": "otherwise no known heart history"
-   },
-   {
     "fact": "hyperlipidemia",
     "ref": "Condition/27cca774-3306-e72e-78b4-f24a2ca8f958",
-    "statement": "Hyperlipidemia documented 2011-12-22.",
+    "statement": "Hyperlipidemia (disorder), documented 2011-12-22.",
     "quote": ""
    },
    {
     "fact": "statin",
     "ref": "MedicationRequest/27cca774-3306-e72e-53d2-03aad269c233",
-    "statement": "Simvastatin 10 MG Oral Tablet documented 2025-01-18.",
+    "statement": "Simvastatin 10 MG Oral Tablet recorded on 2025-01-18; the referral also reports simvastatin use.",
     "quote": ""
    },
    {
     "fact": "potassium",
     "ref": "Observation/27cca774-3306-e72e-e63a-50b0e3a4ab50",
-    "statement": "Potassium 4.74 mmol/L on 2025-01-18.",
-    "quote": ""
-   },
-   {
-    "fact": "egfr",
-    "ref": "Observation/27cca774-3306-e72e-a02d-6790f8f515c6",
-    "statement": "eGFR 75.171 mL/min on 2025-01-18.",
+    "statement": "Potassium 4.74 mmol/L on 2025-01-18 (244 days before referral).",
     "quote": ""
    },
    {
     "fact": "calcium",
     "ref": "Observation/27cca774-3306-e72e-15a7-de65593b43eb",
-    "statement": "Calcium 9.46 mg/dL on 2025-01-18.",
+    "statement": "Calcium 9.46 mg/dL on 2025-01-18 (244 days before referral).",
+    "quote": ""
+   },
+   {
+    "fact": "egfr",
+    "ref": "Observation/27cca774-3306-e72e-a02d-6790f8f515c6",
+    "statement": "eGFR 75.171 mL/min on 2025-01-18 (244 days before referral).",
     "quote": ""
    }
   ],
@@ -1016,8 +1016,9 @@
     "valid_days": null,
     "redo_if": [],
     "prechecked": true,
+    "missing_parts": [],
     "include": true,
-    "why": "Review the referral tracing and compare with an earlier ECG if readily available. Comparison can clarify chronicity but is not a prerequisite for emergency assessment.",
+    "why": "Review the referral tracing and compare with any prior ECG if immediately available. Do not delay emergency evaluation to obtain one.",
     "depends_on": [
      "prior_ecg",
      "heart_rate"
@@ -1026,7 +1027,7 @@
    {
     "id": "electrolytes",
     "name": "Potassium and magnesium",
-    "status": "out_of_date",
+    "status": "not_done",
     "last": {
      "date": "2025-01-18",
      "ago": "8 months ago",
@@ -1043,12 +1044,17 @@
      "New QT-prolonging medicine"
     ],
     "prechecked": true,
+    "missing_parts": [
+     "potassium: last 8 months ago",
+     "magnesium: never measured"
+    ],
     "include": true,
-    "why": "Current potassium and magnesium belong in the acute evaluation. January potassium and kidney function do not establish current values.",
+    "why": "Check current potassium, magnesium, and renal function during emergency evaluation. January results do not establish current values.",
     "depends_on": [
      "potassium",
      "magnesium",
-     "egfr"
+     "egfr",
+     "heart_rate"
     ]
    },
    {
@@ -1070,10 +1076,12 @@
      "Kidney function change"
     ],
     "prechecked": true,
+    "missing_parts": [],
     "include": true,
-    "why": "Include with acute chemistry to assess for a current metabolic contributor; the January result is historical.",
+    "why": "Include calcium with the acute electrolyte assessment; only historical results are supplied.",
     "depends_on": [
-     "calcium"
+     "calcium",
+     "heart_rate"
     ]
    },
    {
@@ -1088,11 +1096,13 @@
      "Symptoms of thyroid disease"
     ],
     "prechecked": true,
-    "include": false,
-    "why": "Not a prerequisite for emergency assessment. Consider during hospital evaluation if thyroid disease is suspected or the cause remains unexplained.",
+    "missing_parts": [],
+    "include": true,
+    "why": "No TSH result is on file. Consider it during the inpatient evaluation for reversible causes; it is not a prerequisite for emergency assessment or pacing.",
     "depends_on": [
      "tsh",
-     "thyroid_disease"
+     "thyroid_disease",
+     "heart_rate"
     ]
    },
    {
@@ -1107,10 +1117,12 @@
      "New murmur"
     ],
     "prechecked": true,
+    "missing_parts": [],
     "include": true,
-    "why": "Hospital echocardiography can assess cardiac structure and ventricular function for pacing planning without delaying stabilization.",
+    "why": "Assess cardiac structure and ventricular function during inpatient evaluation after initial stabilization.",
     "depends_on": [
      "prior_cardiac_testing",
+     "prior_mi_cad",
      "heart_rate"
     ]
    },
@@ -1125,8 +1137,9 @@
      "Rhythm medicine started or changed"
     ],
     "prechecked": false,
+    "missing_parts": [],
     "include": false,
-    "why": "Complete heart block is already reported on the ECG. Continuous monitored assessment, not an outpatient monitor, is appropriate now.",
+    "why": "Complete heart block is already reported on ECG. Outpatient monitoring is not a substitute for immediate continuous cardiac monitoring.",
     "depends_on": [
      "heart_rate",
      "accompanying_symptoms"
@@ -1155,7 +1168,7 @@
      }
     ],
     "relevant": false,
-    "why": "No prolonged QT or QT-prolonging drug is reported. The case-specific priority is review for drugs that slow conduction.",
+    "why": "No prolonged QT or QT-prolonging drug is reported. Reassess if the ECG or medication reconciliation identifies a concern.",
     "depends_on": [
      "qt_meds",
      "potassium",
@@ -1177,7 +1190,7 @@
      }
     ],
     "relevant": true,
-    "why": "Complete heart block at about 38 bpm makes medication reconciliation important. No conduction-slowing drug is documented, but the list is incomplete. Check for beta blockers, diltiazem, verapamil, digoxin, and amiodarone.",
+    "why": "With complete heart block, reconcile medicines for beta blockers, diltiazem, verapamil, digoxin, and amiodarone. Use of these agents is not documented.",
     "depends_on": [
      "av_nodal_meds",
      "heart_rate"
@@ -1187,7 +1200,7 @@
   "hints": [],
   "fit": {
    "suggested": "electrophysiology",
-   "reason": "Emergency hospital assessment with continuous monitoring and immediate pacing capability takes priority over a clinic visit. Inpatient cardiology or electrophysiology can assess reversible causes and determine the need for temporary or permanent pacing.",
+   "reason": "Inpatient cardiology and electrophysiology assessment for complete heart block, with continuous monitoring and readiness for temporary pacing if unstable. Assess for permanent pacing if no reversible cause is identified.",
    "choices": {
     "general_cardiology": "General cardiology",
     "electrophysiology": "Electrophysiology (heart rhythm)",
@@ -1197,16 +1210,15 @@
    "routing": []
   },
   "missing_info": [
-   "Current blood pressure, mental status, perfusion, and whether symptoms are ongoing or have recurred.",
-   "Referral ECG tracing and any prior ECG for comparison.",
-   "Complete medication list, recent changes, and last doses of any conduction-slowing drugs.",
-   "Current potassium, magnesium, calcium, and renal function.",
-   "Chest pain or dyspnea around the episodes, prior MI or coronary disease, and any prior echocardiogram."
+   "Current blood pressure, mental status, perfusion, and symptoms, including ongoing presyncope, chest pain, or breathlessness.",
+   "Actual ECG tracing and any prior ECGs; verify the escape rhythm, QRS width, and ischemic changes.",
+   "Complete medication list, last doses, and recent changes, especially AV nodal blockers.",
+   "Current potassium, magnesium, calcium, and renal function; thyroid history and TSH if available.",
+   "Specific history of coronary disease or MI, prior cardiac testing, and any history of sleep apnea. Obtain in parallel without delaying emergency evaluation."
   ],
   "warnings": [
    "checklist flag 'palp_syncope' fired but is not in urgency_flags (the card shows it anyway)",
-   "checklist flag 'hf_syncope' fired but is not in urgency_flags (the card shows it anyway)",
-   "test 'tsh' is not done but left unticked"
+   "checklist flag 'hf_syncope' fired but is not in urgency_flags (the card shows it anyway)"
   ],
   "problems": [],
   "specialist": {
@@ -1218,22 +1230,22 @@
    "urgency_note": ""
   },
   "provenance": {
-   "run_id": "why-not-what-v1",
-   "created_at": "2026-11-28T22:10:15.908576",
+   "run_id": "baseline-v3",
+   "created_at": "2026-11-29T12:30:37.004752",
    "pathway_version": "0.3-draft",
    "model": "gpt-6.2-sol-healthcare",
    "model_version": "gpt-6.2-sol",
-   "request_hash": "20599b9516df",
+   "request_hash": "8ecc8b02fcf4",
    "attempts": 1,
    "tokens": {
-    "input": 9491,
-    "output": 1490,
-    "thinking": 377
+    "input": 9664,
+    "output": 1555,
+    "thinking": 288
    }
   }
  },
  "state": "sent",
- "received_at": "2026-10-29T08:09:19.557751Z",
+ "received_at": "2026-10-29T17:52:37.114851Z",
  "days_waiting": 31,
  "owner": {
   "id": "dr-lindqvist",
@@ -1261,7 +1273,7 @@
    "name": "Dr. Lindqvist",
    "subspecialty": "electrophysiology"
   },
-  "at": "2026-11-29T08:09:19.619083Z",
+  "at": "2026-11-29T17:52:37.172462Z",
   "redirect_to": null,
   "question": null,
   "message": null,

@@ -22,7 +22,7 @@ SCHEMA = _load(os.path.join(ROOT, "pathways", "schema.json"))
 PATHWAYS = sorted(p for p in glob.glob(os.path.join(ROOT, "pathways", "*.json")) if not p.endswith("schema.json"))
 FHIR_MAP = _load(os.path.join(ROOT, "config", "fhir_map.yaml"))
 NOTE_METRICS = _load(os.path.join(ROOT, "config", "note_metrics.yaml"))
-LOOKUP_KINDS = {"loinc", "procedure_sct", "conditions", "meds", "age", "sex", "smoking", "referral_text"}
+LOOKUP_KINDS = {"loinc", "procedure_sct", "conditions", "meds", "age", "sex", "smoking", "referral_text", "parts"}
 REQUIRED_TIERS = ["emergent", "urgent", "soon", "routine"]
 FLAG_LISTS = ["red_flags", "urgent_flags", "soon_flags", "card_hints"]
 
@@ -179,6 +179,14 @@ class PathwayFile(unittest.TestCase):
             for k, v in FHIR_MAP[section].items():
                 self.assertIsInstance(v, dict, k)
                 self.assertLessEqual(set(v), LOOKUP_KINDS, k)
+
+    def test_fhir_map_test_parts(self):
+        """A multi-part test's parts use only that test's own codes, each part non-empty."""
+        for k, v in FHIR_MAP["tests"].items():
+            for part, codes in (v.get("parts") or {}).items():
+                with self.subTest(test=k, part=part):
+                    self.assertTrue(codes)
+                    self.assertLessEqual(set(codes), set(v.get("loinc", [])), "part codes must be in the test's loinc list")
 
 
 # One concrete TestCase per pathway file, so a future neurology.json is checked automatically.

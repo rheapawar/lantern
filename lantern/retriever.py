@@ -5,6 +5,8 @@ Input:  a bundle already cut at the referral date, config/fhir_map.yaml, pathway
 Output: a dict with
   facts  - every pathway fact: what the chart (or the note) says, each item cited by its FHIR id
   tests  - the reason's tests_first (only_if applied): done / out of date / not done / not recorded in
+           (a multi-part test - fhir_map `parts` - is done only when every part is in its window; missing_parts
+           names the rest)
            this data source, with the date and citation of the last result. `prechecked` is False only for
            the pathway's tests_not_prechecked. A test done inside its window stays listed; whether to
            untick it is the specialist's call (see redo_if).
@@ -102,18 +104,34 @@ def _test(tid, pathway, fmap, bundle, cutoff, prechecked, why_source):
     rec = t.get("recency", {})
     out = {"id": tid, "name": t["name"], "prechecked": prechecked, "source": why_source,
            "valid_days": rec.get("valid_days"), "redo_if": rec.get("stale_if", [])}
+    out["missing_parts"] = []
     if not (look.get("loinc") or look.get("procedure_sct")):
         return {**out, "status": "not_recorded_in_source", "last": None}
-    found = _dated(observation_records(bundle, look.get("loinc", [])), cutoff) if look.get("loinc") else []
-    found += _dated(procedure_records(bundle, look.get("procedure_sct", [])), cutoff) if look.get("procedure_sct") else []
-    found = [f for f in found if f.get("date")]
+    obs = [f for f in _dated(observation_records(bundle, look.get("loinc", [])), cutoff) if f.get("date")] \
+        if look.get("loinc") else []
+    procs = [f for f in _dated(procedure_records(bundle, look.get("procedure_sct", [])), cutoff) if f.get("date")] \
+        if look.get("procedure_sct") else []
+    found = obs + procs
     if not found:
         return {**out, "status": "not_done", "last": None}
     last = max(found, key=lambda f: f["date"])
     last = {k: last.get(k) for k in ("date", "days_ago", "value", "unit", "display", "ref") if last.get(k) is not None}
     last["ago"] = ago(last["days_ago"])
     vd = rec.get("valid_days")
-    status = "done" if vd is None or last["days_ago"] <= vd else "out_of_date"
+    fresh = lambda days: vd is None or days <= vd
+    parts = look.get("parts")
+    if parts and not any(fresh(p["days_ago"]) for p in procs):          # a whole-test procedure covers every part
+        newest = {}                                                     # part -> days since its newest result
+        for name, part_codes in parts.items():
+            rs = observation_records(bundle, part_codes)
+            ds = [r["days_ago"] for r in _dated(rs, cutoff) if r.get("date")]
+            newest[name] = min(ds) if ds else None
+        out["missing_parts"] = [f"{n}: never measured" if d is None else f"{n}: last {ago(d)}"
+                                for n, d in newest.items() if d is None or not fresh(d)]
+        if any(d is None for d in newest.values()):
+            return {**out, "status": "not_done", "last": last}             # some part was never measured
+        return {**out, "status": "out_of_date" if out["missing_parts"] else "done", "last": last}
+    status = "done" if fresh(last["days_ago"]) else "out_of_date"
     return {**out, "status": status, "last": last}
 
 

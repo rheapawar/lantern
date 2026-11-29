@@ -1,6 +1,6 @@
 {
  "card": {
-  "contract_version": "0.5",
+  "contract_version": "0.6",
   "case_id": "c009",
   "specialty": "cardiology",
   "status": "verified",
@@ -12,13 +12,13 @@
   "note_ref": "ServiceRequest/referral-c009",
   "note": "This is a 60 year old man with hyperlipidemia on simvastatin who came in today with palpitations that started a few days ago. His pulse in clinic is irregular and fast, around 130. He has never had this before and I suspect new atrial fibrillation. ECG and bloodwork are being done today. Can you see him to confirm the rhythm and advise on rate control and whether he needs a blood thinner?\n",
   "requested_specialist": "dr-lindqvist",
-  "summary": "First episode of palpitations with irregular pulse around 130; suspected atrial fibrillation. ECG and bloodwork results unavailable.",
+  "summary": "60-year-old man with first episode of palpitations and irregular pulse around 130; suspected new atrial fibrillation.",
   "urgency": {
    "final": "urgent",
    "floor": "urgent",
    "model": "urgent",
    "set_by": "floor",
-   "reason": "First episode of palpitations beginning a few days earlier, with an irregular clinic pulse around 130 and suspected new atrial fibrillation. No ECG result, blood pressure, or assessment of associated symptoms is documented, so stability cannot be established from the referral.",
+   "reason": "First reported episode of palpitations beginning a few days earlier, with an irregular clinic pulse around 130. New atrial fibrillation with a rapid ventricular response is suspected, not confirmed. The ECG result, blood pressure, and associated symptoms are not documented.",
    "checklist_flags": [
     {
      "id": "palp_new_af_rvr",
@@ -197,7 +197,7 @@
    },
    {
     "id": "obesity",
-    "text": "Obesity / BMI",
+    "text": "Body mass index (BMI)",
     "found": false,
     "items": [],
     "group": "AFib drivers: obesity, sleep apnea, alcohol, high BP"
@@ -566,44 +566,44 @@
    {
     "fact": "age",
     "ref": "Patient/30730007-8756-ac68-9f3b-2ba3b7275bc7",
-    "statement": "Age: 60 years.",
+    "statement": "60 years.",
     "quote": ""
    },
    {
     "fact": "sex",
     "ref": "Patient/30730007-8756-ac68-9f3b-2ba3b7275bc7",
-    "statement": "Sex: male.",
+    "statement": "Male.",
     "quote": ""
    },
    {
     "fact": "hyperlipidemia",
     "ref": "Condition/30730007-8756-ac68-01dc-a00dcadee9f1",
-    "statement": "Hyperlipidemia (disorder), dated 2007-07-16.",
+    "statement": "Hyperlipidemia (disorder), documented 2007-07-16 (3665 days before referral).",
     "quote": ""
    },
    {
     "fact": "statin",
     "ref": "MedicationRequest/30730007-8756-ac68-d8fd-5fac0eb06f65",
-    "statement": "Simvastatin 10 MG Oral Tablet, medication request dated 2016-09-06.",
+    "statement": "Simvastatin 10 MG Oral Tablet, medication request dated 2016-09-06 (325 days before referral).",
     "quote": ""
    },
    {
     "fact": "accompanying_symptoms",
     "ref": "ServiceRequest/referral-c009",
-    "statement": "Palpitations began a few days before the referral visit. No prior similar episode was reported.",
-    "quote": "palpitations that started a few days ago. His pulse in clinic is irregular and fast, around 130. He has never had this before"
+    "statement": "Palpitations started a few days before presentation.",
+    "quote": "palpitations that started a few days ago"
    },
    {
     "fact": "heart_rate",
     "ref": "ServiceRequest/referral-c009",
-    "statement": "Clinic pulse was irregular and fast, around 130.",
+    "statement": "Clinic pulse irregular and fast, around 130.",
     "quote": "His pulse in clinic is irregular and fast, around 130."
    },
    {
     "fact": "atrial_fibrillation",
     "ref": "ServiceRequest/referral-c009",
     "statement": "New atrial fibrillation is suspected, not confirmed.",
-    "quote": "I suspect new atrial fibrillation."
+    "quote": "He has never had this before and I suspect new atrial fibrillation."
    }
   ],
   "tests": [
@@ -619,12 +619,12 @@
      "Heart-rate, rhythm or QT-affecting medicine started or changed"
     ],
     "prechecked": true,
+    "missing_parts": [],
     "include": true,
-    "why": "Review the 12-lead ECG the referral says was being obtained. If this presentation is active, the referring team should review the tracing and reassess vitals and symptoms the same day rather than wait for the cardiology visit.",
+    "why": "The note says a 12-lead ECG is being obtained on the referral day. Review and attach the tracing to confirm the rhythm; avoid a duplicate order if already completed.",
     "depends_on": [
      "heart_rate",
-     "atrial_fibrillation",
-     "accompanying_symptoms"
+     "atrial_fibrillation"
     ]
    },
    {
@@ -639,8 +639,9 @@
      "Symptoms of thyroid disease"
     ],
     "prechecked": true,
+    "missing_parts": [],
     "include": true,
-    "why": "Check for thyroid dysfunction as a possible contributor. First verify whether TSH was included in the pending bloodwork.",
+    "why": "Check for thyroid dysfunction in suspected new AF. Verify whether TSH was included in the bloodwork already underway.",
     "depends_on": [
      "atrial_fibrillation",
      "thyroid_disease",
@@ -659,10 +660,11 @@
      "New QT-prolonging medicine"
     ],
     "prechecked": true,
+    "missing_parts": [],
     "include": true,
-    "why": "Review potassium and magnesium for abnormalities that may contribute to the arrhythmia. Verify what was drawn before repeating.",
+    "why": "Check potassium and magnesium in the initial arrhythmia evaluation. Verify which tests were drawn.",
     "depends_on": [
-     "heart_rate",
+     "atrial_fibrillation",
      "potassium",
      "magnesium"
     ]
@@ -679,12 +681,12 @@
      "Vomiting, diarrhoea or acute illness"
     ],
     "prechecked": true,
+    "missing_parts": [],
     "include": true,
-    "why": "Review baseline renal function for medication selection if anticoagulation is indicated. Verify what was drawn before repeating.",
+    "why": "Document renal function for medication selection if treatment is needed. Verify whether results are pending.",
     "depends_on": [
-     "atrial_fibrillation",
-     "egfr",
-     "ckd"
+     "ckd",
+     "egfr"
     ]
    },
    {
@@ -698,12 +700,13 @@
      "Blood-thinner decision pending"
     ],
     "prechecked": true,
+    "missing_parts": [],
     "include": true,
-    "why": "Review baseline liver function for anticoagulant selection if atrial fibrillation is confirmed and treatment is indicated. Verify what was drawn before repeating.",
+    "why": "Document baseline liver function for the pending anticoagulation decision. Verify whether results are pending.",
     "depends_on": [
-     "atrial_fibrillation",
      "liver_disease",
-     "liver_tests"
+     "liver_tests",
+     "current_anticoagulant"
     ]
    },
    {
@@ -717,12 +720,13 @@
      "Blood thinner or antiplatelet started"
     ],
     "prechecked": true,
+    "missing_parts": [],
     "include": true,
-    "why": "Review hemoglobin and platelets as part of the baseline assessment before a possible anticoagulation decision. Verify what was drawn before repeating.",
+    "why": "Check for anemia and document baseline blood counts before an anticoagulation decision. Verify whether results are pending.",
     "depends_on": [
-     "atrial_fibrillation",
      "hemoglobin",
-     "bleeding_history"
+     "bleeding_history",
+     "current_anticoagulant"
     ]
    },
    {
@@ -736,12 +740,13 @@
      "Rhythm medicine started or changed"
     ],
     "prechecked": true,
+    "missing_parts": [],
     "include": false,
-    "why": "Review the 12-lead ECG first. Monitoring becomes relevant if the ECG does not capture the rhythm and palpitations persist or recur.",
+    "why": "The clinic ECG is the first opportunity to capture the irregular tachycardia. Reconsider ambulatory monitoring if the ECG is nondiagnostic and symptoms recur.",
     "depends_on": [
-     "atrial_fibrillation",
      "heart_rate",
-     "accompanying_symptoms"
+     "accompanying_symptoms",
+     "atrial_fibrillation"
     ]
    },
    {
@@ -756,8 +761,9 @@
      "New murmur"
     ],
     "prechecked": true,
+    "missing_parts": [],
     "include": true,
-    "why": "If atrial fibrillation is confirmed, assess ventricular function and valve disease. Do not delay acute assessment or the visit for an echocardiogram.",
+    "why": "Once AF is confirmed, assess ventricular function and valve disease. Do not delay acute assessment for the echo.",
     "depends_on": [
      "atrial_fibrillation",
      "heart_failure",
@@ -779,7 +785,7 @@
      }
     ],
     "relevant": false,
-    "why": "Alcohol and caffeine intake and any link to symptoms are not documented.",
+    "why": "Alcohol and caffeine intake are not documented, and no symptom trigger is reported.",
     "depends_on": [
      "alcohol_use",
      "accompanying_symptoms"
@@ -801,7 +807,7 @@
      }
     ],
     "relevant": false,
-    "why": "No specific weight, sleep apnea, alcohol, blood pressure, or activity target is established in the referral.",
+    "why": "Hypertension, excess weight, sleep apnea, and alcohol use are not documented; no specific target for this AF option is established.",
     "depends_on": [
      "obesity",
      "sleep_apnea",
@@ -858,7 +864,7 @@
      }
     ],
     "relevant": true,
-    "why": "The referral asks about stroke prevention. Confirm the rhythm and complete the stroke-risk and bleeding assessment; undocumented risk factors cannot be counted as absent. Verify current anticoagulant use and INR if taking warfarin.",
+    "why": "The referrer asks about stroke prevention. Confirm the rhythm and complete the stroke-risk, bleeding-risk, and medication review before deciding; the available history does not establish a complete stroke-risk score.",
     "depends_on": [
      "atrial_fibrillation",
      "age",
@@ -868,16 +874,18 @@
      "diabetes",
      "prior_stroke_tia",
      "vascular_disease",
-     "valve_disease",
      "bleeding_history",
      "alcohol_use",
      "nsaid",
      "current_antiplatelet",
      "hemoglobin",
+     "ckd",
      "egfr",
+     "liver_disease",
      "liver_tests",
      "current_anticoagulant",
-     "inr"
+     "inr",
+     "valve_disease"
     ]
    },
    {
@@ -902,12 +910,11 @@
      }
     ],
     "relevant": true,
-    "why": "The irregular pulse around 130 makes rate control a relevant question. Rhythm, current rate, blood pressure, symptoms, ventricular function, and existing medications are needed before choosing an agent.",
+    "why": "The irregular pulse around 130 makes rate control a live question. The decision depends on the ECG, blood pressure, heart failure or ventricular dysfunction, lung disease, and current medications.",
     "depends_on": [
-     "atrial_fibrillation",
      "heart_rate",
+     "atrial_fibrillation",
      "systolic_bp",
-     "accompanying_symptoms",
      "heart_failure",
      "copd",
      "rate_control_meds",
@@ -918,7 +925,7 @@
   "hints": [],
   "fit": {
    "suggested": "general_cardiology",
-   "reason": "General cardiology fits the initial in-person review of suspected new atrial fibrillation, rate control, and stroke prevention. No electrophysiology-specific question is documented.",
+   "reason": "General cardiology fits the initial rhythm, rate-control, and stroke-prevention questions. The referral tier is for specialist follow-up, not acute triage: the referring team should review the ECG and assess stability that day if the tachycardia is ongoing. Hypotension, ischemic chest pain, syncope, severe breathlessness, altered mental status, or new focal neurologic symptoms would make the presentation emergent.",
    "choices": {
     "electrophysiology": "Electrophysiology (heart rhythm)",
     "general_cardiology": "General cardiology",
@@ -928,12 +935,12 @@
    "routing": []
   },
   "missing_info": [
-   "Outcome of the 2017-07-28 encounter: ECG tracing and interpretation, bloodwork drawn and results, repeat pulse and blood pressure, oxygenation, and disposition.",
-   "Whether symptoms or tachycardia persisted, exact onset or last known normal rhythm, and whether palpitations were continuous or intermittent.",
-   "Chest pain, shortness of breath at rest, syncope, acute neurologic symptoms, or signs of hemodynamic instability. If present during an active episode, emergency assessment supersedes outpatient referral.",
-   "Stroke-risk and structural history: hypertension, diabetes, heart failure or reduced ventricular function, prior stroke/TIA/systemic embolism, vascular disease, mitral stenosis, or a mechanical valve.",
-   "Bleeding history; kidney and liver function; and complete medication list, including rate-control drugs, anticoagulants, antiplatelets, and NSAIDs. Obtain INR if taking warfarin.",
-   "Alcohol and stimulant intake, thyroid history, asthma or COPD, weight, and sleep apnea history."
+   "Referral-day ECG tracing and interpretation, repeat pulse, blood pressure, oxygen saturation, and whether the tachycardia persisted.",
+   "Presence or absence of chest pain, breathlessness at rest, presyncope or syncope, confusion, new focal neurologic symptoms, or signs of acute heart failure.",
+   "Exact symptom onset, whether symptoms were continuous or intermittent, and any prior documented arrhythmia or cardiac testing.",
+   "History of hypertension, diabetes, heart failure or reduced ventricular function, stroke/TIA or systemic embolism, MI or peripheral arterial disease, and valve disease, including mitral stenosis or a mechanical valve.",
+   "Prior bleeding or anemia, kidney or liver disease, thyroid disease, asthma or COPD, weight or obesity, sleep apnea, and alcohol, caffeine, or stimulant use.",
+   "Medication reconciliation: current anticoagulant and adherence, INR if on warfarin, antiplatelets, NSAIDs, and rate-slowing drugs. Confirm which blood tests were obtained and attach available results."
   ],
   "warnings": [
    "test 'ambulatory_monitor' is not done but left unticked"
@@ -948,22 +955,22 @@
    "urgency_note": ""
   },
   "provenance": {
-   "run_id": "why-not-what-v1",
-   "created_at": "2026-11-28T22:09:43.858080",
+   "run_id": "baseline-v3",
+   "created_at": "2026-11-29T12:27:28.215815",
    "pathway_version": "0.3-draft",
    "model": "gpt-6.2-sol-healthcare",
    "model_version": "gpt-6.2-sol",
-   "request_hash": "d5e2a419a691",
+   "request_hash": "21b825640f63",
    "attempts": 1,
    "tokens": {
-    "input": 6361,
-    "output": 1849,
-    "thinking": 239
+    "input": 6548,
+    "output": 1836,
+    "thinking": 231
    }
   }
  },
  "state": "in_progress",
- "received_at": "2026-11-10T08:09:19.419207Z",
+ "received_at": "2026-11-10T17:52:36.948888Z",
  "days_waiting": 19,
  "owner": {
   "id": "dr-lindqvist",

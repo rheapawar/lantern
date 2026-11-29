@@ -44,6 +44,10 @@ class PostgresStore:
                                specialist=starting_input(card).model_dump(mode="json"))
                 s.add(ref)
                 s.flush()
+            else:                                      # re-import: keep the workflow, sync the referral's request
+                ref.requested_specialist = card.requested_specialist
+                if ref.owner is None and card.requested_specialist:
+                    ref.owner = card.requested_specialist     # never overrides someone already assigned
             row = s.get(CardRow, card.case_id) or CardRow(case_id=card.case_id)
             row.run_id, row.contract_version, row.status = card.provenance.run_id, card.contract_version, card.status
             row.tier, row.floor, row.card = card.urgency.final, card.urgency.floor, card.model_dump(mode="json")

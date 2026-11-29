@@ -1,5 +1,5 @@
 {
- "contract_version": "0.5",
+ "contract_version": "0.6",
  "case_id": "c001",
  "specialty": "cardiology",
  "status": "verified",
@@ -11,13 +11,13 @@
  "note_ref": "ServiceRequest/referral-c001",
  "note": "This is a 70 year old woman with hypertension on lisinopril and hydrochlorothiazide and type 2 diabetes (last A1c 7.3%). Over the past 3 to 4 weeks she has started getting tightness in her chest when she climbs stairs or walks uphill, and it is coming on more often, now most days. It eases within a few minutes of stopping to rest. She has never had a cardiac workup. Could you see her to evaluate for angina, and is there anything you would like done before the visit?\n",
  "requested_specialist": null,
- "summary": "70-year-old woman with diabetes and hypertension; new, increasingly frequent exertional chest tightness relieved by rest.",
+ "summary": "70-year-old woman with new, increasingly frequent exertional chest tightness relieved by rest; no prior cardiac workup reported.",
  "urgency": {
   "final": "urgent",
   "floor": "urgent",
   "model": "urgent",
   "set_by": "floor",
-  "reason": "New exertional chest tightness is becoming more frequent and now occurs most days. This warrants same-day clinical assessment for possible acute coronary syndrome rather than waiting for the referral. The note describes relief with rest but does not establish whether symptoms are present now, occur at rest, or start with less exertion than before.",
+  "reason": "New chest tightness on stairs or hills over 3 to 4 weeks is becoming more frequent, now occurring most days. Relief within minutes of rest is consistent with angina; increasing frequency raises concern for an acute coronary syndrome in a 70-year-old with diabetes and hypertension. Current symptoms, rest pain, and a falling exertional threshold are not documented.",
   "checklist_flags": [
    {
     "id": "cp_new_or_worsening_exertional",
@@ -217,7 +217,7 @@
   },
   {
    "id": "obesity",
-   "text": "Obesity / BMI",
+   "text": "Body mass index (BMI)",
    "found": true,
    "items": [
     {
@@ -934,92 +934,86 @@
   {
    "fact": "age",
    "ref": "Patient/f141dc73-62bc-de3c-9fb9-b85b78c4ccb7",
-   "statement": "Age: 70 years.",
+   "statement": "Age 70 years.",
    "quote": ""
   },
   {
    "fact": "sex",
    "ref": "Patient/f141dc73-62bc-de3c-9fb9-b85b78c4ccb7",
-   "statement": "Sex: female.",
+   "statement": "Female.",
    "quote": ""
   },
   {
    "fact": "hypertension",
    "ref": "Condition/f141dc73-62bc-de3c-6e2b-cf9cb1f0d8a4",
-   "statement": "Essential hypertension (disorder), 2023-04-15.",
+   "statement": "Essential hypertension documented on 2023-04-15.",
    "quote": ""
   },
   {
    "fact": "diabetes",
    "ref": "Condition/f141dc73-62bc-de3c-e5b8-3619c522f960",
-   "statement": "Diabetes mellitus type 2 (disorder), 2022-04-09.",
+   "statement": "Type 2 diabetes documented on 2022-04-09.",
    "quote": ""
   },
   {
    "fact": "smoking",
    "ref": "Observation/f141dc73-62bc-de3c-7aad-e817b3e72015",
-   "statement": "Ex-smoker (finding), 2024-04-20.",
-   "quote": ""
-  },
-  {
-   "fact": "prior_cardiac_testing",
-   "ref": "ServiceRequest/referral-c001",
-   "statement": "No prior cardiac workup reported.",
-   "quote": "She has never had a cardiac workup."
-  },
-  {
-   "fact": "bp_meds",
-   "ref": "MedicationRequest/f141dc73-62bc-de3c-d2b0-334625669f49",
-   "statement": "lisinopril 10 MG Oral Tablet, 2024-04-20.",
-   "quote": ""
-  },
-  {
-   "fact": "bp_meds",
-   "ref": "MedicationRequest/f141dc73-62bc-de3c-4aa4-95db6cb69ac6",
-   "statement": "Hydrochlorothiazide 25 MG Oral Tablet, 2024-04-20.",
-   "quote": ""
-  },
-  {
-   "fact": "systolic_bp",
-   "ref": "Observation/f141dc73-62bc-de3c-ef64-692503ae3c1e",
-   "statement": "Systolic BP: 134 mmHg on 2024-04-20.",
-   "quote": ""
-  },
-  {
-   "fact": "diastolic_bp",
-   "ref": "Observation/f141dc73-62bc-de3c-ef64-692503ae3c1e",
-   "statement": "Diastolic BP: 94 mmHg on 2024-04-20.",
-   "quote": ""
-  },
-  {
-   "fact": "heart_rate",
-   "ref": "Observation/f141dc73-62bc-de3c-d95c-946ddcfadb32",
-   "statement": "Heart rate: 61/min on 2024-04-20.",
-   "quote": ""
-  },
-  {
-   "fact": "ldl",
-   "ref": "Observation/f141dc73-62bc-de3c-f6e9-27ed327436a3",
-   "statement": "LDL: 129.73 mg/dL on 2024-04-20.",
+   "statement": "Ex-smoker as documented on 2024-04-20, approximately 9 months before referral.",
    "quote": ""
   },
   {
    "fact": "a1c",
    "ref": "Observation/f141dc73-62bc-de3c-e5f5-044a4c8283e9",
-   "statement": "Hemoglobin A1c: 7.28% on 2024-04-20.",
+   "statement": "A1c 7.28% on 2024-04-20, approximately 9 months before referral.",
+   "quote": ""
+  },
+  {
+   "fact": "ldl",
+   "ref": "Observation/f141dc73-62bc-de3c-f6e9-27ed327436a3",
+   "statement": "LDL 129.73 mg/dL on 2024-04-20, approximately 9 months before referral.",
    "quote": ""
   },
   {
    "fact": "egfr",
    "ref": "Observation/f141dc73-62bc-de3c-532c-d4e703914a2c",
-   "statement": "eGFR: 105.91 mL/min/1.73 m² on 2024-04-20.",
+   "statement": "eGFR 105.91 mL/min/1.73 m² on 2024-04-20, approximately 9 months before referral.",
    "quote": ""
   },
   {
    "fact": "potassium",
    "ref": "Observation/f141dc73-62bc-de3c-1bf5-9453c11d3299",
-   "statement": "Potassium: 5.12 mmol/L on 2024-04-20.",
+   "statement": "Potassium 5.12 mmol/L on 2024-04-20, approximately 9 months before referral.",
    "quote": ""
+  },
+  {
+   "fact": "systolic_bp",
+   "ref": "Observation/f141dc73-62bc-de3c-ef64-692503ae3c1e",
+   "statement": "Systolic BP 134 mmHg on 2024-04-20, approximately 9 months before referral.",
+   "quote": ""
+  },
+  {
+   "fact": "diastolic_bp",
+   "ref": "Observation/f141dc73-62bc-de3c-ef64-692503ae3c1e",
+   "statement": "Diastolic BP 94 mmHg on 2024-04-20, approximately 9 months before referral.",
+   "quote": ""
+  },
+  {
+   "fact": "bp_meds",
+   "ref": "MedicationRequest/f141dc73-62bc-de3c-d2b0-334625669f49",
+   "statement": "Lisinopril 10 mg oral tablet listed on 2024-04-20; dosing frequency not supplied.",
+   "quote": ""
+  },
+  {
+   "fact": "bp_meds",
+   "ref": "MedicationRequest/f141dc73-62bc-de3c-4aa4-95db6cb69ac6",
+   "statement": "Hydrochlorothiazide 25 mg oral tablet listed on 2024-04-20; dosing frequency not supplied.",
+   "quote": ""
+  },
+  {
+   "fact": "prior_cardiac_testing",
+   "ref": "ServiceRequest/referral-c001",
+   "statement": "No prior cardiac workup reported in the referral note.",
+   "quote": "She has never had a cardiac workup."
   }
  ],
  "tests": [
@@ -1035,8 +1029,9 @@
     "Heart-rate, rhythm or QT-affecting medicine started or changed"
    ],
    "prechecked": true,
+   "missing_parts": [],
    "include": true,
-   "why": "Obtain a 12-lead ECG at the same-day assessment if this does not delay emergency transfer. A normal ECG alone does not rule out acute coronary syndrome.",
+   "why": "Obtain a 12-lead ECG at same-day assessment of the escalating chest tightness, if this does not delay emergency evaluation. A normal ECG alone does not exclude acute coronary syndrome (2021 AHA/ACC Chest Pain Guideline, cited in the referral pathway).",
    "depends_on": [
     "prior_ecg",
     "accompanying_symptoms"
@@ -1060,8 +1055,9 @@
     "Statin or other cholesterol medicine started or dose changed (re-test 4-12 weeks after, per 2018 AHA/ACC cholesterol guideline summary)"
    ],
    "prechecked": true,
+   "missing_parts": [],
    "include": false,
-   "why": "The existing lipid panel is within the pathway window. No lipid-lowering medication change is documented.",
+   "why": "The 2024-04-20 panel is within the pathway window. No lipid medication start or dose change is documented; confirm the medication history.",
    "depends_on": [
     "ldl",
     "statin"
@@ -1086,11 +1082,12 @@
     "Not at glycemic goal (ADA: every 3 months)"
    ],
    "prechecked": true,
+   "missing_parts": [],
    "include": true,
-   "why": "Repeat for diabetes follow-up; the last result is outside the pathway window. It is not needed for acute chest-pain triage.",
+   "why": "The 2024-04-20 result is outside the pathway window. Update for diabetes follow-up without delaying chest pain assessment.",
    "depends_on": [
-    "diabetes",
-    "a1c"
+    "a1c",
+    "diabetes"
    ]
   },
   {
@@ -1113,8 +1110,9 @@
     "Vomiting, diarrhoea or acute illness"
    ],
    "prechecked": true,
+   "missing_parts": [],
    "include": true,
-   "why": "Update creatinine, eGFR and electrolytes, including potassium. Prior results are outside the pathway window, and the last potassium was 5.12 mmol/L on lisinopril. Do not delay chest-pain assessment for labs.",
+   "why": "The prior panel is outside the pathway window. Recheck creatinine/eGFR, sodium and potassium, given lisinopril and hydrochlorothiazide use and the prior potassium of 5.12 mmol/L. Do not delay chest pain assessment for these results.",
    "depends_on": [
     "egfr",
     "potassium",
@@ -1131,12 +1129,14 @@
     "New or worsening chest pain"
    ],
    "prechecked": false,
+   "missing_parts": [],
    "include": false,
-   "why": "Do not arrange routine outpatient stress testing before acute coronary syndrome has been excluded. If the outpatient pathway is appropriate, cardiology can select stress testing or CCTA based on the ECG, exercise capacity and coronary history.",
+   "why": "Do not arrange routine outpatient stress testing while acute coronary syndrome remains a concern. If outpatient testing is appropriate after assessment, cardiology can select the modality based on the resting ECG, exercise capacity and coronary history.",
    "depends_on": [
     "prior_ecg",
     "prior_mi_cad",
-    "prior_cardiac_testing"
+    "prior_cardiac_testing",
+    "accompanying_symptoms"
    ]
   },
   {
@@ -1149,12 +1149,14 @@
     "New or worsening chest pain"
    ],
    "prechecked": false,
+   "missing_parts": [],
    "include": false,
-   "why": "Do not schedule as a routine previsit test while acute triage is unresolved. If outpatient testing is appropriate, cardiology can consider CCTA as an alternative to stress testing after reviewing coronary history, renal function and contrast allergy history.",
+   "why": "Defer modality selection until acute symptoms have been assessed. If outpatient coronary CT angiography is selected, confirm coronary history, current kidney function and any prior iodinated contrast reaction.",
    "depends_on": [
     "prior_mi_cad",
     "prior_cardiac_testing",
-    "egfr"
+    "egfr",
+    "ckd"
    ]
   }
  ],
@@ -1175,11 +1177,12 @@
     }
    ],
    "relevant": true,
-   "why": "Clarify current symptoms today. Ongoing or rest chest tightness, symptoms that do not promptly resolve with rest, or chest tightness with marked breathlessness, sweating or fainting warrant immediate EMS/ED evaluation rather than outpatient testing.",
+   "why": "Increasing symptom frequency warrants same-day clinical reassessment rather than waiting for the referral. Ongoing tightness, pain at rest, pain that does not promptly resolve with rest, or pain with marked breathlessness, sweating or fainting warrants immediate emergency evaluation for acute coronary syndrome, including serial high-sensitivity troponins as indicated (2021 AHA/ACC Chest Pain Guideline).",
    "depends_on": [
     "age",
     "diabetes",
-    "accompanying_symptoms"
+    "accompanying_symptoms",
+    "prior_mi_cad"
    ]
   },
   {
@@ -1204,11 +1207,12 @@
     }
    ],
    "relevant": true,
-   "why": "Reconcile current BP and lipid medicines. Review BP treatment with updated readings and potassium; review statin use and tolerance given diabetes and the documented LDL.",
+   "why": "Review current BP, adherence, kidney function and potassium before changing lisinopril or hydrochlorothiazide. Confirm statin use and tolerance given diabetes and the prior LDL result. This review is separate from immediate chest pain assessment.",
    "depends_on": [
     "systolic_bp",
     "diastolic_bp",
     "bp_meds",
+    "egfr",
     "potassium",
     "diabetes",
     "ldl",
@@ -1219,7 +1223,7 @@
  "hints": [],
  "fit": {
   "suggested": "general_cardiology",
-  "reason": "If acute coronary syndrome is excluded and outpatient evaluation is appropriate, general cardiology can assess suspected angina in person and select the initial test.",
+  "reason": "General cardiology is the outpatient fit if same-day assessment supports outpatient evaluation. The referral asks whether the exertional symptoms are angina and which diagnostic test is appropriate; there is no documented finding that selects direct interventional referral.",
   "choices": {
    "general_cardiology": "General cardiology",
    "interventional": "Interventional cardiology",
@@ -1229,12 +1233,12 @@
   "routing": []
  },
  "missing_info": [
-  "Symptoms now; timing and duration of the last episode; any rest symptoms, longer episodes, or symptoms with less exertion than before.",
-  "Associated breathlessness, sweating, nausea, unusual fatigue, jaw/arm/back discomfort, presyncope or syncope.",
-  "Current vitals, exam and 12-lead ECG; acute evaluation results if referred to the ED.",
-  "History of coronary disease, MI, PCI or bypass; any outside ECG or cardiac testing; family history of premature coronary disease.",
-  "Current medication list, including lipid-lowering therapy and recent changes; updated creatinine and electrolytes.",
-  "Exercise capacity and any prior iodinated contrast reaction if outpatient testing is being selected."
+  "Clarify today whether pain is present now, when the last episode occurred, whether it now takes less exertion to trigger, whether episodes are more severe or longer, and whether any occurred at rest or failed to resolve promptly.",
+  "Ask about associated breathlessness, sweating, nausea, unusual fatigue, lightheadedness or fainting, and radiation to the arm, jaw or back.",
+  "Current vital signs, focused examination and 12-lead ECG; obtain any outside ECGs or cardiac test reports if available.",
+  "Confirm prior coronary disease, MI, stenting or bypass, and family history of premature coronary disease. No prior workup reported does not verify absence of coronary disease.",
+  "Confirm current medications, including BP medication schedule and adherence, recent lipid medication changes, statin use or intolerance, and any antiplatelet or anticoagulant use.",
+  "Document exercise capacity and limitations. If coronary CT angiography is considered, confirm current kidney function, any history of CKD, and any prior iodinated contrast reaction."
  ],
  "warnings": [],
  "problems": [],
@@ -1247,17 +1251,17 @@
   "urgency_note": ""
  },
  "provenance": {
-  "run_id": "baseline-openai-v1",
-  "created_at": "2026-11-28T14:14:27.515107",
+  "run_id": "baseline-v3",
+  "created_at": "2026-11-29T12:26:34.213414",
   "pathway_version": "0.3-draft",
   "model": "gpt-6.2-sol-healthcare",
   "model_version": "gpt-6.2-sol",
-  "request_hash": "5c76671ea991",
+  "request_hash": "a5543714a492",
   "attempts": 1,
   "tokens": {
-   "input": 9482,
-   "output": 2053,
-   "thinking": 116
+   "input": 9719,
+   "output": 2175,
+   "thinking": 299
   }
  }
 }

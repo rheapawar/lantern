@@ -6,7 +6,7 @@
   "age": 70,
   "sex": "female",
   "reason_label": "Chest pain",
-  "summary": "70-year-old woman with diabetes and hypertension; new, increasingly frequent exertional chest tightness relieved by rest.",
+  "summary": "70-year-old woman with new, increasingly frequent exertional chest tightness relieved by rest; no prior cardiac workup reported.",
   "status": "verified",
   "state": "new",
   "days_waiting": 3,

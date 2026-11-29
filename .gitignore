@@ -26,3 +26,6 @@ selection/heldout*.csv
 
 # real emails for real sign-in (lantern/api/auth.py uses it when present)
 config/users.local.yaml
+
+# clinician review sheets: local copies only, never committed
+docs/clinician/
