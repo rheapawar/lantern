@@ -337,7 +337,7 @@
       "sources": ["nice_ng106", "nice_qs9", "aha_hf_2022"],
       "red_flags": [
         {"id": "hf_breathless_rest", "text": "Breathless at rest or can't lie flat", "source": "lantern_claude_md",
-         "match": {"all": [{"text_any": ["short of breath", "shortness of breath", "breathless", "sob", "winded", "dyspnea", "dyspnoea"]}, {"text_any": ["at rest", "while resting", "sitting still", "sitting quietly", "breathless talking", "short of breath talking", "can't lie flat", "cannot lie flat", "unable to lie flat", "lying flat", "sleeping upright", "sleeps upright", "sleeping in a chair", "sleeps in a chair", "recliner", "propped up", "orthopnea", "paroxysmal nocturnal", "pnd"]}]}},
+         "match": {"any": [{"all": [{"text_any": ["short of breath", "shortness of breath", "breathless", "sob", "winded", "dyspnea", "dyspnoea"]}, {"text_any": ["at rest", "while resting", "sitting still", "sitting quietly", "breathless talking", "short of breath talking", "lying flat", "sleeping upright", "sleeps upright", "sleeping in a chair", "sleeps in a chair", "recliner", "propped up"]}]}, {"text_any": ["can't lie flat", "cannot lie flat", "unable to lie flat", "orthopnea", "paroxysmal nocturnal", "pnd"]}]}},
         {"id": "hf_chest_pain", "text": "Chest pain", "source": "lantern_claude_md",
          "match": {"all": [{"text_any": ["swelling", "swollen", "edema", "oedema", "short of breath", "shortness of breath", "breathless", "sob", "winded", "dyspnea", "dyspnoea", "weight gain", "orthopnea"]}, {"text_regex": "\\bchest (pain|pressure|tightness|discomfort|heaviness|ache)\\b|\\b(pain|pressure|tightness|discomfort|heaviness|ache)\\b[^.;]{0,25}\\bchest\\b"}]}},
         {"id": "hf_syncope", "text": "Fainting", "source": "lantern_claude_md",

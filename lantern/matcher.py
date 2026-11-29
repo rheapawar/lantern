@@ -82,7 +82,12 @@ def resolved(text, end):
 
 
 def _phrase_regex(phrase):
-    return re.compile(r"(?<![a-z0-9])" + re.escape(phrase.lower()) + r"(?![a-z0-9])")
+    """Whole-phrase match. A plural on the last word also matches ("t wave inversion" -> "...inversions"), but only
+    when that word has 4+ letters: short abbreviations change meaning ("sob" -> "sobs" is crying)."""
+    p = phrase.lower()
+    last = re.findall(r"[a-z]+$", p)
+    plural = r"(?:e?s)?" if last and len(last[0]) >= 4 else ""
+    return re.compile(r"(?<![a-z0-9])" + re.escape(p) + plural + r"(?![a-z0-9])")
 
 
 # ...or (only in the tiers the pathway's `explained_cue` names, never red flags) if the same clause pins it on
@@ -210,9 +215,15 @@ def _name_regex(cfg):
     return r"(?<![a-z0-9])(?:" + "|".join(alts) + r")(?![a-z0-9])" if alts else None
 
 
+# spelled-out fractions before a unit ("QTc of half a second" -> "0.5 second"); positions stay readable
+SPELLED_FRACTIONS = re.compile(r"\b(?:a\s+)?(half|quarter)\s+(?:a\s+|of\s+a\s+)?(?=(?:second|sec|seconds)\b)")
+FRACTION_VALUE = {"half": "0.5 ", "quarter": "0.25 "}
+
+
 @functools.lru_cache(maxsize=512)
 def note_readings(text):
     """{metric: [(position, value, age_days), ...]} for every measurement written in the note."""
+    text = SPELLED_FRACTIONS.sub(lambda m: FRACTION_VALUE[m.group(1)], text)
     cfg = _metric_cfg()
     out, taken = {}, []
     sys_id, dia_id = cfg["bp_pair"]
