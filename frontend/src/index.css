@@ -90,6 +90,14 @@ button, select, input, textarea { font: inherit; color: inherit; }
 }
 .shell-main { max-width: 1280px; margin: 0 auto; padding: 32px; }
 
+.btn {
+  font-size: 13px; padding: 5px 12px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--accent); background: var(--surface); color: var(--accent);
+}
+.btn:hover { background: var(--accent-soft); }
+.btn-primary { background: var(--accent); color: #fff; padding: 8px 20px; font-size: 14px; }
+.btn-primary:hover { background: #5a3726; }
+
 .empty-state {
   background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
   padding: 40px; text-align: center; color: var(--muted);

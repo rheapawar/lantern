@@ -1,5 +1,5 @@
 import { API_BASE_URL } from '../config'
-import { getToken } from '../auth'
+import { getToken, reportUnauthorized } from '../auth/core'
 import type {
   CardView, CommentIn, EventIn, QueueRow, QueueState, QueueView,
   SendIn, SpecialistInput, SuggestionIn, TagIn, User,
@@ -28,7 +28,7 @@ function errorText(body: unknown, status: number): string {
 
 async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
   const headers: Record<string, string> = {}
-  const token = getToken()
+  const token = await getToken()
   if (token) headers.Authorization = `Bearer ${token}`
   if (body !== undefined) headers['Content-Type'] = 'application/json'
   const res = await fetch(API_BASE_URL + path, {
@@ -38,6 +38,7 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
   })
   if (res.status === 204) return undefined as T
   const data = await res.json().catch(() => null)
+  if (res.status === 401) reportUnauthorized()
   if (!res.ok) throw new ApiError(res.status, errorText(data, res.status))
   return data as T
 }

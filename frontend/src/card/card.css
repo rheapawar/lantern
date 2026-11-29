@@ -79,11 +79,6 @@
 .savebar.is-saved .dot { background: var(--routine); }
 .savebar.is-busy .dot { background: #c9a786; }
 .save-error { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.btn {
-  font-size: 13px; padding: 5px 12px; border-radius: 6px; cursor: pointer;
-  border: 1px solid var(--accent); background: var(--surface); color: var(--accent);
-}
-.btn:hover { background: var(--accent-soft); }
 .readonly-note { font-size: 13px; color: var(--muted); margin: 0; }
 
 .flags ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
