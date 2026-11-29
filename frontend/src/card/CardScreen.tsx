@@ -8,6 +8,7 @@ import { CardTop } from './CardTop'
 import { ChartPanel } from './ChartPanel'
 import { PlanPanel } from './PlanPanel'
 import { Collab } from './Collab'
+import { SendPanel } from './SendPanel'
 import { diffInput, isEmptyPatch } from './suggest'
 import { initialDraft, useDraft, type SaveState } from './useDraft'
 import './card.css'
@@ -225,6 +226,8 @@ function LoadedCard({ meId, view, setView, onLocked, lockedNotice }: LoadedProps
         <ChartPanel caseId={card.case_id} chart={card.chart} chartGroups={card.chart_groups} citedIds={cited} />
         <PlanPanel {...edit} />
       </div>
+
+      {view.can_edit && !sug.on && <SendPanel view={view} draft={draft} flush={flush} setView={setView} />}
 
       <Collab
         meId={meId}

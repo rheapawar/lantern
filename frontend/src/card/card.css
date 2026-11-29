@@ -223,3 +223,21 @@ p.model-why { margin: 10px 0 0; }
 .suggest-bar p { margin: 0; font-size: 14px; flex: 1 1 100%; }
 .is-suggesting .plan-col .panel, .is-suggesting .urgency-panel { border-style: dashed; border-color: #c9a786; }
 @media (max-width: 1000px) { .collab-grid { grid-template-columns: 1fr; } }
+
+/* ---------- send ---------- */
+.send-panel { border-top: 4px solid var(--accent); }
+.send-outcomes { border: 0; padding: 0; margin: 0 0 12px; display: grid; gap: 6px; min-width: 0; }
+.send-opt {
+  display: flex; gap: 10px; align-items: flex-start; padding: 8px 12px; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); font-size: 14px;
+}
+.send-opt input { margin-top: 4px; accent-color: var(--accent); }
+.send-opt.is-on { border-color: var(--accent); background: #fffaf3; }
+.send-opt:focus-within { outline: 2px solid var(--focus); outline-offset: 1px; }
+.send-field { display: grid; gap: 4px; margin: 0 0 12px; font-size: 14px; }
+.send-field select { background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; max-width: 420px; }
+.send-missing { background: var(--warn-bg); border-radius: 8px; padding: 4px 14px 8px; margin-bottom: 12px; }
+.send-missing ul { margin: 0; padding-left: 18px; font-size: 14px; color: #5c3d00; }
+.send-review { border: 1px solid var(--accent); border-radius: 8px; padding: 6px 16px 14px; background: #fffaf3; }
+.send-lock { font-size: 13px; }
+.pre { white-space: pre-wrap; }
