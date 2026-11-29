@@ -1,5 +1,5 @@
 {
- "contract_version": "0.5",
+ "contract_version": "0.6",
  "case_id": "c005",
  "specialty": "cardiology",
  "status": "needs_manual_review",
@@ -204,7 +204,7 @@
   },
   {
    "id": "obesity",
-   "text": "Obesity / BMI",
+   "text": "Body mass index (BMI)",
    "found": true,
    "items": [
     {
@@ -848,6 +848,7 @@
     "Heart-rate, rhythm or QT-affecting medicine started or changed"
    ],
    "prechecked": true,
+   "missing_parts": [],
    "include": null,
    "why": null,
    "depends_on": []
@@ -870,6 +871,7 @@
     "Statin or other cholesterol medicine started or dose changed (re-test 4-12 weeks after, per 2018 AHA/ACC cholesterol guideline summary)"
    ],
    "prechecked": true,
+   "missing_parts": [],
    "include": null,
    "why": null,
    "depends_on": []
@@ -885,6 +887,7 @@
     "Not at glycemic goal (ADA: every 3 months)"
    ],
    "prechecked": true,
+   "missing_parts": [],
    "include": null,
    "why": null,
    "depends_on": []
@@ -909,6 +912,7 @@
     "Vomiting, diarrhoea or acute illness"
    ],
    "prechecked": true,
+   "missing_parts": [],
    "include": null,
    "why": null,
    "depends_on": []
@@ -923,6 +927,7 @@
     "New or worsening chest pain"
    ],
    "prechecked": false,
+   "missing_parts": [],
    "include": null,
    "why": null,
    "depends_on": []
@@ -937,6 +942,7 @@
     "New or worsening chest pain"
    ],
    "prechecked": false,
+   "missing_parts": [],
    "include": null,
    "why": null,
    "depends_on": []
@@ -1012,17 +1018,17 @@
   "urgency_note": ""
  },
  "provenance": {
-  "run_id": "why-not-what-v1",
-  "created_at": "2026-11-28T22:09:51.640413",
+  "run_id": "baseline-v3",
+  "created_at": "2026-11-29T12:27:03.707549",
   "pathway_version": "0.3-draft",
   "model": "gpt-6.2-sol-healthcare",
   "model_version": "gpt-6.2-sol",
-  "request_hash": "44d802a2af81",
+  "request_hash": "64b717a099eb",
   "attempts": 0,
   "tokens": {
-   "input": 8603,
-   "output": 2398,
-   "thinking": 284
+   "input": 8776,
+   "output": 2456,
+   "thinking": 401
   }
  }
 }

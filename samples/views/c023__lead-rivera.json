@@ -1,6 +1,6 @@
 {
  "card": {
-  "contract_version": "0.5",
+  "contract_version": "0.6",
   "case_id": "c023",
   "specialty": "cardiology",
   "status": "error",
@@ -223,7 +223,7 @@
    },
    {
     "id": "obesity",
-    "text": "Obesity / BMI",
+    "text": "Body mass index (BMI)",
     "found": true,
     "items": [
      {
@@ -1061,11 +1061,29 @@
     "found": true,
     "items": [
      {
-      "value": "Angiography of coronary artery (procedure)",
+      "value": "Echocardiography (procedure)",
       "unit": null,
-      "date": "2007-06-10",
-      "days_ago": 1116,
-      "ref": "Procedure/b1ceaebb-dd15-4317-e466-121402e93c3d",
+      "date": "2010-06-30",
+      "days_ago": 0,
+      "ref": "Procedure/b1ceaebb-dd15-4317-8f45-a742f06d50a0",
+      "display": null,
+      "from_note": false
+     },
+     {
+      "value": "Echocardiography (procedure)",
+      "unit": null,
+      "date": "2010-01-01",
+      "days_ago": 180,
+      "ref": "Procedure/b1ceaebb-dd15-4317-5598-e3d63242bf58",
+      "display": null,
+      "from_note": false
+     },
+     {
+      "value": "Echocardiography (procedure)",
+      "unit": null,
+      "date": "2007-06-29",
+      "days_ago": 1097,
+      "ref": "Procedure/b1ceaebb-dd15-4317-fc8a-6879d75551a0",
       "display": null,
       "from_note": false
      }
@@ -1188,6 +1206,7 @@
      "New AF, kidney decline or acute illness (raise NT-proBNP, HF 2022 Table 6)"
     ],
     "prechecked": true,
+    "missing_parts": [],
     "include": null,
     "why": null,
     "depends_on": []
@@ -1212,6 +1231,7 @@
      "Heart-rate, rhythm or QT-affecting medicine started or changed"
     ],
     "prechecked": true,
+    "missing_parts": [],
     "include": null,
     "why": null,
     "depends_on": []
@@ -1236,6 +1256,7 @@
      "New murmur"
     ],
     "prechecked": true,
+    "missing_parts": [],
     "include": null,
     "why": null,
     "depends_on": []
@@ -1260,6 +1281,7 @@
      "Vomiting, diarrhoea or acute illness"
     ],
     "prechecked": true,
+    "missing_parts": [],
     "include": null,
     "why": null,
     "depends_on": []
@@ -1267,7 +1289,7 @@
    {
     "id": "electrolytes",
     "name": "Potassium and magnesium",
-    "status": "done",
+    "status": "out_of_date",
     "last": {
      "date": "2010-06-30",
      "ago": "today",
@@ -1284,6 +1306,9 @@
      "New QT-prolonging medicine"
     ],
     "prechecked": true,
+    "missing_parts": [
+     "magnesium: last 6 months ago"
+    ],
     "include": null,
     "why": null,
     "depends_on": []
@@ -1307,6 +1332,7 @@
      "Kidney function change"
     ],
     "prechecked": true,
+    "missing_parts": [],
     "include": null,
     "why": null,
     "depends_on": []
@@ -1330,6 +1356,11 @@
      "Blood thinner or antiplatelet started"
     ],
     "prechecked": true,
+    "missing_parts": [
+     "hemoglobin: last 6 months ago",
+     "white cells: last 6 months ago",
+     "platelets: last 6 months ago"
+    ],
     "include": null,
     "why": null,
     "depends_on": []
@@ -1354,6 +1385,7 @@
      "Symptoms of thyroid disease"
     ],
     "prechecked": true,
+    "missing_parts": [],
     "include": null,
     "why": null,
     "depends_on": []
@@ -1377,6 +1409,10 @@
      "Blood-thinner decision pending"
     ],
     "prechecked": true,
+    "missing_parts": [
+     "ALT: last 6 months ago",
+     "AST: last 6 months ago"
+    ],
     "include": null,
     "why": null,
     "depends_on": []
@@ -1400,6 +1436,10 @@
      "IV iron given"
     ],
     "prechecked": true,
+    "missing_parts": [
+     "ferritin: last 6 months ago",
+     "iron saturation: last 6 months ago"
+    ],
     "include": null,
     "why": null,
     "depends_on": []
@@ -1422,6 +1462,7 @@
      "Statin or other cholesterol medicine started or dose changed (re-test 4-12 weeks after, per 2018 AHA/ACC cholesterol guideline summary)"
     ],
     "prechecked": true,
+    "missing_parts": [],
     "include": null,
     "why": null,
     "depends_on": []
@@ -1445,6 +1486,7 @@
      "Not at glycemic goal (ADA: every 3 months)"
     ],
     "prechecked": true,
+    "missing_parts": [],
     "include": null,
     "why": null,
     "depends_on": []
@@ -1468,6 +1510,7 @@
      "Blood in urine"
     ],
     "prechecked": true,
+    "missing_parts": [],
     "include": null,
     "why": null,
     "depends_on": []
@@ -1490,6 +1533,7 @@
      "New breathing symptoms or heart failure signs (suspected or new-onset HF)"
     ],
     "prechecked": true,
+    "missing_parts": [],
     "include": null,
     "why": null,
     "depends_on": []
@@ -1596,22 +1640,22 @@
    "urgency_note": ""
   },
   "provenance": {
-   "run_id": "why-not-what-v1",
-   "created_at": "2026-11-28T22:10:30.311441",
+   "run_id": "baseline-v3",
+   "created_at": "2026-11-29T12:30:15.243554",
    "pathway_version": "0.3-draft",
    "model": "gpt-6.2-sol-healthcare",
    "model_version": "gpt-6.2-sol",
-   "request_hash": "158859dac342",
+   "request_hash": "5394bf350adf",
    "attempts": 0,
    "tokens": {
-    "input": 13749,
-    "output": 3146,
-    "thinking": 152
+    "input": 14132,
+    "output": 3941,
+    "thinking": 407
    }
   }
  },
  "state": "new",
- "received_at": "2026-11-02T08:09:19.513526Z",
+ "received_at": "2026-11-02T17:52:37.067089Z",
  "days_waiting": 27,
  "owner": null,
  "requested_specialist": null,

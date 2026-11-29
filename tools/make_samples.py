@@ -42,14 +42,14 @@ REQUESTED = yaml.safe_load(open(os.path.join(ROOT, "cases", "requested_specialis
 
 # case -> (run the saved answer comes from, status to build it as, what it shows)
 PLAN = {
-    "c001": ("baseline-openai-v1", "verified", "chest pain, urgent; assigned, tagged, comment + pending suggestion"),
-    "c002": ("baseline-openai-v1", "verified", "chest pain, routine; sent as request_info -> waiting_on_pcp"),
-    "c004": ("why-not-what-v1", "verified", "chest pain; the model RAISED urgency above the floor (urgent -> emergent)"),
-    "c005": ("why-not-what-v1", "needs_manual_review", "model failed the checks twice: code parts only"),
-    "c009": ("why-not-what-v1", "verified", "palpitations; PCP requested dr-lindqvist, who owns it; edits in progress"),
-    "c017": ("baseline-openai-v1", "verified", "heart failure, soon; unassigned"),
-    "c023": ("why-not-what-v1", "error", "the API failed: code parts only, rerun"),
-    "c028": ("why-not-what-v1", "verified", "abnormal ECG, emergent floor; advise ER; sent book_visit"),
+    "c001": ("baseline-v3", "verified", "chest pain, urgent; assigned, tagged, comment + pending suggestion"),
+    "c002": ("baseline-v3", "verified", "chest pain, routine; sent as request_info -> waiting_on_pcp"),
+    "c004": ("baseline-v3", "verified", "chest pain; the model RAISED urgency above the floor (urgent -> emergent)"),
+    "c005": ("baseline-v3", "needs_manual_review", "model failed the checks twice: code parts only"),
+    "c009": ("baseline-v3", "verified", "palpitations; PCP requested dr-lindqvist, who owns it; edits in progress"),
+    "c017": ("baseline-v3", "verified", "heart failure, soon; unassigned"),
+    "c023": ("baseline-v3", "error", "the API failed: code parts only, rerun"),
+    "c028": ("baseline-v3", "verified", "abnormal ECG, emergent floor; advise ER; sent book_visit"),
 }
 
 
@@ -134,7 +134,7 @@ def main():
 
     # PCP side: a referral through the worker with a canned answer (no API call), then a reply
     from lantern.api import worker
-    canned = {"text": json.dumps(json.load(open(os.path.join(ROOT, "runs", "baseline-openai-v1", "c017.json")))
+    canned = {"text": json.dumps(json.load(open(os.path.join(ROOT, "runs", "baseline-v3", "c017.json")))
                                  ["outcome"]["attempts"][-1]["parsed"]), "model_version": "canned", "seconds": 0,
               "usage": None}
     r = worker.Runner(lambda: api.store, provider=type("P", (), {"call": lambda self, req, feedback=None: canned})())

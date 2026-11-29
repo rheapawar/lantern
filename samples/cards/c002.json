@@ -1,5 +1,5 @@
 {
- "contract_version": "0.5",
+ "contract_version": "0.6",
  "case_id": "c002",
  "specialty": "cardiology",
  "status": "verified",
@@ -11,13 +11,13 @@
  "note_ref": "ServiceRequest/referral-c002",
  "note": "70F, DM2, emphysema on Advair. Intermittent chest discomfort x several months, unchanged, no clear link to exertion. Denies CP at rest. A1c 6.6, LDL 143 last mo. BP 109/75. No prior ECG on file. Pls advise - does she need cardiac w/u?\n",
  "requested_specialist": null,
- "summary": "70-year-old woman with type 2 diabetes and months of unchanged chest discomfort; no rest pain or ECG on file.",
+ "summary": "70-year-old woman with type 2 diabetes and months of unchanged intermittent chest discomfort; no rest pain or ECG on file.",
  "urgency": {
   "final": "routine",
   "floor": "routine",
   "model": "routine",
   "set_by": "floor",
-  "reason": "The note describes intermittent discomfort unchanged for several months, with no clear exertional link and no pain at rest. No checklist flags fired. Confirm that the pattern has not changed.",
+  "reason": "The note describes intermittent chest discomfort for several months that is unchanged, with no clear link to exertion and no pain at rest. Age and type 2 diabetes make coronary disease a consideration, but the note does not document an acute or worsening pattern.",
   "checklist_flags": [],
   "model_flags": [],
   "advise_er": false
@@ -194,7 +194,7 @@
   },
   {
    "id": "obesity",
-   "text": "Obesity / BMI",
+   "text": "Body mass index (BMI)",
    "found": true,
    "items": [
     {
@@ -866,14 +866,8 @@
   {
    "fact": "diabetes",
    "ref": "Condition/cb7ce8c8-c3cb-6ad3-3b81-e46f92e6f242",
-   "statement": "Type 2 diabetes mellitus documented on 2005-06-17.",
+   "statement": "Type 2 diabetes documented on 2005-06-17.",
    "quote": ""
-  },
-  {
-   "fact": "copd",
-   "ref": "ServiceRequest/referral-c002",
-   "statement": "Emphysema treated with Advair per referral.",
-   "quote": "emphysema on Advair"
   },
   {
    "fact": "smoking",
@@ -882,10 +876,22 @@
    "quote": ""
   },
   {
+   "fact": "copd",
+   "ref": "ServiceRequest/referral-c002",
+   "statement": "Emphysema treated with Advair, per referral note.",
+   "quote": "emphysema on Advair"
+  },
+  {
    "fact": "prior_ecg",
    "ref": "ServiceRequest/referral-c002",
    "statement": "No prior ECG on file.",
    "quote": "No prior ECG on file."
+  },
+  {
+   "fact": "egfr",
+   "ref": "Observation/cb7ce8c8-c3cb-6ad3-0bcb-6c870eb77d67",
+   "statement": "eGFR 98.36 mL/min/1.73 m² on 2021-09-17.",
+   "quote": ""
   },
   {
    "fact": "ldl",
@@ -897,12 +903,6 @@
    "fact": "a1c",
    "ref": "Observation/cb7ce8c8-c3cb-6ad3-6600-66bcaad73c16",
    "statement": "Hemoglobin A1c 6.6% on 2021-09-17.",
-   "quote": ""
-  },
-  {
-   "fact": "egfr",
-   "ref": "Observation/cb7ce8c8-c3cb-6ad3-0bcb-6c870eb77d67",
-   "statement": "eGFR 98.36 mL/min/{1.73_m2} on 2021-09-17.",
    "quote": ""
   },
   {
@@ -931,8 +931,9 @@
     "Heart-rate, rhythm or QT-affecting medicine started or changed"
    ],
    "prechecked": true,
+   "missing_parts": [],
    "include": true,
-   "why": "Obtain a baseline 12-lead ECG for the chest discomfort; none is on file.",
+   "why": "Obtain a baseline 12-lead ECG for the chest discomfort; no prior ECG is on file.",
    "depends_on": [
     "prior_ecg"
    ]
@@ -955,8 +956,9 @@
     "Statin or other cholesterol medicine started or dose changed (re-test 4-12 weeks after, per 2018 AHA/ACC cholesterol guideline summary)"
    ],
    "prechecked": true,
+   "missing_parts": [],
    "include": false,
-   "why": "Recent panel is available. No lipid medication start or dose change is documented.",
+   "why": "Lipid testing was completed on 2021-09-17; no lipid medication change is documented.",
    "depends_on": [
     "ldl",
     "statin"
@@ -981,8 +983,9 @@
     "Not at glycemic goal (ADA: every 3 months)"
    ],
    "prechecked": true,
+   "missing_parts": [],
    "include": false,
-   "why": "Recent A1c is available. No treatment change or above-goal result is documented.",
+   "why": "A1c was measured on 2021-09-17; no diabetes treatment change or above-goal result is documented.",
    "depends_on": [
     "a1c",
     "diabetes"
@@ -1008,11 +1011,11 @@
     "Vomiting, diarrhoea or acute illness"
    ],
    "prechecked": true,
+   "missing_parts": [],
    "include": false,
-   "why": "Recent kidney panel is available. No interval illness, clinical change, or relevant medication change is documented.",
+   "why": "Kidney testing was completed on 2021-09-17; no interval illness or relevant medication change is documented.",
    "depends_on": [
     "egfr",
-    "ckd",
     "bp_meds",
     "diuretic"
    ]
@@ -1027,13 +1030,14 @@
     "New or worsening chest pain"
    ],
    "prechecked": false,
+   "missing_parts": [],
    "include": false,
-   "why": "Defer previsit ordering until the symptom history, prior coronary history and testing, exercise capacity, and baseline ECG are reviewed.",
+   "why": "Defer test selection until the symptom history, ECG, exercise capacity, and any prior coronary disease or testing are reviewed.",
    "depends_on": [
     "accompanying_symptoms",
+    "prior_ecg",
     "prior_mi_cad",
     "prior_cardiac_testing",
-    "prior_ecg",
     "copd"
    ]
   },
@@ -1047,13 +1051,14 @@
     "New or worsening chest pain"
    ],
    "prechecked": false,
+   "missing_parts": [],
    "include": false,
-   "why": "Defer previsit ordering until the need for coronary testing is assessed. If CCTA is selected, confirm prior coronary procedures, kidney function, and contrast history.",
+   "why": "Do not preselect coronary CT angiography. If cardiology favors it after assessment, review kidney function and iodinated contrast reaction history.",
    "depends_on": [
+    "accompanying_symptoms",
     "prior_mi_cad",
     "prior_cardiac_testing",
-    "egfr",
-    "ckd"
+    "egfr"
    ]
   }
  ],
@@ -1074,7 +1079,7 @@
     }
    ],
    "relevant": true,
-   "why": "Review when emergency evaluation is needed: new pain at rest, ongoing or severe discomfort, or discomfort with marked shortness of breath, sweating, or fainting. A new exertional pattern or worsening symptoms should prompt earlier reassessment.",
+   "why": "Emergency precautions are relevant given unexplained chest discomfort, age, and diabetes. Triggers include new pain at rest, ongoing chest discomfort, or discomfort with shortness of breath, sweating, or fainting.",
    "depends_on": [
     "age",
     "diabetes",
@@ -1103,21 +1108,21 @@
     }
    ],
    "relevant": true,
-   "why": "Medication list is incomplete. Reconcile BP treatment and review statin use, adherence, and tolerance given diabetes and the documented LDL.",
+   "why": "Reconcile BP and lipid medications. LDL is 142.57 mg/dL with type 2 diabetes, and current statin and BP therapy are not documented in the supplied record.",
    "depends_on": [
     "systolic_bp",
     "diastolic_bp",
     "bp_meds",
     "ldl",
-    "statin",
-    "diabetes"
+    "diabetes",
+    "statin"
    ]
   }
  ],
  "hints": [],
  "fit": {
   "suggested": "general_cardiology",
-  "reason": "General cardiology can assess the symptom pattern and baseline ECG and decide whether coronary testing is warranted. The referral does not establish a need for interventional review.",
+  "reason": "General cardiology can characterize the symptoms, review the baseline ECG, and decide whether coronary testing is needed. The referral does not establish a reason for direct interventional review.",
   "choices": {
    "general_cardiology": "General cardiology",
    "interventional": "Interventional cardiology",
@@ -1127,12 +1132,12 @@
   "routing": []
  },
  "missing_info": [
-  "Current symptom status and last episode; location, quality, duration, frequency, triggers, and relief. Clarify what brings the discomfort on if it is neither clearly exertional nor present at rest.",
-  "Associated shortness of breath beyond baseline, nausea, sweating, fatigue, lightheadedness or fainting, and radiation to the jaw, arm, or back.",
-  "History of coronary disease, MI, stent, or bypass, and results of any outside ECG, stress test, coronary CT, or angiogram.",
-  "Exercise capacity and whether emphysema limits activity.",
-  "Hypertension history and family history of premature coronary disease.",
-  "Complete medication list, including BP and lipid drugs, statin adherence or intolerance, and any prior iodinated contrast reaction if CCTA is considered."
+  "Confirm the last episode, whether symptoms are present now, and episode duration, frequency, quality, location, radiation, triggers, and relief.",
+  "Ask about breathlessness above baseline, sweating, nausea, unusual fatigue, lightheadedness, or fainting with episodes.",
+  "Clarify exercise tolerance and any limitation from emphysema.",
+  "Confirm any known coronary disease, prior MI, stent or bypass, and outside ECGs, stress tests, coronary CT, or angiography.",
+  "Confirm hypertension and lipid diagnosis history, family history of premature coronary disease, and the current medication list, including BP and lipid therapy.",
+  "If coronary CT is considered, confirm any prior reaction to iodinated contrast."
  ],
  "warnings": [],
  "problems": [],
@@ -1145,17 +1150,17 @@
   "urgency_note": ""
  },
  "provenance": {
-  "run_id": "baseline-openai-v1",
-  "created_at": "2026-11-28T14:14:25.246423",
+  "run_id": "baseline-v3",
+  "created_at": "2026-11-29T12:26:30.773453",
   "pathway_version": "0.3-draft",
   "model": "gpt-6.2-sol-healthcare",
   "model_version": "gpt-6.2-sol",
-  "request_hash": "890ee9394b01",
+  "request_hash": "7faf78ce539e",
   "attempts": 1,
   "tokens": {
-   "input": 9026,
-   "output": 1636,
-   "thinking": 112
+   "input": 9263,
+   "output": 1657,
+   "thinking": 353
   }
  }
 }

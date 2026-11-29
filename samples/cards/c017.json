@@ -1,5 +1,5 @@
 {
- "contract_version": "0.5",
+ "contract_version": "0.6",
  "case_id": "c017",
  "specialty": "cardiology",
  "status": "verified",
@@ -11,13 +11,13 @@
  "note_ref": "ServiceRequest/referral-c017",
  "note": "This is a 64 year old man with hypertension and a history of bypass surgery who has had ankle swelling and mild shortness of breath on exertion for about six weeks. He has no breathlessness at rest and sleeps flat. NT-proBNP last week was 900 pg/mL. Kidney function and potassium two weeks ago were normal, BP 111/81. Could he be assessed for heart failure, and would you want an echo before the visit?\n",
  "requested_specialist": null,
- "summary": "Possible heart failure: six weeks of exertional breathlessness and ankle swelling, NT-proBNP 900 pg/mL, prior bypass.",
+ "summary": "Suspected heart failure: six weeks of exertional breathlessness and ankle swelling, NT-proBNP 900 pg/mL, prior bypass.",
  "urgency": {
   "final": "soon",
   "floor": "soon",
   "model": "soon",
   "set_by": "floor",
-  "reason": "Suggest heart failure assessment and echocardiography within 6 weeks under the supplied pathway. NT-proBNP was 900 pg/mL, with six weeks of exertional breathlessness and ankle swelling. The note reports no breathlessness at rest and that he sleeps flat. No higher-tier trigger is documented; new breathlessness at rest, ongoing chest pain, or syncope would warrant emergency assessment.",
+  "reason": "The referral reports NT-proBNP 900 pg/mL last week, within the supplied pathway’s 6-week band for specialist assessment and echocardiography. It describes six weeks of mild exertional breathlessness and ankle swelling, with no breathlessness at rest and the ability to sleep flat. The available history does not establish a higher tier.",
   "checklist_flags": [
    {
     "id": "hf_ntprobnp_400_2000",
@@ -224,7 +224,7 @@
   },
   {
    "id": "obesity",
-   "text": "Obesity / BMI",
+   "text": "Body mass index (BMI)",
    "found": true,
    "items": [
     {
@@ -977,6 +977,15 @@
    "found": true,
    "items": [
     {
+     "value": "Echocardiography (procedure)",
+     "unit": null,
+     "date": "2004-07-30",
+     "days_ago": 1109,
+     "ref": "Procedure/b6a1cac9-8873-36a7-ea69-7a4079b1917e",
+     "display": null,
+     "from_note": false
+    },
+    {
      "value": "Angiography of coronary artery (procedure)",
      "unit": null,
      "date": "2004-07-25",
@@ -1084,6 +1093,18 @@
  ],
  "cited_facts": [
   {
+   "fact": "accompanying_symptoms",
+   "ref": "ServiceRequest/referral-c017",
+   "statement": "Ankle swelling and mild exertional breathlessness for about six weeks; no breathlessness at rest and sleeps flat.",
+   "quote": "ankle swelling and mild shortness of breath on exertion for about six weeks. He has no breathlessness at rest and sleeps flat."
+  },
+  {
+   "fact": "nt_probnp",
+   "ref": "ServiceRequest/referral-c017",
+   "statement": "NT-proBNP 900 pg/mL last week, per the referral.",
+   "quote": "NT-proBNP last week was 900 pg/mL."
+  },
+  {
    "fact": "age",
    "ref": "Patient/b6a1cac9-8873-36a7-e726-4aad8a07d44d",
    "statement": "64 years.",
@@ -1096,69 +1117,33 @@
    "quote": ""
   },
   {
-   "fact": "accompanying_symptoms",
-   "ref": "ServiceRequest/referral-c017",
-   "statement": "Ankle swelling and mild exertional breathlessness for about six weeks.",
-   "quote": "ankle swelling and mild shortness of breath on exertion for about six weeks"
-  },
-  {
-   "fact": "accompanying_symptoms",
-   "ref": "ServiceRequest/referral-c017",
-   "statement": "No breathlessness at rest; sleeps flat.",
-   "quote": "He has no breathlessness at rest and sleeps flat."
-  },
-  {
-   "fact": "nt_probnp",
-   "ref": "ServiceRequest/referral-c017",
-   "statement": "NT-proBNP 900 pg/mL last week.",
-   "quote": "NT-proBNP last week was 900 pg/mL."
-  },
-  {
    "fact": "hypertension",
    "ref": "Condition/b6a1cac9-8873-36a7-5b66-c30ec432b1a3",
-   "statement": "Essential hypertension documented 1997-06-02.",
+   "statement": "Essential hypertension (disorder), 1997-06-02.",
    "quote": ""
   },
   {
    "fact": "prior_mi_cad",
    "ref": "Condition/b6a1cac9-8873-36a7-8dbd-23487d14638e",
-   "statement": "Ischemic heart disease documented 2004-07-12.",
+   "statement": "Ischemic heart disease (disorder), 2004-07-12.",
    "quote": ""
   },
   {
    "fact": "prior_mi_cad",
    "ref": "Condition/b6a1cac9-8873-36a7-d9c6-4ed0df6b20b5",
-   "statement": "History of coronary artery bypass grafting documented 2004-08-05.",
+   "statement": "History of coronary artery bypass grafting (situation), 2004-08-05.",
    "quote": ""
   },
   {
-   "fact": "systolic_bp",
-   "ref": "Observation/b6a1cac9-8873-36a7-977f-460f0415e3ad",
-   "statement": "Systolic BP 111 mmHg on 2007-07-30.",
-   "quote": ""
-  },
-  {
-   "fact": "diastolic_bp",
-   "ref": "Observation/b6a1cac9-8873-36a7-977f-460f0415e3ad",
-   "statement": "Diastolic BP 81 mmHg on 2007-07-30.",
-   "quote": ""
-  },
-  {
-   "fact": "heart_rate",
-   "ref": "Observation/b6a1cac9-8873-36a7-9f59-4454f3c80fbf",
-   "statement": "Heart rate 85/min on 2007-07-30.",
-   "quote": ""
-  },
-  {
-   "fact": "weight",
-   "ref": "Observation/b6a1cac9-8873-36a7-e203-c77273fc9d0d",
-   "statement": "Weight 99.4 kg on 2007-07-30.",
+   "fact": "obesity",
+   "ref": "Observation/b6a1cac9-8873-36a7-0505-b08ee025c775",
+   "statement": "BMI 27.74 kg/m2 on 2007-07-30.",
    "quote": ""
   },
   {
    "fact": "egfr",
    "ref": "Observation/b6a1cac9-8873-36a7-5f96-3430ef300dc4",
-   "statement": "eGFR 91.74 mL/min/1.73 m² on 2007-07-30.",
+   "statement": "eGFR 91.74 mL/min/{1.73_m2} on 2007-07-30.",
    "quote": ""
   },
   {
@@ -1169,56 +1154,80 @@
   },
   {
    "fact": "potassium",
+   "ref": "Observation/b6a1cac9-8873-36a7-93d4-a980f5a5443d",
+   "statement": "Prior potassium 5.16 mmol/L on 2006-09-25, 322 days before referral.",
+   "quote": ""
+  },
+  {
+   "fact": "potassium",
    "ref": "ServiceRequest/referral-c017",
    "statement": "The referral describes potassium two weeks earlier as normal.",
    "quote": "Kidney function and potassium two weeks ago were normal"
   },
   {
+   "fact": "systolic_bp",
+   "ref": "Observation/b6a1cac9-8873-36a7-977f-460f0415e3ad",
+   "statement": "Systolic BP 111 mm[Hg] on 2007-07-30.",
+   "quote": ""
+  },
+  {
+   "fact": "diastolic_bp",
+   "ref": "Observation/b6a1cac9-8873-36a7-977f-460f0415e3ad",
+   "statement": "Diastolic BP 81 mm[Hg] on 2007-07-30.",
+   "quote": ""
+  },
+  {
+   "fact": "heart_rate",
+   "ref": "Observation/b6a1cac9-8873-36a7-9f59-4454f3c80fbf",
+   "statement": "Heart rate 85 /min on 2007-07-30.",
+   "quote": ""
+  },
+  {
+   "fact": "weight",
+   "ref": "Observation/b6a1cac9-8873-36a7-e203-c77273fc9d0d",
+   "statement": "Weight 99.4 kg on 2007-07-30.",
+   "quote": ""
+  },
+  {
    "fact": "amlodipine",
    "ref": "MedicationRequest/b6a1cac9-8873-36a7-d26c-ec6c225efa0a",
-   "statement": "Amlodipine 2.5 mg oral tablet listed on 2007-07-30.",
+   "statement": "amLODIPine 2.5 MG Oral Tablet listed on 2007-07-30.",
    "quote": ""
   },
   {
    "fact": "np_lowering_meds",
    "ref": "MedicationRequest/b6a1cac9-8873-36a7-702e-a56112a32c21",
-   "statement": "Lisinopril 10 mg oral tablet listed on 2007-07-30.",
-   "quote": ""
-  },
-  {
-   "fact": "prior_ecg",
-   "ref": "Procedure/b6a1cac9-8873-36a7-57c1-a60d0c436972",
-   "statement": "ECG recorded on 2004-08-06; tracing and interpretation not supplied.",
-   "quote": ""
-  },
-  {
-   "fact": "prior_cardiac_testing",
-   "ref": "Procedure/b6a1cac9-8873-36a7-6ec1-55b61ef4ece2",
-   "statement": "Coronary angiography recorded on 2004-07-25; report not supplied.",
+   "statement": "lisinopril 10 MG Oral Tablet listed on 2007-07-30.",
    "quote": ""
   },
   {
    "fact": "hemoglobin",
    "ref": "Observation/b6a1cac9-8873-36a7-077f-a226fd86370a",
-   "statement": "Hemoglobin 15.687 g/dL on 2005-07-18.",
+   "statement": "Hemoglobin 15.687 g/dL on 2005-07-18, 756 days before referral.",
    "quote": ""
   },
   {
    "fact": "tsh",
    "ref": "Observation/b6a1cac9-8873-36a7-edc8-f61045218783",
-   "statement": "TSH 2.1737 mIU/L on 2004-07-30.",
+   "statement": "TSH 2.1737 m[IU]/L on 2004-07-30, 1109 days before referral.",
    "quote": ""
   },
   {
    "fact": "albumin",
    "ref": "Observation/b6a1cac9-8873-36a7-3e65-abd8ecc90ac0",
-   "statement": "Albumin 4.6705 g/dL on 2004-08-06.",
+   "statement": "Albumin 4.6705 g/dL on 2004-08-06, 1102 days before referral.",
    "quote": ""
   },
   {
-   "fact": "a1c",
-   "ref": "Observation/b6a1cac9-8873-36a7-7ab3-c2b332e487a5",
-   "statement": "A1c 5.9% on 2007-07-30.",
+   "fact": "prior_ecg",
+   "ref": "Procedure/b6a1cac9-8873-36a7-57c1-a60d0c436972",
+   "statement": "Electrocardiographic procedure (procedure) on 2004-08-06, 1102 days before referral; tracing and interpretation not supplied.",
+   "quote": ""
+  },
+  {
+   "fact": "prior_cardiac_testing",
+   "ref": "Procedure/b6a1cac9-8873-36a7-ea69-7a4079b1917e",
+   "statement": "Echocardiography (procedure) on 2004-07-30, 1109 days before referral; report not supplied.",
    "quote": ""
   }
  ],
@@ -1235,11 +1244,11 @@
     "New AF, kidney decline or acute illness (raise NT-proBNP, HF 2022 Table 6)"
    ],
    "prechecked": true,
+   "missing_parts": [],
    "include": false,
-   "why": "The referral reports a result from last week despite the chart checklist saying not done. Obtain the lab report rather than routinely repeating the test.",
+   "why": "The note supplies last week’s result despite the structured 'not_done' status. The original report is missing, but the status alone is not a reason to repeat the test.",
    "depends_on": [
-    "nt_probnp",
-    "accompanying_symptoms"
+    "nt_probnp"
    ]
   },
   {
@@ -1262,11 +1271,12 @@
     "Heart-rate, rhythm or QT-affecting medicine started or changed"
    ],
    "prechecked": true,
+   "missing_parts": [],
    "include": true,
-   "why": "New exertional breathlessness with known coronary disease warrants a current 12-lead ECG to assess rhythm and look for ischemic changes.",
+   "why": "The prior ECG predates these symptoms. A current tracing can assess rhythm, conduction and ischemic changes in a patient with prior bypass.",
    "depends_on": [
-    "accompanying_symptoms",
     "prior_ecg",
+    "accompanying_symptoms",
     "prior_mi_cad"
    ]
   },
@@ -1290,8 +1300,9 @@
     "New murmur"
    ],
    "prechecked": true,
+   "missing_parts": [],
    "include": true,
-   "why": "Arrange transthoracic echo before the visit if feasible, without delaying assessment. New symptoms and the NT-proBNP result warrant evaluation of ventricular function and valves.",
+   "why": "A transthoracic echo before the visit if available, or coordinated with the visit, can assess ventricular function and valves. The old echo predates the symptoms. The supplied pathway places both echo and specialist assessment within 6 weeks; echo scheduling should not delay review.",
    "depends_on": [
     "nt_probnp",
     "accompanying_symptoms",
@@ -1319,18 +1330,19 @@
     "Vomiting, diarrhoea or acute illness"
    ],
    "prechecked": true,
+   "missing_parts": [],
    "include": false,
-   "why": "The panel is recent and no medication change is documented. Verify the full results and include creatinine and sodium with repeat potassium if the panel is incomplete or treatment is changing.",
+   "why": "The renal panel is recent, with no documented interval renal decline or medication dose change. Renal function would need reassessment if clinical status changes or relevant medication is adjusted.",
    "depends_on": [
     "egfr",
-    "potassium",
-    "bp_meds"
+    "bp_meds",
+    "diuretic"
    ]
   },
   {
    "id": "electrolytes",
    "name": "Potassium and magnesium",
-   "status": "done",
+   "status": "out_of_date",
    "last": {
     "date": "2007-07-30",
     "ago": "14 days ago",
@@ -1347,11 +1359,15 @@
     "New QT-prolonging medicine"
    ],
    "prechecked": true,
+   "missing_parts": [
+    "magnesium: last 3 years ago"
+   ],
    "include": true,
-   "why": "Promptly verify the lab range and sample quality and repeat potassium: the measured result is 5.15 mmol/L despite the note calling it normal, and lisinopril is listed. Clarify potassium before any lisinopril increase or addition of a potassium-raising drug.",
+   "why": "Confirm potassium promptly rather than relying on the note’s 'normal' description. The chart records 5.15 mmol/L and lists lisinopril; the laboratory range and sample quality are not supplied.",
    "depends_on": [
     "potassium",
-    "bp_meds"
+    "np_lowering_meds",
+    "egfr"
    ]
   },
   {
@@ -1373,12 +1389,13 @@
     "Kidney function change"
    ],
    "prechecked": true,
+   "missing_parts": [],
    "include": false,
-   "why": "A recent result is available; no diuretic change or new kidney function decline is documented.",
+   "why": "Calcium is recent, with no documented renal change or diuretic adjustment.",
    "depends_on": [
     "calcium",
-    "diuretic",
-    "egfr"
+    "egfr",
+    "diuretic"
    ]
   },
   {
@@ -1400,8 +1417,13 @@
     "Blood thinner or antiplatelet started"
    ],
    "prechecked": true,
+   "missing_parts": [
+    "hemoglobin: last 2 years ago",
+    "white cells: last 2 years ago",
+    "platelets: last 2 years ago"
+   ],
    "include": true,
-   "why": "The prior hemoglobin predates the symptoms. Check for anemia as a contributor to breathlessness.",
+   "why": "The last hemoglobin is two years old and does not exclude current anemia as a contributor to breathlessness.",
    "depends_on": [
     "hemoglobin",
     "accompanying_symptoms"
@@ -1427,8 +1449,9 @@
     "Symptoms of thyroid disease"
    ],
    "prechecked": true,
+   "missing_parts": [],
    "include": true,
-   "why": "The prior TSH is from 2004. A current result can identify a thyroid contributor to the presentation.",
+   "why": "The prior TSH is three years old; a current result can help assess a thyroid contribution to symptoms.",
    "depends_on": [
     "tsh",
     "accompanying_symptoms"
@@ -1453,8 +1476,12 @@
     "Blood-thinner decision pending"
    ],
    "prechecked": true,
+   "missing_parts": [
+    "ALT: last 3 years ago",
+    "AST: last 3 years ago"
+   ],
    "include": true,
-   "why": "Check liver tests and albumin for contributors to edema; the available results predate symptoms.",
+   "why": "Prior liver testing and albumin are old. A current panel including albumin can help evaluate a hepatic or low-albumin contribution to edema.",
    "depends_on": [
     "liver_tests",
     "albumin",
@@ -1472,8 +1499,9 @@
     "IV iron given"
    ],
    "prechecked": true,
+   "missing_parts": [],
    "include": true,
-   "why": "No result is available. Ferritin and transferrin saturation can identify iron deficiency in the initial evaluation.",
+   "why": "No ferritin or transferrin saturation is supplied; iron deficiency is a potentially relevant contributor to exercise limitation.",
    "depends_on": [
     "iron",
     "hemoglobin",
@@ -1498,11 +1526,12 @@
     "Statin or other cholesterol medicine started or dose changed (re-test 4-12 weeks after, per 2018 AHA/ACC cholesterol guideline summary)"
    ],
    "prechecked": true,
+   "missing_parts": [],
    "include": true,
-   "why": "Known coronary disease and an old lipid panel make updated lipids useful for secondary prevention, not a prerequisite for the heart failure visit.",
+   "why": "The panel is out of date and relevant to secondary prevention after bypass, not to confirming heart failure.",
    "depends_on": [
-    "prior_mi_cad",
     "ldl",
+    "prior_mi_cad",
     "statin"
    ]
   },
@@ -1525,8 +1554,9 @@
     "Not at glycemic goal (ADA: every 3 months)"
    ],
    "prechecked": true,
+   "missing_parts": [],
    "include": false,
-   "why": "A recent result is available and no reason for early repeat is documented.",
+   "why": "The result is recent, with no documented interval change that warrants a repeat for this referral.",
    "depends_on": [
     "a1c"
    ]
@@ -1550,8 +1580,9 @@
     "Blood in urine"
    ],
    "prechecked": true,
+   "missing_parts": [],
    "include": true,
-   "why": "Check for proteinuria as an alternative contributor to new edema; preserved eGFR does not exclude it.",
+   "why": "The prior urinalysis is out of date. With edema, a current result can look for proteinuria even when filtration is preserved.",
    "depends_on": [
     "accompanying_symptoms",
     "egfr",
@@ -1576,8 +1607,9 @@
     "New breathing symptoms or heart failure signs (suspected or new-onset HF)"
    ],
    "prechecked": true,
+   "missing_parts": [],
    "include": true,
-   "why": "New breathlessness warrants assessment for pulmonary congestion, pleural effusion, or a lung cause.",
+   "why": "The old film predates the breathlessness. A current film can assess pulmonary congestion and alternative lung causes.",
    "depends_on": [
     "accompanying_symptoms",
     "nt_probnp"
@@ -1599,10 +1631,11 @@
     }
    ],
    "relevant": true,
-   "why": "A current weight trend would help assess possible fluid retention while the edema and breathlessness are evaluated.",
+   "why": "Ankle swelling and a recorded baseline make weight trends useful while congestion is being assessed. Recent rapid gain is not documented.",
    "depends_on": [
     "weight",
-    "accompanying_symptoms"
+    "accompanying_symptoms",
+    "heart_failure"
    ]
   },
   {
@@ -1619,13 +1652,12 @@
     }
    ],
    "relevant": true,
-   "why": "Review intake given possible congestion. Consider reducing salt only if intake is high; no basis for routine fluid restriction is documented. Potassium-based salt substitutes are a concern with the recorded potassium and lisinopril.",
+   "why": "Edema makes an intake review relevant, but high sodium intake is not documented and fluid restriction is not supported by the supplied findings. Potassium-based salt substitutes are a concern given the charted potassium and lisinopril.",
    "depends_on": [
     "accompanying_symptoms",
     "systolic_bp",
-    "egfr",
     "potassium",
-    "bp_meds"
+    "np_lowering_meds"
    ]
   },
   {
@@ -1649,7 +1681,7 @@
     }
    ],
    "relevant": true,
-   "why": "A clinician-directed diuretic decision is relevant if exam confirms congestion. Current diuretic use is unknown; review volume status, BP, kidney function, and repeat potassium before changing treatment.",
+   "why": "For clinician consideration only if examination confirms congestion. Current diuretic use is unknown; current BP, renal function and confirmed potassium matter before any change.",
    "depends_on": [
     "accompanying_symptoms",
     "diuretic",
@@ -1672,19 +1704,19 @@
     }
    ],
    "relevant": true,
-   "why": "Amlodipine may contribute to ankle swelling but should not end the cardiac workup. Reconcile prescription and OTC drugs, especially NSAIDs, pioglitazone, diltiazem, and verapamil; none of those exposures is confirmed.",
+   "why": "Amlodipine may contribute to ankle swelling. Medication reconciliation can check its timing and look for NSAIDs, pioglitazone, diltiazem or verapamil; use of those drugs is not established.",
    "depends_on": [
+    "accompanying_symptoms",
     "amlodipine",
     "hf_worsening_meds",
-    "nsaid",
-    "accompanying_symptoms"
+    "nsaid"
    ]
   }
  ],
  "hints": [],
  "fit": {
   "suggested": "heart_failure",
-  "reason": "This is a diagnostic heart failure referral, not established heart failure. Exertional breathlessness, elevated NT-proBNP, and prior coronary disease warrant in-person assessment and echo. Amlodipine may contribute to swelling, but a medication-only eConsult would leave the breathlessness and NT-proBNP unexplained.",
+  "reason": "Exertional breathlessness, ankle swelling and NT-proBNP 900 pg/mL warrant in-person assessment for suspected heart failure. Amlodipine may explain some swelling, but does not adequately explain the whole presentation. An eConsult alone is not enough.",
   "choices": {
    "heart_failure": "Heart failure clinic",
    "general_cardiology": "General cardiology",
@@ -1703,12 +1735,12 @@
   ]
  },
  "missing_info": [
-  "Current oxygen saturation, respiratory rate, BP, pulse, weight trend, and exam for jugular venous distension, crackles, murmur, and edema distribution.",
-  "Symptom trajectory and functional limitation; any exertional or resting chest discomfort, waking breathlessness, palpitations, or syncope.",
-  "Original NT-proBNP report with exact collection date and units; potassium lab reference range, sample quality, and repeat result.",
-  "Full current medication list and recent changes, including diuretics, OTC NSAIDs, potassium supplements or salt substitutes, antiplatelet therapy, and statin use.",
-  "Prior echo report and ejection fraction; any known heart failure, valve disease, or atrial fibrillation.",
-  "Relevant pulmonary, renal, hepatic, or thyroid history not established by the supplied chart."
+  "Original NT-proBNP report with exact collection date; the result is currently documented only in the referral note.",
+  "Current symptom trajectory and exercise tolerance, including any exertional chest pressure or equivalent, new breathlessness at rest, nocturnal breathlessness, syncope, or rapid weight gain. Any such change could alter urgency.",
+  "Current BP, pulse and rhythm, oxygen saturation, weight trend, and examination for jugular venous distension, crackles, murmur and extent or asymmetry of edema.",
+  "Potassium laboratory reference range, any hemolysis flag, and repeat result. The numerical chart value should not be treated as confirmed normal on the basis of the referral wording.",
+  "Full medication list and recent changes, including amlodipine timing, any diuretic, over-the-counter NSAIDs, potassium supplements or salt substitutes, and current coronary prevention therapy.",
+  "Prior echo report with ejection fraction and valve findings, prior ECG interpretation, and whether heart failure, atrial fibrillation or valve disease has previously been diagnosed."
  ],
  "warnings": [
   "test 'nt_probnp' is not done but left unticked"
@@ -1723,17 +1755,17 @@
   "urgency_note": ""
  },
  "provenance": {
-  "run_id": "baseline-openai-v1",
-  "created_at": "2026-11-28T14:17:34.155366",
+  "run_id": "baseline-v3",
+  "created_at": "2026-11-29T12:29:16.641270",
   "pathway_version": "0.3-draft",
   "model": "gpt-6.2-sol-healthcare",
   "model_version": "gpt-6.2-sol",
-  "request_hash": "2dbd2b49d5d9",
-  "attempts": 2,
+  "request_hash": "338cc30b3b69",
+  "attempts": 1,
   "tokens": {
-   "input": 30392,
-   "output": 6652,
-   "thinking": 363
+   "input": 13840,
+   "output": 3469,
+   "thinking": 390
   }
  }
 }

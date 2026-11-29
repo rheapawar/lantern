@@ -1,5 +1,5 @@
 {
- "contract_version": "0.5",
+ "contract_version": "0.6",
  "case_id": "c004",
  "specialty": "cardiology",
  "status": "verified",
@@ -11,13 +11,13 @@
  "note_ref": "ServiceRequest/referral-c004",
  "note": "Patient: 75 year old man.\nBackground: Hypertension on lisinopril, amlodipine and hydrochlorothiazide; hyperlipidemia on simvastatin; COPD on fluticasone-salmeterol; known mitral regurgitation. For the past two weeks he gets chest pain when walking, which is new for him, and each week it comes on with less exertion.\nQuestion: Could you assess him for angina and advise on which test he needs first?\nDone so far: Lipids and basic labs today (LDL 98). A1c 5.9% last week. BP 99/55. No ECG yet.\n",
  "requested_specialist": null,
- "summary": "75-year-old man with charted ischemic heart disease and new exertional chest pain at progressively lower workloads; possible acute coronary syndrome.",
+ "summary": "New chest pain at progressively lower exertion over two weeks in a 75-year-old man with charted ischemic heart disease.",
  "urgency": {
   "final": "emergent",
   "floor": "urgent",
   "model": "emergent",
   "set_by": "model",
-  "reason": "New chest pain with walking for two weeks that “comes on with less exertion” each week, with charted ischemic heart disease, raises concern for acute coronary syndrome even without documented rest pain. The last recorded BP was 99/55 mmHg; current hemodynamic status is unknown.",
+  "reason": "Chest pain with walking is new over the past two weeks, and “each week it comes on with less exertion.” This worsening pattern in a 75-year-old with charted ischemic heart disease raises concern for acute coronary syndrome, even if he is currently pain-free. BP 99/55 is a prior reading, not a measure of current stability.",
   "checklist_flags": [
    {
     "id": "cp_new_or_worsening_exertional",
@@ -247,7 +247,7 @@
   },
   {
    "id": "obesity",
-   "text": "Obesity / BMI",
+   "text": "Body mass index (BMI)",
    "found": true,
    "items": [
     {
@@ -1030,73 +1030,61 @@
   {
    "fact": "age",
    "ref": "Patient/0b6b1053-30a9-439c-ffa0-4ca19a70c0c3",
-   "statement": "Age: 75 years.",
+   "statement": "75 years.",
    "quote": ""
   },
   {
    "fact": "sex",
    "ref": "Patient/0b6b1053-30a9-439c-ffa0-4ca19a70c0c3",
-   "statement": "Sex: male.",
+   "statement": "Male.",
    "quote": ""
   },
   {
    "fact": "prior_mi_cad",
    "ref": "Condition/0b6b1053-30a9-439c-9d9e-d137a3238dff",
-   "statement": "Ischemic heart disease recorded on 2014-07-26.",
-   "quote": ""
-  },
-  {
-   "fact": "smoking",
-   "ref": "Observation/0b6b1053-30a9-439c-3798-517a3faddd82",
-   "statement": "Former smoker, recorded on 2026-10-03.",
+   "statement": "Ischemic heart disease recorded 2014-07-26; prior MI or revascularization is not established by this entry.",
    "quote": ""
   },
   {
    "fact": "hypertension",
    "ref": "Condition/0b6b1053-30a9-439c-32dc-4de9775f2e3a",
-   "statement": "Essential hypertension.",
+   "statement": "Essential hypertension recorded 2003-05-24.",
    "quote": ""
   },
   {
    "fact": "hyperlipidemia",
    "ref": "Condition/0b6b1053-30a9-439c-ffdf-1710a177f868",
-   "statement": "Hyperlipidemia.",
+   "statement": "Hyperlipidemia recorded 2022-09-10.",
+   "quote": ""
+  },
+  {
+   "fact": "smoking",
+   "ref": "Observation/0b6b1053-30a9-439c-3798-517a3faddd82",
+   "statement": "Former smoker, documented 2026-10-03.",
    "quote": ""
   },
   {
    "fact": "valve_disease",
    "ref": "Condition/0b6b1053-30a9-439c-53f5-49d631f0924b",
-   "statement": "Mitral regurgitation.",
+   "statement": "Mitral regurgitation recorded 2015-02-09.",
    "quote": ""
   },
   {
    "fact": "copd",
-   "ref": "Condition/0b6b1053-30a9-439c-7e92-ff5d6878eb1b",
-   "statement": "Chronic obstructive bronchitis.",
-   "quote": ""
-  },
-  {
-   "fact": "systolic_bp",
-   "ref": "Observation/0b6b1053-30a9-439c-b8fd-2b7a0c811bca",
-   "statement": "Systolic BP 99 mmHg on 2026-10-03.",
-   "quote": ""
-  },
-  {
-   "fact": "diastolic_bp",
-   "ref": "Observation/0b6b1053-30a9-439c-b8fd-2b7a0c811bca",
-   "statement": "Diastolic BP 55 mmHg on 2026-10-03.",
-   "quote": ""
-  },
-  {
-   "fact": "bp_meds",
    "ref": "ServiceRequest/referral-c004",
-   "statement": "Lisinopril, amlodipine, and hydrochlorothiazide are listed as current BP medicines.",
-   "quote": "Hypertension on lisinopril, amlodipine and hydrochlorothiazide"
+   "statement": "COPD treated with fluticasone-salmeterol per referral.",
+   "quote": "COPD on fluticasone-salmeterol"
   },
   {
-   "fact": "statin",
-   "ref": "MedicationRequest/0b6b1053-30a9-439c-0c28-4f9f02848660",
-   "statement": "Simvastatin 10 MG Oral Tablet, recorded on 2026-10-12.",
+   "fact": "egfr",
+   "ref": "Observation/0b6b1053-30a9-439c-c3b5-7a40ac4cb15f",
+   "statement": "Kidney function estimate 78.217 mL/min on 2026-10-12, as reported.",
+   "quote": ""
+  },
+  {
+   "fact": "egfr",
+   "ref": "Observation/0b6b1053-30a9-439c-f0a8-760824198b4f",
+   "statement": "eGFR 126.14 mL/min/{1.73_m2} on 2026-10-03, reported in indexed units.",
    "quote": ""
   },
   {
@@ -1112,16 +1100,40 @@
    "quote": ""
   },
   {
-   "fact": "egfr",
-   "ref": "Observation/0b6b1053-30a9-439c-c3b5-7a40ac4cb15f",
-   "statement": "Kidney function result 78.217 mL/min as recorded on 2026-10-12.",
+   "fact": "systolic_bp",
+   "ref": "Observation/0b6b1053-30a9-439c-b8fd-2b7a0c811bca",
+   "statement": "Systolic BP 99 mm Hg on 2026-10-03.",
    "quote": ""
   },
   {
-   "fact": "prior_ecg",
-   "ref": "ServiceRequest/referral-c004",
-   "statement": "No ECG yet for this presentation.",
-   "quote": "No ECG yet."
+   "fact": "diastolic_bp",
+   "ref": "Observation/0b6b1053-30a9-439c-b8fd-2b7a0c811bca",
+   "statement": "Diastolic BP 55 mm Hg on 2026-10-03.",
+   "quote": ""
+  },
+  {
+   "fact": "bp_meds",
+   "ref": "MedicationRequest/0b6b1053-30a9-439c-2d6f-d0d2b43a3d32",
+   "statement": "Lisinopril 10 mg oral tablet listed 2026-10-03.",
+   "quote": ""
+  },
+  {
+   "fact": "bp_meds",
+   "ref": "MedicationRequest/0b6b1053-30a9-439c-cd11-0a630bc5bd14",
+   "statement": "Amlodipine 2.5 mg oral tablet listed 2026-10-03.",
+   "quote": ""
+  },
+  {
+   "fact": "bp_meds",
+   "ref": "MedicationRequest/0b6b1053-30a9-439c-c5c0-a2e50958b751",
+   "statement": "Hydrochlorothiazide 25 mg oral tablet listed 2026-10-03.",
+   "quote": ""
+  },
+  {
+   "fact": "statin",
+   "ref": "MedicationRequest/0b6b1053-30a9-439c-0c28-4f9f02848660",
+   "statement": "Simvastatin 10 mg oral tablet listed 2026-10-12.",
+   "quote": ""
   }
  ],
  "tests": [
@@ -1137,11 +1149,13 @@
     "Heart-rate, rhythm or QT-affecting medicine started or changed"
    ],
    "prechecked": true,
+   "missing_parts": [],
    "include": true,
-   "why": "First test: immediate 12-lead ECG in the emergency evaluation, not a prerequisite to transfer. A normal ECG alone does not exclude ACS; acute assessment also requires serial high-sensitivity troponins.",
+   "why": "First test: immediate 12-lead ECG during emergency assessment, alongside serial high-sensitivity troponins. No ECG has been done for this episode. A single normal ECG does not rule out acute coronary syndrome.",
    "depends_on": [
-    "prior_ecg",
-    "prior_mi_cad"
+    "prior_mi_cad",
+    "accompanying_symptoms",
+    "prior_ecg"
    ]
   },
   {
@@ -1162,8 +1176,9 @@
     "Statin or other cholesterol medicine started or dose changed (re-test 4-12 weeks after, per 2018 AHA/ACC cholesterol guideline summary)"
    ],
    "prechecked": true,
+   "missing_parts": [],
    "include": false,
-   "why": "Already obtained on the referral date. No confirmed statin start or dose change that calls for a repeat now.",
+   "why": "Panel already obtained on the referral date. No repeat is needed before acute assessment.",
    "depends_on": [
     "ldl",
     "statin"
@@ -1188,8 +1203,9 @@
     "Not at glycemic goal (ADA: every 3 months)"
    ],
    "prechecked": true,
+   "missing_parts": [],
    "include": false,
-   "why": "A recent result is available. Repeating it will not help assess the acute chest pain.",
+   "why": "A1c was checked nine days before referral. No repeat is needed for this presentation.",
    "depends_on": [
     "a1c"
    ]
@@ -1214,10 +1230,12 @@
     "Vomiting, diarrhoea or acute illness"
    ],
    "prechecked": true,
+   "missing_parts": [],
    "include": false,
-   "why": "Already obtained on the referral date. No separate pre-referral repeat; verify the creatinine and kidney-function units if contrast is considered.",
+   "why": "Panel already obtained on the referral date; do not repeat it as a referral prerequisite. Verify the current creatinine and the kidney estimate's method and units if contrast is being considered.",
    "depends_on": [
-    "egfr"
+    "egfr",
+    "potassium"
    ]
   },
   {
@@ -1230,8 +1248,9 @@
     "New or worsening chest pain"
    ],
    "prechecked": false,
+   "missing_parts": [],
    "include": false,
-   "why": "Defer outpatient stress testing while ACS is suspected. Reconsider after acute evaluation if indicated.",
+   "why": "Not the first test while acute coronary syndrome remains possible. Consider only after acute assessment, if indicated by the findings.",
    "depends_on": [
     "prior_mi_cad",
     "prior_ecg",
@@ -1248,8 +1267,9 @@
     "New or worsening chest pain"
    ],
    "prechecked": false,
+   "missing_parts": [],
    "include": false,
-   "why": "Not the first test for this presentation. Any later role depends on the acute findings, prior coronary anatomy or procedures, and verified kidney function.",
+   "why": "Not the first test. Reconsider after acute risk assessment in light of the coronary history, prior testing, and verified renal function.",
    "depends_on": [
     "prior_mi_cad",
     "prior_cardiac_testing",
@@ -1274,10 +1294,11 @@
     }
    ],
    "relevant": true,
-   "why": "The falling exertional threshold and charted ischemic heart disease warrant emergency triage now, not precautions only if symptoms recur.",
+   "why": "The worsening exertional pattern and charted ischemic heart disease already warrant emergency assessment; precautions alone while awaiting a visit are insufficient.",
    "depends_on": [
     "age",
-    "prior_mi_cad"
+    "prior_mi_cad",
+    "accompanying_symptoms"
    ]
   },
   {
@@ -1302,22 +1323,21 @@
     }
    ],
    "relevant": true,
-   "why": "Review the three BP medicines against repeat vitals and symptoms. Review lipid therapy for secondary prevention after acute assessment; verify the simvastatin regimen and check its interaction with amlodipine before any dose change.",
+   "why": "Recheck current BP and reconcile antihypertensives during assessment. Review lipid therapy and secondary prevention after the acute issue is addressed.",
    "depends_on": [
     "systolic_bp",
     "diastolic_bp",
     "bp_meds",
-    "amlodipine",
-    "prior_mi_cad",
     "ldl",
-    "statin"
+    "statin",
+    "prior_mi_cad"
    ]
   }
  ],
  "hints": [],
  "fit": {
   "suggested": "general_cardiology",
-  "reason": "General cardiology is the follow-up fit after emergency evaluation. ECG, troponins, and clinical status determine whether interventional cardiology is needed.",
+  "reason": "Emergency evaluation now, not a scheduled referral. General cardiology is the follow-up fit if needed; acute findings determine whether interventional cardiology is required.",
   "choices": {
    "general_cardiology": "General cardiology",
    "interventional": "Interventional cardiology",
@@ -1327,12 +1347,13 @@
   "routing": []
  },
  "missing_info": [
-  "Whether pain is present now; timing and duration of the last episode; any pain at rest; relief with rest; and associated dyspnea, sweating, nausea, radiation, presyncope, or syncope.",
-  "Current repeat BP, pulse, oxygen saturation, and signs of poor perfusion or heart failure. The charted BP matching the note is dated 2026-10-03.",
-  "Prior MI, PCI/stent, CABG, coronary anatomy, prior ECG or ischemia testing, and most recent echocardiogram with mitral regurgitation severity and LV function.",
-  "Current medication doses and last doses, aspirin or other antiplatelet use, anticoagulant use, and relevant bleeding history or drug allergies.",
-  "Actual creatinine and renal reporting method: the two recent kidney-function results use different units and should not be directly trended.",
-  "Diabetes history and family history of premature coronary disease."
+  "Current pain status, timing of last episode, episode duration, rest or nocturnal pain, and whether symptoms resolve with rest.",
+  "Associated dyspnea, diaphoresis, nausea, radiation, presyncope, or syncope.",
+  "Current BP, pulse, oxygen saturation, and examination findings; the referral BP is not a contemporaneous measurement.",
+  "Prior MI, PCI or CABG, coronary anatomy, earlier ECGs and ischemia testing, and latest echocardiogram with mitral regurgitation severity and LV function.",
+  "Current antiplatelet or anticoagulant use, bleeding history, and actual medication doses and adherence.",
+  "Diabetes and CKD history, family history of premature coronary disease, and smoking exposure.",
+  "Current creatinine and the method and units used for the reported kidney function estimates if contrast testing is considered."
  ],
  "warnings": [],
  "problems": [],
@@ -1345,17 +1366,17 @@
   "urgency_note": ""
  },
  "provenance": {
-  "run_id": "why-not-what-v1",
-  "created_at": "2026-11-28T22:09:51.355646",
+  "run_id": "baseline-v3",
+  "created_at": "2026-11-29T12:26:40.569797",
   "pathway_version": "0.3-draft",
   "model": "gpt-6.2-sol-healthcare",
   "model_version": "gpt-6.2-sol",
-  "request_hash": "cc1e62bcdc7c",
+  "request_hash": "60d090c79fc1",
   "attempts": 1,
   "tokens": {
-   "input": 10931,
-   "output": 2049,
-   "thinking": 331
+   "input": 11104,
+   "output": 2273,
+   "thinking": 374
   }
  }
 }
