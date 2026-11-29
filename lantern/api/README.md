@@ -63,8 +63,27 @@ option, derived from the stored cards). Held-out runs and `label.json` never go 
    for the React app (callback/logout URL `http://localhost:5173`).
 2. Make the access token carry the user's email (Auth0: a post-login Action adding a namespaced claim such as
    `https://lantern/email`), and set `OIDC_EMAIL_CLAIM` to that claim name.
-3. Put the real emails in `config/users.yaml`. Only those can get in; roles come from that file.
-4. Run with `LANTERN_AUTH=oidc OIDC_ISSUER=https://<tenant>/ OIDC_AUDIENCE=<api id>`.
+3. Put the real people in **`config/users.local.yaml`** (gitignored; same format and ids as `config/users.yaml`).
+   Lantern uses it automatically when it exists, so real emails never go into git. Only listed emails get in;
+   roles come from that file, never from the token.
+4. Put the settings in `.env` (the API reads it at startup; see `.env.example`):
+
+       LANTERN_AUTH=oidc
+       OIDC_ISSUER=https://<tenant>.us.auth0.com/
+       OIDC_AUDIENCE=<the API identifier from step 1>
+       OIDC_EMAIL_CLAIM=https://lantern/email
+
+   Then just start the API: `LANTERN_STORE=postgres .venv/bin/uvicorn lantern.api.app:app --reload`.
+   A missing setting stops it at startup with a message. For local work without signing in, override on the
+   command line: `LANTERN_AUTH=dev ...uvicorn ...` (a variable set on the command line wins over `.env`).
+
+Checking the setup without a frontend: in Auth0, APIs -> your API -> **Test** gives a machine token; calling
+`/me` with it should answer **401 "token has no '...email' claim"** (machine tokens have no email) - that message
+means signature, issuer and audience all passed. Other 401 messages name the setting to fix.
+
+What the API checks (`lantern/api/auth.py`): signature against the provider's published keys (found via
+`<issuer>/.well-known/openid-configuration`, cached), issuer, audience, expiry (60 s leeway), RS256 only; then
+email -> user list. Missing claim -> 401; signed in but not on the list -> 403.
 
 Switching provider later = new env vars, no code change. In a hospital this becomes its SSO or a SMART on FHIR
 launch (also OAuth 2 / OIDC). `LANTERN_AUTH=dev` refuses to start when `LANTERN_ENV=production`.
@@ -74,5 +93,5 @@ launch (also OAuth 2 / OIDC). `LANTERN_AUTH=dev` refuses to start when `LANTERN_
   or suggestion -> 404, not allowed -> 403, card already sent -> 409, bad input -> 422; checked in that order.
   After sending, only comments and tag/untag still work. Confirming an urgency below the card's red-flag floor
   needs `urgency_note` to send (contract 0.4).
-- Real sign-in (`auth.py` TODO) - steps above.
+- The frontend's login screen (the API side of sign-in is built and tested).
 - Assignment suggestions (match the card's fit to a subspecialty, then fewest open cards) - later.

@@ -33,7 +33,7 @@ from lantern.card import SpecialistInput
 
 @asynccontextmanager
 async def lifespan(_app):
-    auth.mode()                                   # refuses dev sign-in in production
+    auth.check_config()                           # refuses dev sign-in in production; stops on bad OIDC config
     run = os.environ.get("LANTERN_RUN")
     if run:
         store.load_run(run, known_users=set(auth.users()))
