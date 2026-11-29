@@ -31,6 +31,9 @@ function Row({ r, pinned }: { r: QueueRow; pinned: boolean }) {
           {r.owner ? r.owner.name : <em>Unassigned</em>}
           {!r.owner && r.requested_specialist && <> (requested {r.requested_specialist.name})</>}
         </span>
+        {r.referred_by && (
+          <span><span className="qlabel">Referred by</span> {r.referred_by.name}</span>
+        )}
         {r.tagged && r.tagged.length > 0 && (
           <span><span className="qlabel">Tagged</span> {names(r.tagged)}</span>
         )}
