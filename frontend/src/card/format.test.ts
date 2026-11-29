@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { ChartFact } from '../api/schema'
-import { agoLabel, formatValue, groupChart, prettyUnit } from './format'
+import { agoLabel, formatValue, groupChart, pathwayGroups, prettyUnit } from './format'
 
 const fact = (id: string, ref?: string, from_note = false): ChartFact => ({
   id, text: id, found: !!ref,
@@ -45,5 +45,35 @@ describe('card format', () => {
       ['medications', ['bp_meds']],
     ])
     expect(notFound.map((f) => f.id)).toEqual(['statin'])
+  })
+})
+
+describe('pathwayGroups', () => {
+  const f = (id: string, group: string | null, found = true): ChartFact => ({
+    id, text: id, found, group, items: found ? [{ ref: 'Observation/1', from_note: false, value: 1 }] : [],
+  })
+
+  it('returns null for cards made before 0.5, so the fallback grouping is used', () => {
+    expect(pathwayGroups([f('a', null)], [])).toBeNull()
+    expect(pathwayGroups([f('a', null)], undefined)).toBeNull()
+  })
+
+  it('keeps pathway group order and fact order; splits found / missing; ungrouped facts go to other', () => {
+    const chart = [f('ldl', 'Lipids'), f('egfr', 'Kidney'), f('ckd', 'Kidney', false), f('tsh', null, false), f('hr', null)]
+    const out = pathwayGroups(chart, [
+      { group: 'Kidney', why: 'contrast dye', facts: ['ckd', 'egfr'] },
+      { group: 'Lipids', why: null, facts: ['ldl'] },
+    ])!
+    expect(out.groups.map((g) => [g.group, g.why, g.found.map((x) => x.id), g.missing.map((x) => x.id)])).toEqual([
+      ['Kidney', 'contrast dye', ['egfr'], ['ckd']],
+      ['Lipids', null, ['ldl'], []],
+    ])
+    expect(out.other.found.map((x) => x.id)).toEqual(['hr'])
+    expect(out.other.missing.map((x) => x.id)).toEqual(['tsh'])
+  })
+
+  it('never drops a fact whose group the card does not list', () => {
+    const out = pathwayGroups([f('x', 'Unknown group')], [{ group: 'Kidney', facts: [] }])!
+    expect(out.other.found.map((x) => x.id)).toEqual(['x'])
   })
 })

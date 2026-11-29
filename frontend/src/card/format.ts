@@ -76,3 +76,38 @@ export function groupChart(chart: ChartFact[]): { groups: ChartGroup[]; notFound
   const groups = GROUPS.filter((g) => by.has(g.id)).map((g) => ({ ...g, facts: by.get(g.id)! }))
   return { groups, notFound }
 }
+
+// Contract 0.5: the pathway's groups for this referral reason, in display order, each with a one-line why.
+// Facts with group: null go under "Other chart facts". Returns null for older cards (chart_groups: []),
+// which fall back to groupChart above.
+export interface PathwayGroup {
+  group: string
+  why: string | null
+  found: ChartFact[]
+  missing: ChartFact[]
+}
+
+export function pathwayGroups(
+  chart: ChartFact[],
+  chartGroups: { group: string; why?: string | null; facts: string[] }[] | undefined,
+): { groups: PathwayGroup[]; other: { found: ChartFact[]; missing: ChartFact[] } } | null {
+  if (!chartGroups || chartGroups.length === 0) return null
+  const split = (facts: ChartFact[]) => ({
+    found: facts.filter((f) => f.found),
+    missing: facts.filter((f) => !f.found),
+  })
+  const groups = chartGroups.map((g) => {
+    const mine = chart.filter((f) => f.group === g.group)
+    // the group's own fact order first, then any stragglers in chart order
+    const pos = (f: ChartFact) => {
+      const i = g.facts.indexOf(f.id)
+      return i === -1 ? g.facts.length : i
+    }
+    const ordered = [...mine].sort((a, b) => pos(a) - pos(b))
+    return { group: g.group, why: g.why ?? null, ...split(ordered) }
+  })
+  const known = new Set(chartGroups.map((g) => g.group))
+  // group: null, or a group name the card doesn't list (shouldn't happen) - never drop a fact
+  const other = split(chart.filter((f) => !f.group || !known.has(f.group)))
+  return { groups, other }
+}

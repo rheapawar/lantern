@@ -1,5 +1,5 @@
-import type { ChartFact } from '../api/schema'
-import { groupChart } from './format'
+import type { Card, ChartFact } from '../api/schema'
+import { groupChart, pathwayGroups } from './format'
 import { Source } from './Source'
 
 function FactRow({ caseId, f, cited }: { caseId: string; f: ChartFact; cited: boolean }) {
@@ -23,26 +23,87 @@ function FactRow({ caseId, f, cited }: { caseId: string; f: ChartFact; cited: bo
   )
 }
 
-export function ChartPanel({ caseId, chart, citedIds }: { caseId: string; chart: ChartFact[]; citedIds: Set<string> }) {
-  const { groups, notFound } = groupChart(chart)
+// a fact the chart doesn't have; some point at the referral note instead
+const missingLabel = (f: ChartFact) =>
+  (f.items ?? []).some((it) => it.from_note) && !/referral note/i.test(f.text)
+    ? `${f.text} (check the referral note)`
+    : f.text
+
+function FactList({ caseId, facts, citedIds }: { caseId: string; facts: ChartFact[]; citedIds: Set<string> }) {
+  if (facts.length === 0) return null
+  return (
+    <ul className="facts">
+      {facts.map((f) => <FactRow key={f.id} caseId={caseId} f={f} cited={citedIds.has(f.id)} />)}
+    </ul>
+  )
+}
+
+function Collapsed({ facts, title }: { facts: ChartFact[]; title: string }) {
+  if (facts.length === 0) return null
+  return (
+    <details className="fact-group not-found">
+      <summary>{title} ({facts.length})</summary>
+      <ul className="nf-list">{facts.map((f) => <li key={f.id}>{missingLabel(f)}</li>)}</ul>
+    </details>
+  )
+}
+
+interface Props {
+  caseId: string
+  chart: ChartFact[]
+  chartGroups: Card['chart_groups']
+  citedIds: Set<string>
+}
+
+export function ChartPanel({ caseId, chart, chartGroups, citedIds }: Props) {
+  const pathway = pathwayGroups(chart, chartGroups)
   return (
     <section className="panel" aria-labelledby="chart-h">
       <h2 id="chart-h" className="panel-h">Chart facts</h2>
       <p className="panel-hint">Hover or tab to a value to see its source. Newest first.</p>
+
+      {pathway ? (
+        <>
+          {pathway.groups.map((g) => (
+            <div key={g.group} className="fact-group">
+              <h3 className="sub-h">{g.group}</h3>
+              {g.why && <p className="group-why">{g.why}</p>}
+              <FactList caseId={caseId} facts={g.found} citedIds={citedIds} />
+              {/* inside a pathway group, a gap is itself useful, so it stays visible */}
+              {g.missing.length > 0 && (
+                <p className="group-missing">
+                  <span className="qlabel">Not in the chart</span> {g.missing.map(missingLabel).join('; ')}
+                </p>
+              )}
+            </div>
+          ))}
+          {(pathway.other.found.length > 0 || pathway.other.missing.length > 0) && (
+            <div className="fact-group">
+              <h3 className="sub-h">Other chart facts</h3>
+              <FactList caseId={caseId} facts={pathway.other.found} citedIds={citedIds} />
+              <Collapsed facts={pathway.other.missing} title="Not in the chart" />
+            </div>
+          )}
+        </>
+      ) : (
+        <LegacyGroups caseId={caseId} chart={chart} citedIds={citedIds} />
+      )}
+    </section>
+  )
+}
+
+// cards made before contract 0.5 have no pathway groups: group by where the value came from
+function LegacyGroups({ caseId, chart, citedIds }: { caseId: string; chart: ChartFact[]; citedIds: Set<string> }) {
+  const { groups, notFound } = groupChart(chart)
+  return (
+    <>
       {groups.map((g) => (
         <div key={g.id} className="fact-group">
           <h3 className="sub-h">{g.label}</h3>
-          <ul className="facts">
-            {g.facts.map((f) => <FactRow key={f.id} caseId={caseId} f={f} cited={citedIds.has(f.id)} />)}
-          </ul>
+          <FactList caseId={caseId} facts={g.facts} citedIds={citedIds} />
         </div>
       ))}
-      {notFound.length > 0 && (
-        <details className="fact-group not-found">
-          <summary>Not found in the chart ({notFound.length})</summary>
-          <ul className="nf-list">{notFound.map((f) => <li key={f.id}>{f.text}</li>)}</ul>
-        </details>
-      )}
-    </section>
+      <Collapsed facts={notFound} title="Not found in the chart" />
+    </>
   )
 }

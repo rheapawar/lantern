@@ -140,7 +140,7 @@ function LoadedCard({ view, setView, refresh }: { view: CardView; setView: (v: C
       <CardTop {...edit} />
 
       <div className="card-cols">
-        <ChartPanel caseId={card.case_id} chart={card.chart} citedIds={cited} />
+        <ChartPanel caseId={card.case_id} chart={card.chart} chartGroups={card.chart_groups} citedIds={cited} />
         <PlanPanel {...edit} />
       </div>
     </article>

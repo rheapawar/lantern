@@ -64,6 +64,7 @@ export function CardTop(props: Props) {
         <blockquote className="pcp-note">{card.note.trim()}</blockquote>
         <p className="panel-foot">
           Referred {card.referral_date}
+          {view.referred_by && <> by {view.referred_by.name}</>}
           {view.requested_specialist && <> · asked for {view.requested_specialist.name}</>}
           {' · '}
           <Source caseId={card.case_id} src={{ ref: card.note_ref, date: card.referral_date, from_note: true, value: 'Referral note' }}>
