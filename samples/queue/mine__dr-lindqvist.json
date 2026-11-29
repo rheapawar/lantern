@@ -1,0 +1,48 @@
+[
+ {
+  "case_id": "c028",
+  "tier": "emergent",
+  "advise_er": true,
+  "age": 57,
+  "sex": "male",
+  "reason_label": "Abnormal ECG",
+  "summary": "Emergent: complete heart block at about 38 bpm with two syncopal episodes this week; not appropriate for outpatient scheduling.",
+  "status": "verified",
+  "state": "sent",
+  "days_waiting": 31,
+  "owner": {
+   "id": "dr-lindqvist",
+   "name": "Dr. Lindqvist",
+   "subspecialty": "electrophysiology"
+  },
+  "requested_specialist": null,
+  "referred_by": null,
+  "tagged": [],
+  "my_relation": "owner"
+ },
+ {
+  "case_id": "c009",
+  "tier": "urgent",
+  "advise_er": false,
+  "age": 60,
+  "sex": "male",
+  "reason_label": "Palpitations / suspected atrial fibrillation",
+  "summary": "First episode of palpitations with irregular pulse around 130; suspected atrial fibrillation. ECG and bloodwork results unavailable.",
+  "status": "verified",
+  "state": "in_progress",
+  "days_waiting": 19,
+  "owner": {
+   "id": "dr-lindqvist",
+   "name": "Dr. Lindqvist",
+   "subspecialty": "electrophysiology"
+  },
+  "requested_specialist": {
+   "id": "dr-lindqvist",
+   "name": "Dr. Lindqvist",
+   "subspecialty": "electrophysiology"
+  },
+  "referred_by": null,
+  "tagged": [],
+  "my_relation": "owner"
+ }
+]

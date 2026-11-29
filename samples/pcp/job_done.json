@@ -1,0 +1,13 @@
+{
+ "job_id": "3d739a509854",
+ "status": "done",
+ "case_id": "live-1ab538",
+ "error": null,
+ "reason": "heart_failure_symptoms",
+ "submitted_by": {
+  "id": "pcp-nguyen",
+  "name": "Dr. Nguyen (PCP)",
+  "subspecialty": null
+ },
+ "submitted_at": "2026-11-29T08:09:19.937770Z"
+}
