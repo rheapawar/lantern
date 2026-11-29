@@ -49,6 +49,7 @@ def _compact_context(context):
         else:
             missing.append({"id": f["id"], "text": f["text"]})
     tests = [{"id": t["id"], "name": t["name"], "status": t["status"], "prechecked": t["prechecked"],
+              **({"missing_parts": t["missing_parts"]} if t.get("missing_parts") else {}),
               "last": ({k: t["last"][k] for k in ("date", "ago", "ref") if k in t["last"]} if t["last"] else None),
               "valid_days": t["valid_days"], "redo_if": t["redo_if"]} for t in context["tests"]]
     return {"facts_found": found, "facts_from_note_only": note_only, "facts_not_in_chart": missing, "tests": tests}
