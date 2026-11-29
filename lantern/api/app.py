@@ -24,7 +24,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from lantern.api import auth, worker
 from lantern.api.auth import current_user
 from lantern.api.models import (API_VERSION, AssignIn, CardView, Comment, CommentIn, DemoPatient, EventIn, Job,
-                                PcpReferral, PcpReply, QueueRow,
+                                PcpReferral, PcpReply, QueueRow, ReasonOption,
                                 ReferralIn, Sent, SendIn, Suggestion, SuggestionIn, Tag, TagIn, TagSuggestion,
                                 User, UserRef)
 from lantern.api.store import InMemoryStore, now
@@ -419,6 +419,13 @@ def demo_patients(user: User = Depends(current_user)):
     """PCPs (and triage leads): the synthetic patients a referral can be written for."""
     forbid_unless(is_pcp(user) or is_lead(user), "only PCPs and triage leads submit referrals")
     return [DemoPatient(**p) for p in demo_patient_list()]
+
+
+@app.get("/referrals/reasons", response_model=list[ReasonOption])
+def referral_reasons(user: User = Depends(current_user)):
+    """PCPs (and triage leads): the referral reasons to choose from, in pathway order."""
+    forbid_unless(is_pcp(user) or is_lead(user), "only PCPs and triage leads submit referrals")
+    return [ReasonOption(id=rid, label=r["label"]) for rid, r in worker._pathway()["reasons"].items()]
 
 
 @app.get("/referrals/mine", response_model=list[PcpReferral])

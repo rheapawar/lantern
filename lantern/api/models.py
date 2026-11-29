@@ -195,6 +195,12 @@ class Job(_M):
     submitted_at: datetime
 
 
+class ReasonOption(_M):
+    """A referral reason a PCP can pick (from the pathway)."""
+    id: str
+    label: str
+
+
 class DemoPatient(_M):
     """A synthetic patient a PCP can refer in the demo (their chart is already built and cut at a date)."""
     patient_id: str

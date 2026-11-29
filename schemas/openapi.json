@@ -1499,6 +1499,26 @@
         "title": "QueueRow",
         "type": "object"
       },
+      "ReasonOption": {
+        "additionalProperties": false,
+        "description": "A referral reason a PCP can pick (from the pathway).",
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label"
+        ],
+        "title": "ReasonOption",
+        "type": "object"
+      },
       "ReferralIn": {
         "additionalProperties": false,
         "description": "A PCP's referral: a note for one of the demo patients (GET /referrals/patients). Stands in for the\nreferral order an EHR would send; the pipeline turns it into a card in the background.",
@@ -2898,6 +2918,29 @@
           }
         },
         "summary": "Demo Patients"
+      }
+    },
+    "/referrals/reasons": {
+      "get": {
+        "description": "PCPs (and triage leads): the referral reasons to choose from, in pathway order.",
+        "operationId": "referral_reasons_referrals_reasons_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ReasonOption"
+                  },
+                  "title": "Response Referral Reasons Referrals Reasons Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Referral Reasons"
       }
     },
     "/referrals/{job_id}": {

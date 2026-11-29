@@ -465,6 +465,12 @@ class Referrals(StoreMixin, unittest.TestCase):
         self.assertEqual(self.c.get("/referrals/patients", headers=H("dr-okafor")).status_code, 403)
         self.assertEqual(self.c.get("/referrals/patients", headers=H("lead-rivera")).status_code, 200)
 
+    def test_reasons_list(self):
+        r = self.c.get("/referrals/reasons", headers=H("pcp-nguyen")).json()
+        self.assertEqual([x["id"] for x in r][:1], ["chest_pain"])
+        self.assertEqual(len(r), 5)
+        self.assertEqual(self.c.get("/referrals/reasons", headers=H("dr-okafor")).status_code, 403)
+
     def test_submit_runs_and_lands_in_the_queue(self):
         r = self.submit(requested_specialist="dr-lindqvist")
         self.assertEqual(r.status_code, 202, r.text)

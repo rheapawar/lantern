@@ -44,6 +44,6 @@ class Samples(unittest.TestCase):
 
     def test_no_heldout_or_real_people(self):
         from lantern.cases import heldout_ids
-        text = " ".join(open(p).read() for p in glob.glob(os.path.join(S, "**", "*.json"), recursive=True))
+        text = " ".join(json.dumps(load(p)) for p in glob.glob(os.path.join(S, "**", "*.json"), recursive=True))
         self.assertFalse([h for h in heldout_ids() if f'"{h}"' in text], "held-out case in samples")
         self.assertNotIn("@gmail", text)
