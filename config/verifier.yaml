@@ -1,0 +1,34 @@
+# Plain-code "facilitate, don't draft" checks (lantern/verifier.py). Not specialty-specific.
+
+version: 0.1
+
+# Instructions to the PATIENT about where to go / how to get there. The model may not write these in any free
+# text: for emergent cases the card itself shows "advise ER now" (set by code), and telling the patient anything
+# more is the specialist's choice (the pathway's er_precautions option). Allowed only inside a cited fact's
+# statement when the referral note itself says it (e.g. "PCP told him to go to the ED if the pain returns"),
+# and in questions ("Did he go to the ED?"). Matched case-insensitively as whole phrases.
+instruction_phrases:
+  - call 911
+  - call an ambulance
+  - by ambulance
+  - via ambulance
+  - call ems
+  - emergency services
+  - go to the er
+  - go to the ed
+  - go to the emergency
+  - go straight to the
+  - present to the er
+  - present to the ed
+  - present to the emergency
+  - seek emergency
+  - seek immediate
+  - advise er
+  - advise the patient
+  - tell the patient
+  - instruct the patient
+  - do not drive
+  - don't drive
+  - do not self-drive
+  - self-drive
+  - self drive

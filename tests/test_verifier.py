@@ -198,6 +198,46 @@ class NoPlansOrDoses(unittest.TestCase):
         self.assertEqual(check(a)["errors"], [])
 
 
+class NoPatientInstructions(unittest.TestCase):
+    """The model may not tell the patient where to go: the card shows 'advise ER now' itself (code)."""
+    LIVE = ("Advise ER now by ambulance (call 911; do not self-drive), even if the pain has resolved. New exertional "
+            "chest pressure followed by 20 minutes of pressure at rest.")     # what the real run wrote
+
+    def test_the_live_run_sentence_is_rejected(self):
+        a = good()
+        a["urgency_reason"] = self.LIVE
+        self.assertTrue(errors_with(a, "tells the patient where to go"))
+
+    def test_caught_in_every_free_text_field(self):
+        from lantern.verifier import disposition_errors
+        for field in ("summary", "urgency_reason", "fit_reason"):
+            for t in ("Go to the ED now.", "Patient should call 911.", "Seek emergency care today.",
+                      "Tell the patient not to drive."):
+                a = good()
+                a[field] = t
+                self.assertTrue(disposition_errors(a, fixtures.NOTE), (field, t))
+        a = good()
+        a["options"][0]["why"] = "Relevant: instruct the patient to present to the ED if pain recurs."
+        self.assertTrue(disposition_errors(a, fixtures.NOTE))
+
+    def test_why_wording_passes(self):
+        a = good()
+        a["urgency_reason"] = "Pain at rest for 20 minutes with sweating ('now also at rest last night')."
+        a["summary"] = "Rest chest pain with sweating; prior ED visit in 2024."
+        a["missing_info"] = ["Did he go to the ED last night?", "Whether he can drive to clinic."]
+        self.assertEqual(check(a)["errors"], [])
+
+    def test_note_says_it_so_a_cited_fact_may_report_it(self):
+        from lantern.verifier import disposition_errors
+        note = "PCP told him to go to the ED if the pain returns. Chest pressure on stairs."
+        a = good()
+        a["facts"] = [fact("accompanying_symptoms", NOTE_REF, "PCP told him to go to the ED if the pain returns.",
+                           "PCP told him to go to the ED if the pain returns")]
+        self.assertEqual(disposition_errors(a, note), [])
+        a["urgency_reason"] = "Go to the ED if the pain returns."        # the same words as the model's own advice
+        self.assertTrue(disposition_errors(a, note))
+
+
 class Warnings(unittest.TestCase):
     def test_dropped_checklist_flag(self):
         a = good()
