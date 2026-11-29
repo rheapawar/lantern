@@ -35,7 +35,7 @@ export interface paths {
         put?: never;
         /**
          * Assign
-         * @description Triage lead only.
+         * @description Triage lead only; not after sending. The new owner is dropped from the tags.
          */
         post: operations["assign_cards__case_id__assign_post"];
         delete?: never;
@@ -55,7 +55,7 @@ export interface paths {
         put?: never;
         /**
          * Comment
-         * @description Anyone who can open the card.
+         * @description Anyone who can open the card; still allowed after sending.
          */
         post: operations["comment_cards__case_id__comments_post"];
         delete?: never;
@@ -75,7 +75,8 @@ export interface paths {
         put?: never;
         /**
          * Send
-         * @description Owner only. Needs confirmed urgency; econsult_answer needs plan text; redirect_to must be a fit choice.
+         * @description Owner only. Needs confirmed urgency (and an urgency note if it is below the red-flag floor);
+         *     econsult_answer needs plan text; redirect_to must be a fit choice.
          *     request_info keeps the card editable; the other outcomes lock it.
          */
         post: operations["send_cards__case_id__send_post"];
@@ -95,7 +96,7 @@ export interface paths {
         get?: never;
         /**
          * Save Input
-         * @description Owner only, not after sending. Ids must be on this card.
+         * @description Owner only, not after sending. Ids must be on this card. A draft may lack the urgency note; send checks it.
          */
         put: operations["save_input_cards__case_id__specialist_put"];
         post?: never;
@@ -116,7 +117,7 @@ export interface paths {
         put?: never;
         /**
          * Suggest
-         * @description Tagged specialists only; the owner edits directly.
+         * @description Tagged specialists only (the owner edits directly); not after sending. Ids must be on this card.
          */
         post: operations["suggest_cards__case_id__suggestions_post"];
         delete?: never;
@@ -136,7 +137,7 @@ export interface paths {
         put?: never;
         /**
          * Decide
-         * @description Owner only; a suggestion is decided once.
+         * @description Owner only; not after sending; a suggestion is decided once. Accepting merges it into the owner's input.
          */
         post: operations["decide_cards__case_id__suggestions__sid___decision__post"];
         delete?: never;
@@ -156,7 +157,7 @@ export interface paths {
         put?: never;
         /**
          * Add Tag
-         * @description Owner or triage lead.
+         * @description Owner or triage lead; still allowed after sending. Tagging the owner is refused; re-tagging is a no-op.
          */
         post: operations["add_tag_cards__case_id__tags_post"];
         delete?: never;
@@ -177,7 +178,7 @@ export interface paths {
         post?: never;
         /**
          * Remove Tag
-         * @description Owner, triage lead, or the tagged person themselves.
+         * @description Owner, triage lead, or the tagged person themselves; still allowed after sending.
          */
         delete: operations["remove_tag_cards__case_id__tags__user_id__delete"];
         options?: never;
@@ -196,7 +197,7 @@ export interface paths {
         put?: never;
         /**
          * Event
-         * @description Anyone signed in; an event about a card needs permission to open that card.
+         * @description Anyone signed in; an event about a card needs permission to open that card. Server time is stored too.
          */
         post: operations["event_events_post"];
         delete?: never;
@@ -231,7 +232,7 @@ export interface paths {
         };
         /**
          * Queue
-         * @description Rows sorted by tier (emergent first), then longest wait. 'unassigned' is for triage leads only.
+         * @description Rows sorted by tier (emergent first), then longest wait. 'unassigned' and 'all' are for triage leads only.
          */
         get: operations["queue_queue_get"];
         put?: never;
@@ -251,8 +252,71 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** New Referral */
+        /**
+         * New Referral
+         * @description PCPs only. Queues a background job: retriever -> red-flag floor -> LLM -> verifier -> card in the queue.
+         */
         post: operations["new_referral_referrals_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/referrals/mine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My Referrals
+         * @description PCPs: the referrals they submitted - where each is, and the specialist's reply once sent.
+         */
+        get: operations["my_referrals_referrals_mine_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/referrals/patients": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Demo Patients
+         * @description PCPs (and triage leads): the synthetic patients a referral can be written for.
+         */
+        get: operations["demo_patients_referrals_patients_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/referrals/reasons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Referral Reasons
+         * @description PCPs (and triage leads): the referral reasons to choose from, in pathway order.
+         */
+        get: operations["referral_reasons_referrals_reasons_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -266,7 +330,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Referral Job */
+        /**
+         * Referral Job
+         * @description The PCP who submitted it (or a triage lead): queued / running / done (with the case id) / failed.
+         */
         get: operations["referral_job_referrals__job_id__get"];
         put?: never;
         post?: never;
@@ -310,11 +377,16 @@ export interface components {
             case_id: string;
             /** Chart */
             chart: components["schemas"]["ChartFact"][];
+            /**
+             * Chart Groups
+             * @description display order for chart facts
+             */
+            chart_groups?: components["schemas"]["ChartGroup"][];
             /** Cited Facts */
             cited_facts?: components["schemas"]["CitedFact"][];
             /**
              * Contract Version
-             * @default 0.3
+             * @default 0.5
              */
             contract_version: string;
             fit: components["schemas"]["Fit"];
@@ -400,6 +472,8 @@ export interface components {
              * Format: date-time
              */
             received_at: string;
+            /** @description the PCP who submitted it (None for imported cases) */
+            referred_by?: components["schemas"]["UserRef"] | null;
             requested_specialist?: components["schemas"]["UserRef"] | null;
             sent?: components["schemas"]["Sent"] | null;
             specialist: components["schemas"]["SpecialistInput"];
@@ -420,6 +494,11 @@ export interface components {
             /** Found */
             found: boolean;
             /**
+             * Group
+             * @description this reason's pathway group (first match, in chart_groups order); None = in no group: show under 'Other chart facts'
+             */
+            group?: string | null;
+            /**
              * Id
              * @description pathway fact id
              */
@@ -428,6 +507,24 @@ export interface components {
             items?: components["schemas"]["ChartItem"][];
             /** Text */
             text: string;
+        };
+        /**
+         * ChartGroup
+         * @description A pathway decision-fact group for this referral reason, in display order (copied from the pathway).
+         */
+        ChartGroup: {
+            /**
+             * Facts
+             * @description pathway fact ids, in pathway order
+             */
+            facts: string[];
+            /** Group */
+            group: string;
+            /**
+             * Why
+             * @description one line: why these facts matter for this referral
+             */
+            why?: string | null;
         };
         /** ChartItem */
         ChartItem: {
@@ -499,6 +596,28 @@ export interface components {
              * @description heading shown beside the option, e.g. 'Heart-attack risk and symptoms'
              */
             group: string;
+        };
+        /**
+         * DemoPatient
+         * @description A synthetic patient a PCP can refer in the demo (their chart is already built and cut at a date).
+         */
+        DemoPatient: {
+            /** Age */
+            age?: number | null;
+            /**
+             * Conditions
+             * @description active conditions, for picking
+             */
+            conditions?: string[];
+            /** Patient Id */
+            patient_id: string;
+            /**
+             * Referral Date
+             * @description the chart is cut here; Lantern sees nothing after it
+             */
+            referral_date: string;
+            /** Sex */
+            sex?: string | null;
         };
         /** EventIn */
         EventIn: {
@@ -588,18 +707,36 @@ export interface components {
             selected_tests?: string[] | null;
             /** Urgency Confirmed */
             urgency_confirmed?: ("emergent" | "urgent" | "soon" | "routine") | null;
+            /** Urgency Note */
+            urgency_note?: string | null;
         };
         /** Job */
         Job: {
-            /** Case Id */
+            /**
+             * Case Id
+             * @description the new card, once done
+             */
             case_id?: string | null;
+            /**
+             * Error
+             * @description why it failed (e.g. out of API quota, server restarted)
+             */
+            error?: string | null;
             /** Job Id */
             job_id: string;
+            /** Reason */
+            reason: string;
             /**
              * Status
              * @enum {string}
              */
             status: "queued" | "running" | "done" | "failed";
+            /**
+             * Submitted At
+             * Format: date-time
+             */
+            submitted_at: string;
+            submitted_by: components["schemas"]["UserRef"];
         };
         /** LastResult */
         LastResult: {
@@ -643,6 +780,79 @@ export interface components {
             text: string;
             /** Why */
             why?: string | null;
+        };
+        /**
+         * PcpReferral
+         * @description One referral in the PCP's own list: where it is, and the reply once there is one.
+         */
+        PcpReferral: {
+            /** Case Id */
+            case_id: string;
+            /** @description the owning specialist, once assigned */
+            handled_by?: components["schemas"]["UserRef"] | null;
+            /** Reason Label */
+            reason_label: string;
+            reply?: components["schemas"]["PcpReply"] | null;
+            requested_specialist?: components["schemas"]["UserRef"] | null;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "new" | "in_progress" | "waiting_on_pcp" | "sent";
+            /**
+             * Submitted At
+             * Format: date-time
+             */
+            submitted_at: string;
+        };
+        /**
+         * PcpReply
+         * @description What the specialist sent back, as the PCP sees it.
+         */
+        PcpReply: {
+            /**
+             * At
+             * Format: date-time
+             */
+            at: string;
+            by: components["schemas"]["UserRef"];
+            /** Message */
+            message?: string | null;
+            /**
+             * Options Chosen
+             * @description interim options the specialist chose
+             */
+            options_chosen?: string[];
+            /**
+             * Outcome
+             * @enum {string}
+             */
+            outcome: "book_visit" | "econsult_answer" | "redirect" | "request_info";
+            /**
+             * Plan Text
+             * @default
+             */
+            plan_text: string;
+            /**
+             * Question
+             * @description request_info: what the specialist needs
+             */
+            question?: string | null;
+            /**
+             * Redirect To
+             * @description redirect: the fit (e.g. another subspecialty)
+             */
+            redirect_to?: string | null;
+            /**
+             * Tests Requested
+             * @description test names to do before the visit
+             */
+            tests_requested?: string[];
+            /**
+             * Urgency
+             * @description the urgency the specialist confirmed
+             */
+            urgency?: ("emergent" | "urgent" | "soon" | "routine") | null;
         };
         /** Provenance */
         Provenance: {
@@ -690,6 +900,8 @@ export interface components {
             owner?: components["schemas"]["UserRef"] | null;
             /** Reason Label */
             reason_label: string;
+            /** @description the PCP who submitted it (None for imported cases) */
+            referred_by?: components["schemas"]["UserRef"] | null;
             requested_specialist?: components["schemas"]["UserRef"] | null;
             /** Sex */
             sex?: string | null;
@@ -717,19 +929,33 @@ export interface components {
             tier: "emergent" | "urgent" | "soon" | "routine";
         };
         /**
+         * ReasonOption
+         * @description A referral reason a PCP can pick (from the pathway).
+         */
+        ReasonOption: {
+            /** Id */
+            id: string;
+            /** Label */
+            label: string;
+        };
+        /**
          * ReferralIn
-         * @description Live demo (not built yet): a note + a synthetic patient in, a card out.
+         * @description A PCP's referral: a note for one of the demo patients (GET /referrals/patients). Stands in for the
+         *     referral order an EHR would send; the pipeline turns it into a card in the background.
          */
         ReferralIn: {
             /** Note */
             note: string;
             /** Patient Id */
             patient_id: string;
-            /** Reason */
-            reason?: string | null;
+            /**
+             * Reason
+             * @description a pathway referral reason id (pathways/<specialty>.json -> reasons)
+             */
+            reason: string;
             /**
              * Requested Specialist
-             * @description user id
+             * @description user id of a specialist the PCP asks for
              */
             requested_specialist?: string | null;
         };
@@ -807,6 +1033,12 @@ export interface components {
             selected_tests?: string[];
             /** Urgency Confirmed */
             urgency_confirmed?: ("emergent" | "urgent" | "soon" | "routine") | null;
+            /**
+             * Urgency Note
+             * @description why, when urgency_confirmed is below the red-flag floor (required to send then; kept for re-evaluating decisions)
+             * @default
+             */
+            urgency_note: string;
         };
         /** Suggestion */
         Suggestion: {
@@ -957,7 +1189,7 @@ export interface components {
              * Role
              * @enum {string}
              */
-            role: "triage_lead" | "specialist";
+            role: "triage_lead" | "specialist" | "pcp";
             /**
              * Subspecialty
              * @description a pathway fit id, e.g. 'electrophysiology'
@@ -1413,6 +1645,66 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_referrals_referrals_mine_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PcpReferral"][];
+                };
+            };
+        };
+    };
+    demo_patients_referrals_patients_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DemoPatient"][];
+                };
+            };
+        };
+    };
+    referral_reasons_referrals_reasons_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReasonOption"][];
                 };
             };
         };

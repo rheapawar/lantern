@@ -17,9 +17,9 @@ const STATES: { id: QueueState; label: string }[] = [
   { id: 'any', label: 'Everything' },
 ]
 
-// The unassigned pool tab is for triage leads (brief + README); the API also enforces it.
+// 'unassigned' and 'all' are for triage leads only (README; others get 403), so others don't see the tabs.
 function viewsFor(me: User): QueueView[] {
-  return me.role === 'triage_lead' ? ['mine', 'tagged', 'unassigned', 'all'] : ['mine', 'tagged', 'all']
+  return me.role === 'triage_lead' ? ['mine', 'tagged', 'unassigned', 'all'] : ['mine', 'tagged']
 }
 
 type Load =

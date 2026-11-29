@@ -1,153 +1,81 @@
-// Mock records: every samples/cards/*.json wrapped with workflow defaults, plus hand-made variants
-// for states the samples don't cover. Viewer-dependent fields (my_relation, can_edit, can_assign)
-// are computed per request in handlers.ts.
-import type { Card, Comment, CardState, SpecialistInput, Suggestion, Tag, Tier } from '../api/schema'
-import type { CardView } from '../api/schema'
+// Mock records, built from the RECORDED API responses in samples/views/ (contract 0.5), one per case.
+// A recorded view is what GET /cards/{id} returned for one user; the workflow part (owner, tags, comments,
+// suggestions, input, state, sent) is the same for everyone, so any view of a case gives its record.
+// Viewer-dependent fields (my_relation, can_edit, can_assign) and days_waiting are computed per request.
+// Every state the brief asks for is covered by a sample now (see samples/README.md), so there are no
+// hand-made variants; a card in samples/cards/ without a recorded view gets plain workflow defaults.
+import type { Card, CardView, PcpReferral, DemoPatient, Job, SpecialistInput } from '../api/schema'
 import { ref } from './users'
 
 export type MockRecord = Omit<CardView, 'my_relation' | 'can_edit' | 'can_assign' | 'days_waiting'>
   & Required<Pick<CardView, 'tags' | 'comments' | 'suggestions' | 'tag_suggestions'>>
 
-const samples = import.meta.glob<Card>('../../../samples/cards/*.json', { eager: true, import: 'default' })
+const views = import.meta.glob<CardView>('../../../samples/views/*.json', { eager: true, import: 'default' })
+const cards = import.meta.glob<Card>('../../../samples/cards/*.json', { eager: true, import: 'default' })
 
-const DAY = 86_400_000
-const now = Date.now()
-const iso = (msAgo: number) => new Date(now - msAgo).toISOString()
+export const recorded = {
+  views: Object.fromEntries(
+    Object.entries(views).map(([path, v]) => [path.split('/').pop()!.replace('.json', ''), v]),
+  ) as Record<string, CardView>, // key: "<case>__<user>"
+  queues: Object.fromEntries(
+    Object.entries(import.meta.glob<unknown>('../../../samples/queue/*.json', { eager: true, import: 'default' }))
+      .map(([path, v]) => [path.split('/').pop()!.replace('.json', ''), v]),
+  ), // key: "<view>__<user>"
+  patients: Object.values(import.meta.glob<DemoPatient[]>('../../../samples/pcp/patients.json', { eager: true, import: 'default' }))[0] ?? [],
+  myReferrals: Object.values(import.meta.glob<PcpReferral[]>('../../../samples/pcp/my_referrals_before_reply.json', { eager: true, import: 'default' }))[0] ?? [],
+  jobDone: Object.values(import.meta.glob<Job>('../../../samples/pcp/job_done.json', { eager: true, import: 'default' }))[0],
+}
 
 export const emptyInput = (): SpecialistInput => ({
-  selected_tests: [], selected_options: [], interim_plan_text: '', chosen_fit: null, urgency_confirmed: null,
+  selected_tests: [], selected_options: [], interim_plan_text: '', chosen_fit: null,
+  urgency_confirmed: null, urgency_note: '',
 })
 
-const clone = <T,>(x: T): T => structuredClone(x)
-
-function base(card: Card, daysAgo: number, extra: Partial<MockRecord> = {}): MockRecord {
+function fromView(v: CardView): MockRecord {
+  const rest: Partial<CardView> = structuredClone(v)
+  delete rest.my_relation
+  delete rest.can_edit
+  delete rest.can_assign
+  delete rest.days_waiting
   return {
-    card,
-    received_at: iso(daysAgo * DAY + 3 * 3_600_000),
-    owner: card.requested_specialist ? ref(card.requested_specialist) : null,
-    requested_specialist: card.requested_specialist ? ref(card.requested_specialist) : null,
-    specialist: card.specialist ? clone(card.specialist) : emptyInput(),
+    ...(rest as Omit<CardView, 'my_relation' | 'can_edit' | 'can_assign' | 'days_waiting'>),
+    tags: rest.tags ?? [],
+    comments: rest.comments ?? [],
+    suggestions: rest.suggestions ?? [],
+    tag_suggestions: rest.tag_suggestions ?? [],
+  }
+}
+
+// fallback for a card with no recorded view: what the API does for a new card
+function fromCard(card: Card): MockRecord {
+  const owner = card.requested_specialist ? ref(card.requested_specialist) : null
+  return {
+    card: structuredClone(card),
+    received_at: new Date().toISOString(),
+    owner,
+    requested_specialist: owner,
+    referred_by: null,
+    specialist: { ...emptyInput(), selected_tests: card.tests.filter((t) => t.prechecked).map((t) => t.id) },
     state: 'new',
     sent: null,
-    tags: [],
-    comments: [],
-    suggestions: [],
-    tag_suggestions: [],
-    ...extra,
+    tags: [], comments: [], suggestions: [], tag_suggestions: [],
   }
 }
 
-// Strip everything the model produced, as the engine does when the model output didn't verify.
-function withoutModel(card: Card, status: 'needs_manual_review' | 'error', problems: string[]): Card {
-  const c = clone(card)
-  c.status = status
-  c.summary = null
-  c.cited_facts = []
-  c.missing_info = []
-  c.warnings = []
-  c.problems = problems
-  c.urgency = {
-    ...c.urgency,
-    model: null,
-    model_flags: [],
-    final: c.urgency.floor,
-    set_by: 'floor',
-    advise_er: c.urgency.floor === 'emergent',
-    reason: c.urgency.checklist_flags?.length
-      ? `Checklist: ${c.urgency.checklist_flags.map((f) => f.text).join('; ')}`
-      : 'No checklist flags matched.',
+function build(): Map<string, MockRecord> {
+  const out = new Map<string, MockRecord>()
+  for (const v of Object.values(recorded.views)) {
+    if (!out.has(v.card.case_id)) out.set(v.card.case_id, fromView(v))
   }
-  c.tests = c.tests.map((t) => ({ ...t, include: null, why: null }))
-  c.options = c.options.map((o) => ({ ...o, relevant: null, why: null }))
-  c.fit = { ...c.fit, suggested: null, reason: null }
-  return c
-}
-
-function sample(id: string): Card {
-  const c = Object.entries(samples).find(([path]) => path.endsWith(`/${id}.json`))?.[1]
-  if (!c) throw new Error(`mock: samples/cards/${id}.json not found`)
-  return clone(c)
-}
-
-const RANK: Tier[] = ['routine', 'soon', 'urgent', 'emergent']
-
-function build(): MockRecord[] {
-  const out: MockRecord[] = []
-
-  // --- the samples as-is (c009 aside), unassigned unless the PCP named someone
-  const days: Record<string, number> = { c001: 2, c002: 9, c017: 5, c028: 0 }
-  for (const [path, card] of Object.entries(samples)) {
-    const id = path.split('/').pop()!.replace('.json', '')
-    if (id === 'c009') continue
-    out.push(base(clone(card), days[id] ?? 3))
+  for (const c of Object.values(cards)) {
+    if (!out.has(c.case_id)) out.set(c.case_id, fromCard(c))
   }
-
-  // --- c009: PCP asked for Dr. Lindqvist, so she owns it
-  const c009 = sample('c009')
-  c009.requested_specialist = 'dr-lindqvist'
-  out.push(base(c009, 4))
-
-  // --- engine status variants: all model fields null/empty, code parts kept
-  out.push(base(withoutModel({ ...sample('c002'), case_id: 'c002-review' }, 'needs_manual_review',
-    ["fit.suggested 'general_cardiology' cites a fact not in the chart", 'urgency_reason quotes words not in the note']), 6))
-  out.push(base(withoutModel({ ...sample('c017'), case_id: 'c017-error' }, 'error',
-    ['model call failed after 3 attempts: timeout']), 1))
-
-  // --- model raised urgency above the checklist floor
-  const raised = { ...sample('c002'), case_id: 'c002-raised' }
-  const up = RANK[RANK.indexOf(raised.urgency.floor) + 1] ?? raised.urgency.floor
-  raised.urgency = {
-    ...raised.urgency,
-    model: up,
-    final: up,
-    set_by: 'model',
-    advise_er: up === 'emergent',
-    reason: 'Symptoms described as progressing over the past week; earlier review than the checklist floor is reasonable.',
-  }
-  out.push(base(raised, 3, { owner: ref('dr-okafor') }))
-
-  // --- a sent card (book_visit), owned by Dr. Haddad
-  const sentCard = { ...sample('c017'), case_id: 'c017-sent' }
-  const sentInput: SpecialistInput = {
-    selected_tests: sentCard.tests.filter((t) => t.prechecked).map((t) => t.id),
-    selected_options: sentCard.options.slice(0, 1).map((o) => o.id),
-    interim_plan_text: 'Please arrange the tests ticked above before the visit. We will see the patient in clinic.',
-    chosen_fit: sentCard.fit.suggested ?? Object.keys(sentCard.fit.choices)[0],
-    urgency_confirmed: sentCard.urgency.final,
-  }
-  out.push(base(sentCard, 12, {
-    owner: ref('dr-haddad'),
-    specialist: clone(sentInput),
-    state: 'sent' as CardState,
-    sent: {
-      at: iso(DAY), by: ref('dr-haddad'), outcome: 'book_visit', message: 'Booked into next available HF clinic.',
-      question: null, redirect_to: null, specialist: clone(sentInput),
-    },
-  }))
-
-  // --- collaboration: tags + comments + a pending suggestion, owned by Dr. Okafor
-  const collab = { ...sample('c001'), case_id: 'c001-collab' }
-  const firstUnticked = collab.tests.find((t) => !t.prechecked)?.id
-  const tags: Tag[] = [{ user: ref('dr-moreau'), by: ref('dr-okafor'), at: iso(DAY), note: 'Worth a look for invasive route?' }]
-  const comments: Comment[] = [
-    { id: 'cm1', author: ref('dr-okafor'), at: iso(DAY), text: 'Leaning towards CCTA before the visit.' },
-    { id: 'cm2', author: ref('dr-moreau'), at: iso(DAY / 2), text: 'Agree, and confirm kidney function first.' },
-  ]
-  const suggestions: Suggestion[] = [{
-    id: 'sg1', author: ref('dr-moreau'), at: iso(DAY / 2), status: 'pending', note: 'Add this before the visit.',
-    changes: { selected_tests: firstUnticked ? [firstUnticked] : [] }, decided_at: null, decided_by: null,
-  }]
-  out.push(base(collab, 2, {
-    owner: ref('dr-okafor'),
-    state: 'in_progress',
-    tags, comments, suggestions,
-    tag_suggestions: [{
-      subspecialty: 'interventional', reason: "'interventional' is one of this card's fit choices",
-      candidates: [ref('dr-moreau')],
-    }],
-  }))
-
   return out
 }
 
-export const records = new Map<string, MockRecord>(build().map((r) => [r.card.case_id, r]))
+export let records = build()
+
+// tests reset between cases so one test's edits don't leak into the next
+export function resetRecords(): void {
+  records = build()
+}

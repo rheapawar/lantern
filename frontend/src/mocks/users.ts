@@ -8,6 +8,8 @@ export const USERS: User[] = [
   { id: 'dr-haddad', name: 'Dr. Haddad', email: 'haddad@example.org', role: 'specialist', subspecialty: 'heart_failure' },
   { id: 'dr-chen', name: 'Dr. Chen', email: 'chen@example.org', role: 'specialist', subspecialty: 'hypertension_preventive' },
   { id: 'dr-moreau', name: 'Dr. Moreau', email: 'moreau@example.org', role: 'specialist', subspecialty: 'interventional' },
+  { id: 'pcp-nguyen', name: 'Dr. Nguyen (PCP)', email: 'nguyen@example.org', role: 'pcp', subspecialty: null },
+  { id: 'pcp-adeyemi', name: 'Dr. Adeyemi (PCP)', email: 'adeyemi@example.org', role: 'pcp', subspecialty: null },
 ]
 
 export function findUser(id: string | null | undefined): User | undefined {

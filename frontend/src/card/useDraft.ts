@@ -14,17 +14,18 @@ export type SaveState =
   | { kind: 'saved'; at: Date }
   | { kind: 'error'; status: number | null; message: string }
 
-// A new card starts from the pathway pre-ticks; the specialist can untick them.
-// They are saved with the first edit. (See CONTRACT_REQUESTS.md #2.)
+// The draft starts as exactly what the server has saved. New cards arrive with the pathway pre-ticks
+// already in selected_tests (contract 0.5), so there is no client-side seeding. Every field is carried,
+// including urgency_note, because a save replaces the whole input.
 export function initialDraft(view: CardView): SpecialistInput {
   const s = view.specialist
-  const untouched = view.state === 'new' && (s.selected_tests ?? []).length === 0
   return {
-    selected_tests: untouched ? view.card.tests.filter((t) => t.prechecked).map((t) => t.id) : [...(s.selected_tests ?? [])],
+    selected_tests: [...(s.selected_tests ?? [])],
     selected_options: [...(s.selected_options ?? [])],
     interim_plan_text: s.interim_plan_text ?? '',
     chosen_fit: s.chosen_fit ?? null,
     urgency_confirmed: s.urgency_confirmed ?? null,
+    urgency_note: s.urgency_note ?? '',
   }
 }
 

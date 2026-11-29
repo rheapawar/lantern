@@ -15,6 +15,8 @@ export const DEV_USERS: DevUser[] = [
   { id: 'dr-haddad', name: 'Dr. Haddad' },
   { id: 'dr-chen', name: 'Dr. Chen' },
   { id: 'dr-moreau', name: 'Dr. Moreau' },
+  { id: 'pcp-nguyen', name: 'Dr. Nguyen (PCP)' },
+  { id: 'pcp-adeyemi', name: 'Dr. Adeyemi (PCP)' },
 ]
 
 const KEY = 'lantern.devUser'
