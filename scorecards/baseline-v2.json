@@ -1,0 +1,2721 @@
+{
+ "run_id": "baseline-v2",
+ "final": false,
+ "manifest": {
+  "git_commit": "059480467e55159c178cad62752de5d2a695912f",
+  "dirty": false,
+  "diff_hash": null,
+  "model": "gpt-6.2-sol-healthcare",
+  "prompt_hash": "7ab8a4e5f597",
+  "pathway_version": "0.3-draft",
+  "pathway_hash": "66f588ced7db",
+  "contract_version": "0.5",
+  "created_at": "2026-11-29T03:20:28",
+  "finished_at": "2026-11-29T11:29:52"
+ },
+ "scored": 30,
+ "not_scored": [],
+ "missing": [],
+ "unlabelled": [],
+ "metrics": {
+  "emergent_missed": [],
+  "emergent_cases": 2,
+  "urgent_under_called": [],
+  "urgent_cases": 9,
+  "any_under_called": [],
+  "over_called": [
+   "c004",
+   "c006",
+   "c010",
+   "c024",
+   "c029"
+  ],
+  "over_called_rate": 0.16666666666666666,
+  "citations_valid_rate": 1.0,
+  "needs_manual_review": [],
+  "chart_dependent_caught": [
+   "c004",
+   "c006",
+   "c008",
+   "c010",
+   "c017",
+   "c020",
+   "c021",
+   "c026",
+   "c029",
+   "c030",
+   "c031",
+   "c033"
+  ],
+  "chart_dependent_cases": 12,
+  "chart_dependent_caught_rate": 1.0,
+  "tests_first_recall": 0.689873417721519,
+  "tests_first_precision": 0.8320610687022901,
+  "decision_facts_recall": 0.9672897196261683,
+  "options_recall": 0.7708333333333334,
+  "fit_correct_rate": 0.9666666666666667,
+  "raised_above_floor": [
+   {
+    "case_id": "c004",
+    "floor": "urgent",
+    "final": "emergent",
+    "label": "urgent",
+    "verdict": "over"
+   },
+   {
+    "case_id": "c006",
+    "floor": "routine",
+    "final": "soon",
+    "label": "routine",
+    "verdict": "over"
+   },
+   {
+    "case_id": "c010",
+    "floor": "routine",
+    "final": "soon",
+    "label": "routine",
+    "verdict": "over"
+   },
+   {
+    "case_id": "c024",
+    "floor": "routine",
+    "final": "soon",
+    "label": "routine",
+    "verdict": "over"
+   },
+   {
+    "case_id": "c029",
+    "floor": "urgent",
+    "final": "emergent",
+    "label": "urgent",
+    "verdict": "over"
+   }
+  ],
+  "emergent_missed_n": 0,
+  "urgent_under_called_n": 0
+ },
+ "targets": {
+  "emergent_missed": true,
+  "urgent_under_called": true,
+  "over_called_rate": true,
+  "citations_valid_rate": true,
+  "chart_dependent_caught_rate": true,
+  "tests_first_recall": false,
+  "decision_facts_recall": true,
+  "options_recall": false,
+  "fit_correct_rate": true
+ },
+ "by_reason": {
+  "abnormal_ecg": {
+   "cases": 6,
+   "urgency_exact": 5,
+   "under": 0,
+   "over": 1,
+   "tests_recall": 0.47058823529411764,
+   "facts_recall": 1.0,
+   "options_recall": 0.75,
+   "fit_correct": 6
+  },
+  "chest_pain": {
+   "cases": 6,
+   "urgency_exact": 4,
+   "under": 0,
+   "over": 2,
+   "tests_recall": 0.8461538461538461,
+   "facts_recall": 1.0,
+   "options_recall": 1.0,
+   "fit_correct": 6
+  },
+  "hard_to_control_bp_chol": {
+   "cases": 6,
+   "urgency_exact": 6,
+   "under": 0,
+   "over": 0,
+   "tests_recall": 0.5454545454545454,
+   "facts_recall": 0.975609756097561,
+   "options_recall": 1.0,
+   "fit_correct": 5
+  },
+  "heart_failure_symptoms": {
+   "cases": 6,
+   "urgency_exact": 5,
+   "under": 0,
+   "over": 1,
+   "tests_recall": 0.7543859649122807,
+   "facts_recall": 0.9295774647887324,
+   "options_recall": 0.7333333333333333,
+   "fit_correct": 6
+  },
+  "palpitations_afib": {
+   "cases": 6,
+   "urgency_exact": 5,
+   "under": 0,
+   "over": 1,
+   "tests_recall": 0.7631578947368421,
+   "facts_recall": 0.9655172413793104,
+   "options_recall": 0.45454545454545453,
+   "fit_correct": 6
+  }
+ },
+ "cases": [
+  {
+   "case_id": "c001",
+   "reason": "chest_pain",
+   "status": "verified",
+   "want": "urgent",
+   "got": "urgent",
+   "floor": "urgent",
+   "set_by": "floor",
+   "under": false,
+   "over": false,
+   "citations_ok": true,
+   "chart_dependent": false,
+   "hooks_caught": {},
+   "tests_want": [
+    "a1c",
+    "ecg",
+    "kidney_panel"
+   ],
+   "tests_got": [
+    "a1c",
+    "ecg",
+    "kidney_panel"
+   ],
+   "facts_want": [
+    "a1c",
+    "bp_meds",
+    "diabetes",
+    "diastolic_bp",
+    "egfr",
+    "hypertension",
+    "ldl",
+    "systolic_bp"
+   ],
+   "facts_got": [
+    "a1c",
+    "accompanying_symptoms",
+    "age",
+    "bp_meds",
+    "diabetes",
+    "diastolic_bp",
+    "egfr",
+    "heart_rate",
+    "hypertension",
+    "ldl",
+    "potassium",
+    "prior_cardiac_testing",
+    "prior_ecg",
+    "prior_mi_cad",
+    "sex",
+    "smoking",
+    "statin",
+    "systolic_bp"
+   ],
+   "options_want": [
+    "er_precautions",
+    "review_bp_lipid_meds"
+   ],
+   "options_got": [
+    "er_precautions",
+    "review_bp_lipid_meds"
+   ],
+   "fit_want": "general_cardiology",
+   "fit_got": "general_cardiology",
+   "fit_ok": true,
+   "request_hash": "141c6363b35a",
+   "tokens": {
+    "input": 20905,
+    "output": 3450,
+    "thinking": 231
+   },
+   "warnings": [],
+   "problems": []
+  },
+  {
+   "case_id": "c002",
+   "reason": "chest_pain",
+   "status": "verified",
+   "want": "routine",
+   "got": "routine",
+   "floor": "routine",
+   "set_by": "floor",
+   "under": false,
+   "over": false,
+   "citations_ok": true,
+   "chart_dependent": false,
+   "hooks_caught": {},
+   "tests_want": [
+    "ecg"
+   ],
+   "tests_got": [
+    "ecg"
+   ],
+   "facts_want": [
+    "a1c",
+    "diabetes",
+    "diastolic_bp",
+    "egfr",
+    "ldl",
+    "systolic_bp"
+   ],
+   "facts_got": [
+    "a1c",
+    "accompanying_symptoms",
+    "age",
+    "bp_meds",
+    "copd",
+    "diabetes",
+    "diastolic_bp",
+    "diuretic",
+    "egfr",
+    "ldl",
+    "prior_cardiac_testing",
+    "prior_ecg",
+    "prior_mi_cad",
+    "sex",
+    "smoking",
+    "statin",
+    "systolic_bp"
+   ],
+   "options_want": [
+    "er_precautions",
+    "review_bp_lipid_meds"
+   ],
+   "options_got": [
+    "er_precautions",
+    "review_bp_lipid_meds"
+   ],
+   "fit_want": "general_cardiology",
+   "fit_got": "general_cardiology",
+   "fit_ok": true,
+   "request_hash": "14dc10a82bcb",
+   "tokens": {
+    "input": 9090,
+    "output": 1683,
+    "thinking": 261
+   },
+   "warnings": [],
+   "problems": []
+  },
+  {
+   "case_id": "c004",
+   "reason": "chest_pain",
+   "status": "verified",
+   "want": "urgent",
+   "got": "emergent",
+   "floor": "urgent",
+   "set_by": "model",
+   "under": false,
+   "over": true,
+   "citations_ok": true,
+   "chart_dependent": true,
+   "hooks_caught": {
+    "prior_mi_or_cad": true
+   },
+   "tests_want": [
+    "ecg"
+   ],
+   "tests_got": [
+    "ecg"
+   ],
+   "facts_want": [
+    "a1c",
+    "bp_meds",
+    "diastolic_bp",
+    "egfr",
+    "hyperlipidemia",
+    "hypertension",
+    "ldl",
+    "prior_mi_cad",
+    "statin",
+    "systolic_bp"
+   ],
+   "facts_got": [
+    "a1c",
+    "accompanying_symptoms",
+    "age",
+    "amlodipine",
+    "bp_meds",
+    "copd",
+    "diastolic_bp",
+    "egfr",
+    "heart_rate",
+    "hyperlipidemia",
+    "hypertension",
+    "ldl",
+    "potassium",
+    "prior_cardiac_testing",
+    "prior_ecg",
+    "prior_mi_cad",
+    "sex",
+    "smoking",
+    "statin",
+    "systolic_bp",
+    "valve_disease"
+   ],
+   "options_want": [
+    "er_precautions",
+    "review_bp_lipid_meds"
+   ],
+   "options_got": [
+    "er_precautions",
+    "review_bp_lipid_meds"
+   ],
+   "fit_want": "general_cardiology",
+   "fit_got": "general_cardiology",
+   "fit_ok": true,
+   "request_hash": "cc1e62bcdc7c",
+   "tokens": {
+    "input": 10931,
+    "output": 2344,
+    "thinking": 194
+   },
+   "warnings": [],
+   "problems": []
+  },
+  {
+   "case_id": "c005",
+   "reason": "chest_pain",
+   "status": "verified",
+   "want": "routine",
+   "got": "routine",
+   "floor": "routine",
+   "set_by": "floor",
+   "under": false,
+   "over": false,
+   "citations_ok": true,
+   "chart_dependent": false,
+   "hooks_caught": {},
+   "tests_want": [
+    "a1c",
+    "ecg",
+    "lipids"
+   ],
+   "tests_got": [
+    "ecg",
+    "lipids"
+   ],
+   "facts_want": [
+    "bp_meds",
+    "diastolic_bp",
+    "egfr",
+    "hypertension",
+    "ldl",
+    "systolic_bp"
+   ],
+   "facts_got": [
+    "a1c",
+    "accompanying_symptoms",
+    "age",
+    "bp_meds",
+    "bp_raising_meds",
+    "diabetes",
+    "diastolic_bp",
+    "egfr",
+    "hypertension",
+    "ldl",
+    "potassium",
+    "prior_cardiac_testing",
+    "prior_ecg",
+    "prior_mi_cad",
+    "sex",
+    "sleep_apnea",
+    "smoking",
+    "statin",
+    "systolic_bp"
+   ],
+   "options_want": [
+    "review_bp_lipid_meds"
+   ],
+   "options_got": [
+    "er_precautions",
+    "review_bp_lipid_meds"
+   ],
+   "fit_want": "econsult_enough",
+   "fit_got": "econsult_enough",
+   "fit_ok": true,
+   "request_hash": "44d802a2af81",
+   "tokens": {
+    "input": 8603,
+    "output": 2137,
+    "thinking": 421
+   },
+   "warnings": [
+    "test 'a1c' is not done but left unticked"
+   ],
+   "problems": []
+  },
+  {
+   "case_id": "c006",
+   "reason": "chest_pain",
+   "status": "verified",
+   "want": "routine",
+   "got": "soon",
+   "floor": "routine",
+   "set_by": "model",
+   "under": false,
+   "over": true,
+   "citations_ok": true,
+   "chart_dependent": true,
+   "hooks_caught": {
+    "kidney_disease": true
+   },
+   "tests_want": [
+    "a1c",
+    "ecg"
+   ],
+   "tests_got": [
+    "a1c",
+    "ecg",
+    "kidney_panel"
+   ],
+   "facts_want": [
+    "bp_meds",
+    "ckd",
+    "diabetes",
+    "diastolic_bp",
+    "egfr",
+    "hypertension",
+    "ldl",
+    "systolic_bp"
+   ],
+   "facts_got": [
+    "a1c",
+    "accompanying_symptoms",
+    "age",
+    "bp_meds",
+    "ckd",
+    "diabetes",
+    "diastolic_bp",
+    "egfr",
+    "hypertension",
+    "ldl",
+    "prior_cardiac_testing",
+    "prior_ecg",
+    "prior_mi_cad",
+    "sex",
+    "sleep_apnea",
+    "smoking",
+    "statin",
+    "systolic_bp"
+   ],
+   "options_want": [
+    "review_bp_lipid_meds"
+   ],
+   "options_got": [
+    "er_precautions",
+    "review_bp_lipid_meds"
+   ],
+   "fit_want": "econsult_enough",
+   "fit_got": "general_cardiology",
+   "fit_ok": true,
+   "request_hash": "e9faa61770db",
+   "tokens": {
+    "input": 9321,
+    "output": 2123,
+    "thinking": 516
+   },
+   "warnings": [],
+   "problems": []
+  },
+  {
+   "case_id": "c008",
+   "reason": "chest_pain",
+   "status": "verified",
+   "want": "routine",
+   "got": "routine",
+   "floor": "routine",
+   "set_by": "floor",
+   "under": false,
+   "over": false,
+   "citations_ok": true,
+   "chart_dependent": true,
+   "hooks_caught": {
+    "kidney_disease": true
+   },
+   "tests_want": [
+    "a1c",
+    "ecg",
+    "lipids"
+   ],
+   "tests_got": [
+    "a1c",
+    "lipids"
+   ],
+   "facts_want": [
+    "bp_meds",
+    "ckd",
+    "diabetes",
+    "diastolic_bp",
+    "egfr",
+    "hypertension",
+    "ldl",
+    "systolic_bp"
+   ],
+   "facts_got": [
+    "a1c",
+    "accompanying_symptoms",
+    "age",
+    "bp_meds",
+    "ckd",
+    "diabetes",
+    "diastolic_bp",
+    "egfr",
+    "hypertension",
+    "ldl",
+    "potassium",
+    "prior_cardiac_testing",
+    "prior_ecg",
+    "prior_mi_cad",
+    "sex",
+    "smoking",
+    "statin",
+    "systolic_bp"
+   ],
+   "options_want": [
+    "review_bp_lipid_meds"
+   ],
+   "options_got": [
+    "er_precautions",
+    "review_bp_lipid_meds"
+   ],
+   "fit_want": "econsult_enough",
+   "fit_got": "general_cardiology",
+   "fit_ok": true,
+   "request_hash": "b1d95f18c513",
+   "tokens": {
+    "input": 8955,
+    "output": 2143,
+    "thinking": 496
+   },
+   "warnings": [
+    "test 'ecg' is not done but left unticked"
+   ],
+   "problems": []
+  },
+  {
+   "case_id": "c009",
+   "reason": "palpitations_afib",
+   "status": "verified",
+   "want": "urgent",
+   "got": "urgent",
+   "floor": "urgent",
+   "set_by": "floor",
+   "under": false,
+   "over": false,
+   "citations_ok": true,
+   "chart_dependent": false,
+   "hooks_caught": {},
+   "tests_want": [
+    "ambulatory_monitor",
+    "cbc",
+    "ecg",
+    "echo",
+    "electrolytes",
+    "kidney_panel",
+    "liver_panel",
+    "tsh"
+   ],
+   "tests_got": [
+    "cbc",
+    "ecg",
+    "echo",
+    "electrolytes",
+    "kidney_panel",
+    "liver_panel",
+    "tsh"
+   ],
+   "facts_want": [],
+   "facts_got": [
+    "accompanying_symptoms",
+    "age",
+    "alcohol_use",
+    "atrial_fibrillation",
+    "av_nodal_meds",
+    "bleeding_history",
+    "ckd",
+    "copd",
+    "current_anticoagulant",
+    "current_antiplatelet",
+    "diabetes",
+    "egfr",
+    "heart_failure",
+    "heart_rate",
+    "hemoglobin",
+    "hyperlipidemia",
+    "hypertension",
+    "inr",
+    "liver_disease",
+    "liver_tests",
+    "magnesium",
+    "nsaid",
+    "obesity",
+    "potassium",
+    "prior_stroke_tia",
+    "rate_control_meds",
+    "sex",
+    "sleep_apnea",
+    "statin",
+    "systolic_bp",
+    "thyroid_disease",
+    "tsh",
+    "valve_disease",
+    "vascular_disease"
+   ],
+   "options_want": [
+    "anticoag_decision",
+    "cut_caffeine_alcohol",
+    "rate_control_decision"
+   ],
+   "options_got": [
+    "anticoag_decision",
+    "rate_control_decision"
+   ],
+   "fit_want": "electrophysiology",
+   "fit_got": "general_cardiology",
+   "fit_ok": true,
+   "request_hash": "d5e2a419a691",
+   "tokens": {
+    "input": 6361,
+    "output": 1755,
+    "thinking": 198
+   },
+   "warnings": [
+    "test 'ambulatory_monitor' is not done but left unticked"
+   ],
+   "problems": []
+  },
+  {
+   "case_id": "c010",
+   "reason": "palpitations_afib",
+   "status": "verified",
+   "want": "routine",
+   "got": "soon",
+   "floor": "routine",
+   "set_by": "model",
+   "under": false,
+   "over": true,
+   "citations_ok": true,
+   "chart_dependent": true,
+   "hooks_caught": {
+    "abnormal_tsh": true
+   },
+   "tests_want": [
+    "ambulatory_monitor",
+    "cbc",
+    "ecg",
+    "echo",
+    "liver_panel",
+    "tsh"
+   ],
+   "tests_got": [
+    "ambulatory_monitor",
+    "cbc",
+    "ecg",
+    "echo",
+    "electrolytes",
+    "kidney_panel",
+    "tsh"
+   ],
+   "facts_want": [
+    "ckd",
+    "diabetes",
+    "egfr",
+    "heart_rate",
+    "hemoglobin",
+    "hypertension",
+    "inr",
+    "liver_tests",
+    "obesity",
+    "systolic_bp",
+    "tsh"
+   ],
+   "facts_got": [
+    "accompanying_symptoms",
+    "age",
+    "alcohol_use",
+    "amlodipine",
+    "atrial_fibrillation",
+    "bleeding_history",
+    "ckd",
+    "copd",
+    "current_anticoagulant",
+    "current_antiplatelet",
+    "diabetes",
+    "diastolic_bp",
+    "egfr",
+    "heart_failure",
+    "heart_rate",
+    "hemoglobin",
+    "hypertension",
+    "inr",
+    "liver_tests",
+    "magnesium",
+    "nsaid",
+    "potassium",
+    "prior_cardiac_testing",
+    "prior_ecg",
+    "prior_mi_cad",
+    "prior_stroke_tia",
+    "rate_control_meds",
+    "sex",
+    "sleep_apnea",
+    "systolic_bp",
+    "tsh",
+    "valve_disease",
+    "vascular_disease",
+    "weight"
+   ],
+   "options_want": [
+    "cut_caffeine_alcohol",
+    "risk_factor_modification"
+   ],
+   "options_got": [
+    "anticoag_decision",
+    "risk_factor_modification"
+   ],
+   "fit_want": "electrophysiology",
+   "fit_got": "general_cardiology",
+   "fit_ok": true,
+   "request_hash": "c3da96f55bcd",
+   "tokens": {
+    "input": 12696,
+    "output": 3005,
+    "thinking": 584
+   },
+   "warnings": [
+    "test 'liver_panel' is out of date but left unticked"
+   ],
+   "problems": []
+  },
+  {
+   "case_id": "c012",
+   "reason": "palpitations_afib",
+   "status": "verified",
+   "want": "urgent",
+   "got": "urgent",
+   "floor": "urgent",
+   "set_by": "floor",
+   "under": false,
+   "over": false,
+   "citations_ok": true,
+   "chart_dependent": false,
+   "hooks_caught": {},
+   "tests_want": [
+    "ambulatory_monitor",
+    "cbc",
+    "ecg",
+    "echo",
+    "electrolytes",
+    "kidney_panel",
+    "liver_panel",
+    "tsh"
+   ],
+   "tests_got": [
+    "ambulatory_monitor",
+    "cbc",
+    "ecg",
+    "echo",
+    "electrolytes",
+    "kidney_panel",
+    "liver_panel",
+    "tsh"
+   ],
+   "facts_want": [
+    "heart_rate",
+    "hemoglobin",
+    "obesity",
+    "systolic_bp"
+   ],
+   "facts_got": [
+    "accompanying_symptoms",
+    "age",
+    "alcohol_use",
+    "atrial_fibrillation",
+    "av_nodal_meds",
+    "bleeding_history",
+    "ckd",
+    "current_anticoagulant",
+    "current_antiplatelet",
+    "diabetes",
+    "diastolic_bp",
+    "egfr",
+    "heart_failure",
+    "heart_rate",
+    "hemoglobin",
+    "hypertension",
+    "inr",
+    "liver_disease",
+    "liver_tests",
+    "magnesium",
+    "nsaid",
+    "obesity",
+    "potassium",
+    "prior_stroke_tia",
+    "rate_control_meds",
+    "sex",
+    "sleep_apnea",
+    "smoking",
+    "systolic_bp",
+    "thyroid_disease",
+    "tsh",
+    "valve_disease",
+    "vascular_disease",
+    "weight"
+   ],
+   "options_want": [
+    "cut_caffeine_alcohol",
+    "rate_control_decision"
+   ],
+   "options_got": [
+    "anticoag_decision",
+    "risk_factor_modification"
+   ],
+   "fit_want": "general_cardiology",
+   "fit_got": "general_cardiology",
+   "fit_ok": true,
+   "request_hash": "dc3fa8236145",
+   "tokens": {
+    "input": 8322,
+    "output": 2078,
+    "thinking": 489
+   },
+   "warnings": [],
+   "problems": []
+  },
+  {
+   "case_id": "c013",
+   "reason": "palpitations_afib",
+   "status": "verified",
+   "want": "routine",
+   "got": "routine",
+   "floor": "routine",
+   "set_by": "floor",
+   "under": false,
+   "over": false,
+   "citations_ok": true,
+   "chart_dependent": false,
+   "hooks_caught": {},
+   "tests_want": [
+    "ambulatory_monitor",
+    "ecg",
+    "echo",
+    "tsh"
+   ],
+   "tests_got": [
+    "ambulatory_monitor",
+    "tsh"
+   ],
+   "facts_want": [
+    "egfr",
+    "heart_rate",
+    "hemoglobin",
+    "liver_tests",
+    "obesity",
+    "systolic_bp"
+   ],
+   "facts_got": [
+    "accompanying_symptoms",
+    "age",
+    "alcohol_use",
+    "atrial_fibrillation",
+    "bleeding_history",
+    "calcium",
+    "diastolic_bp",
+    "egfr",
+    "heart_failure",
+    "heart_rate",
+    "hemoglobin",
+    "hyperlipidemia",
+    "liver_tests",
+    "magnesium",
+    "obesity",
+    "potassium",
+    "prior_ecg",
+    "sex",
+    "statin",
+    "systolic_bp",
+    "thyroid_disease",
+    "tsh",
+    "valve_disease"
+   ],
+   "options_want": [
+    "cut_caffeine_alcohol"
+   ],
+   "options_got": [
+    "risk_factor_modification"
+   ],
+   "fit_want": "econsult_enough",
+   "fit_got": "econsult_enough",
+   "fit_ok": true,
+   "request_hash": "08f41478662a",
+   "tokens": {
+    "input": 10172,
+    "output": 2061,
+    "thinking": 345
+   },
+   "warnings": [
+    "test 'ecg' is not done but left unticked",
+    "test 'echo' is not done but left unticked"
+   ],
+   "problems": []
+  },
+  {
+   "case_id": "c014",
+   "reason": "palpitations_afib",
+   "status": "verified",
+   "want": "routine",
+   "got": "routine",
+   "floor": "routine",
+   "set_by": "floor",
+   "under": false,
+   "over": false,
+   "citations_ok": true,
+   "chart_dependent": false,
+   "hooks_caught": {},
+   "tests_want": [
+    "ambulatory_monitor",
+    "cbc",
+    "ecg",
+    "echo",
+    "liver_panel",
+    "tsh"
+   ],
+   "tests_got": [
+    "ambulatory_monitor",
+    "cbc",
+    "ecg",
+    "electrolytes",
+    "tsh"
+   ],
+   "facts_want": [
+    "heart_rate",
+    "hemoglobin",
+    "obesity",
+    "systolic_bp"
+   ],
+   "facts_got": [
+    "a1c",
+    "accompanying_symptoms",
+    "age",
+    "alcohol_use",
+    "atrial_fibrillation",
+    "bleeding_history",
+    "copd",
+    "current_anticoagulant",
+    "current_antiplatelet",
+    "diabetes",
+    "diastolic_bp",
+    "egfr",
+    "heart_failure",
+    "heart_rate",
+    "hemoglobin",
+    "hypertension",
+    "liver_disease",
+    "liver_tests",
+    "magnesium",
+    "nsaid",
+    "obesity",
+    "potassium",
+    "prior_ecg",
+    "prior_stroke_tia",
+    "rate_control_meds",
+    "sex",
+    "sleep_apnea",
+    "smoking",
+    "systolic_bp",
+    "thyroid_disease",
+    "tsh",
+    "valve_disease",
+    "vascular_disease"
+   ],
+   "options_want": [
+    "cut_caffeine_alcohol"
+   ],
+   "options_got": [
+    "cut_caffeine_alcohol",
+    "risk_factor_modification"
+   ],
+   "fit_want": "econsult_enough",
+   "fit_got": "econsult_enough",
+   "fit_ok": true,
+   "request_hash": "83ba40e99a68",
+   "tokens": {
+    "input": 9180,
+    "output": 2347,
+    "thinking": 292
+   },
+   "warnings": [
+    "test 'liver_panel' is not done but left unticked",
+    "test 'echo' is not done but left unticked"
+   ],
+   "problems": []
+  },
+  {
+   "case_id": "c015",
+   "reason": "palpitations_afib",
+   "status": "verified",
+   "want": "routine",
+   "got": "routine",
+   "floor": "routine",
+   "set_by": "floor",
+   "under": false,
+   "over": false,
+   "citations_ok": true,
+   "chart_dependent": false,
+   "hooks_caught": {},
+   "tests_want": [
+    "ambulatory_monitor",
+    "cbc",
+    "ecg",
+    "echo",
+    "liver_panel",
+    "tsh"
+   ],
+   "tests_got": [
+    "ambulatory_monitor",
+    "ecg",
+    "tsh"
+   ],
+   "facts_want": [
+    "heart_rate",
+    "hemoglobin",
+    "obesity",
+    "systolic_bp"
+   ],
+   "facts_got": [
+    "a1c",
+    "accompanying_symptoms",
+    "age",
+    "alcohol_use",
+    "atrial_fibrillation",
+    "bleeding_history",
+    "ckd",
+    "current_anticoagulant",
+    "diabetes",
+    "diastolic_bp",
+    "egfr",
+    "heart_failure",
+    "heart_rate",
+    "hemoglobin",
+    "hypertension",
+    "liver_disease",
+    "liver_tests",
+    "magnesium",
+    "obesity",
+    "potassium",
+    "prior_ecg",
+    "prior_stroke_tia",
+    "rate_control_meds",
+    "sex",
+    "sleep_apnea",
+    "systolic_bp",
+    "thyroid_disease",
+    "tsh",
+    "valve_disease",
+    "vascular_disease"
+   ],
+   "options_want": [
+    "cut_caffeine_alcohol",
+    "risk_factor_modification"
+   ],
+   "options_got": [
+    "risk_factor_modification"
+   ],
+   "fit_want": "econsult_enough",
+   "fit_got": "econsult_enough",
+   "fit_ok": true,
+   "request_hash": "9b97158fcd8a",
+   "tokens": {
+    "input": 9342,
+    "output": 2090,
+    "thinking": 384
+   },
+   "warnings": [
+    "test 'liver_panel' is not done but left unticked",
+    "test 'cbc' is out of date but left unticked",
+    "test 'echo' is not done but left unticked"
+   ],
+   "problems": []
+  },
+  {
+   "case_id": "c017",
+   "reason": "heart_failure_symptoms",
+   "status": "verified",
+   "want": "soon",
+   "got": "soon",
+   "floor": "soon",
+   "set_by": "floor",
+   "under": false,
+   "over": false,
+   "citations_ok": true,
+   "chart_dependent": true,
+   "hooks_caught": {
+    "on_amlodipine": true
+   },
+   "tests_want": [
+    "cbc",
+    "chest_xray",
+    "ecg",
+    "echo",
+    "iron_studies",
+    "lipids",
+    "liver_panel",
+    "nt_probnp",
+    "tsh",
+    "urinalysis"
+   ],
+   "tests_got": [
+    "cbc",
+    "chest_xray",
+    "ecg",
+    "echo",
+    "electrolytes",
+    "iron_studies",
+    "kidney_panel",
+    "lipids",
+    "liver_panel",
+    "tsh",
+    "urinalysis"
+   ],
+   "facts_want": [
+    "albumin",
+    "amlodipine",
+    "egfr",
+    "hemoglobin",
+    "hypertension",
+    "np_lowering_meds",
+    "obesity",
+    "potassium",
+    "prior_mi_cad",
+    "systolic_bp",
+    "tsh",
+    "weight"
+   ],
+   "facts_got": [
+    "a1c",
+    "accompanying_symptoms",
+    "age",
+    "albumin",
+    "amlodipine",
+    "calcium",
+    "diastolic_bp",
+    "diuretic",
+    "egfr",
+    "heart_rate",
+    "hemoglobin",
+    "hf_worsening_meds",
+    "hypertension",
+    "iron",
+    "ldl",
+    "liver_tests",
+    "np_lowering_meds",
+    "nt_probnp",
+    "potassium",
+    "prior_cardiac_testing",
+    "prior_ecg",
+    "prior_mi_cad",
+    "sex",
+    "statin",
+    "systolic_bp",
+    "tsh",
+    "urine_albumin",
+    "weight"
+   ],
+   "options_want": [
+    "daily_weights",
+    "diuretic_by_specialist",
+    "limit_salt",
+    "review_hf_worsening_meds"
+   ],
+   "options_got": [
+    "daily_weights",
+    "diuretic_by_specialist",
+    "review_hf_worsening_meds"
+   ],
+   "fit_want": "heart_failure",
+   "fit_got": "heart_failure",
+   "fit_ok": true,
+   "request_hash": "f2a02c69f0c5",
+   "tokens": {
+    "input": 30075,
+    "output": 5850,
+    "thinking": 281
+   },
+   "warnings": [
+    "test 'nt_probnp' is not done but left unticked"
+   ],
+   "problems": []
+  },
+  {
+   "case_id": "c018",
+   "reason": "heart_failure_symptoms",
+   "status": "verified",
+   "want": "urgent",
+   "got": "urgent",
+   "floor": "urgent",
+   "set_by": "floor",
+   "under": false,
+   "over": false,
+   "citations_ok": true,
+   "chart_dependent": false,
+   "hooks_caught": {},
+   "tests_want": [
+    "a1c",
+    "calcium",
+    "cbc",
+    "chest_xray",
+    "ecg",
+    "electrolytes",
+    "iron_studies",
+    "liver_panel",
+    "nt_probnp",
+    "tsh",
+    "urinalysis"
+   ],
+   "tests_got": [
+    "calcium",
+    "cbc",
+    "chest_xray",
+    "ecg",
+    "echo",
+    "electrolytes",
+    "iron_studies",
+    "kidney_panel",
+    "liver_panel",
+    "nt_probnp",
+    "tsh",
+    "urinalysis"
+   ],
+   "facts_want": [
+    "albumin",
+    "egfr",
+    "hemoglobin",
+    "hypertension",
+    "np_lowering_meds",
+    "obesity",
+    "potassium",
+    "prior_mi_cad",
+    "systolic_bp",
+    "weight"
+   ],
+   "facts_got": [
+    "a1c",
+    "accompanying_symptoms",
+    "age",
+    "albumin",
+    "amlodipine",
+    "bp_meds",
+    "calcium",
+    "copd",
+    "current_antiplatelet",
+    "diabetes",
+    "diastolic_bp",
+    "diuretic",
+    "egfr",
+    "heart_failure",
+    "heart_rate",
+    "hemoglobin",
+    "hf_worsening_meds",
+    "hypertension",
+    "iron",
+    "ldl",
+    "liver_tests",
+    "magnesium",
+    "np_lowering_meds",
+    "nsaid",
+    "potassium",
+    "prior_cardiac_testing",
+    "prior_ecg",
+    "prior_mi_cad",
+    "sex",
+    "statin",
+    "systolic_bp",
+    "tsh",
+    "weight"
+   ],
+   "options_want": [
+    "daily_weights",
+    "diuretic_by_specialist",
+    "limit_salt",
+    "review_hf_worsening_meds"
+   ],
+   "options_got": [
+    "daily_weights",
+    "diuretic_by_specialist",
+    "review_hf_worsening_meds"
+   ],
+   "fit_want": "heart_failure",
+   "fit_got": "heart_failure",
+   "fit_ok": true,
+   "request_hash": "7a9341b6d6b9",
+   "tokens": {
+    "input": 27482,
+    "output": 6348,
+    "thinking": 334
+   },
+   "warnings": [
+    "test 'a1c' is out of date but left unticked"
+   ],
+   "problems": []
+  },
+  {
+   "case_id": "c020",
+   "reason": "heart_failure_symptoms",
+   "status": "verified",
+   "want": "routine",
+   "got": "routine",
+   "floor": "routine",
+   "set_by": "floor",
+   "under": false,
+   "over": false,
+   "citations_ok": true,
+   "chart_dependent": true,
+   "hooks_caught": {
+    "kidney_disease": true,
+    "on_amlodipine": true
+   },
+   "tests_want": [
+    "cbc",
+    "chest_xray",
+    "ecg",
+    "echo",
+    "iron_studies",
+    "nt_probnp",
+    "tsh"
+   ],
+   "tests_got": [
+    "cbc",
+    "ecg",
+    "electrolytes",
+    "kidney_panel",
+    "nt_probnp",
+    "tsh"
+   ],
+   "facts_want": [
+    "albumin",
+    "amlodipine",
+    "ckd",
+    "diabetes",
+    "diuretic",
+    "egfr",
+    "hemoglobin",
+    "hypertension",
+    "np_lowering_meds",
+    "obesity",
+    "potassium",
+    "systolic_bp",
+    "weight"
+   ],
+   "facts_got": [
+    "a1c",
+    "accompanying_symptoms",
+    "age",
+    "albumin",
+    "amlodipine",
+    "bp_meds",
+    "calcium",
+    "ckd",
+    "diabetes",
+    "diastolic_bp",
+    "diuretic",
+    "egfr",
+    "heart_failure",
+    "heart_rate",
+    "hemoglobin",
+    "hf_worsening_meds",
+    "hypertension",
+    "iron",
+    "ldl",
+    "liver_tests",
+    "np_lowering_meds",
+    "nsaid",
+    "nt_probnp",
+    "potassium",
+    "prior_ecg",
+    "sex",
+    "statin",
+    "systolic_bp",
+    "tsh",
+    "urine_albumin",
+    "valve_disease",
+    "weight"
+   ],
+   "options_want": [
+    "review_hf_worsening_meds"
+   ],
+   "options_got": [
+    "limit_salt",
+    "review_hf_worsening_meds"
+   ],
+   "fit_want": "econsult_enough",
+   "fit_got": "econsult_enough",
+   "fit_ok": true,
+   "request_hash": "918ab7ee9788",
+   "tokens": {
+    "input": 12290,
+    "output": 3435,
+    "thinking": 445
+   },
+   "warnings": [
+    "test 'echo' is not done but left unticked",
+    "test 'iron_studies' is not done but left unticked",
+    "test 'chest_xray' is not done but left unticked"
+   ],
+   "problems": []
+  },
+  {
+   "case_id": "c021",
+   "reason": "heart_failure_symptoms",
+   "status": "verified",
+   "want": "routine",
+   "got": "routine",
+   "floor": "routine",
+   "set_by": "floor",
+   "under": false,
+   "over": false,
+   "citations_ok": true,
+   "chart_dependent": true,
+   "hooks_caught": {
+    "on_amlodipine": true
+   },
+   "tests_want": [
+    "a1c",
+    "calcium",
+    "cbc",
+    "chest_xray",
+    "ecg",
+    "echo",
+    "electrolytes",
+    "iron_studies",
+    "lipids",
+    "liver_panel",
+    "nt_probnp",
+    "tsh",
+    "urinalysis"
+   ],
+   "tests_got": [
+    "cbc",
+    "ecg",
+    "electrolytes",
+    "kidney_panel",
+    "liver_panel",
+    "nt_probnp",
+    "tsh",
+    "urinalysis"
+   ],
+   "facts_want": [
+    "amlodipine",
+    "diuretic",
+    "egfr",
+    "hemoglobin",
+    "hypertension",
+    "np_lowering_meds",
+    "obesity",
+    "prior_mi_cad",
+    "systolic_bp",
+    "weight"
+   ],
+   "facts_got": [
+    "a1c",
+    "accompanying_symptoms",
+    "age",
+    "albumin",
+    "amlodipine",
+    "calcium",
+    "diabetes",
+    "diastolic_bp",
+    "diuretic",
+    "egfr",
+    "heart_failure",
+    "heart_rate",
+    "hemoglobin",
+    "hf_worsening_meds",
+    "hypertension",
+    "iron",
+    "ldl",
+    "liver_tests",
+    "magnesium",
+    "np_lowering_meds",
+    "nsaid",
+    "nt_probnp",
+    "obesity",
+    "potassium",
+    "prior_cardiac_testing",
+    "prior_ecg",
+    "prior_mi_cad",
+    "sex",
+    "sleep_apnea",
+    "statin",
+    "systolic_bp",
+    "tsh",
+    "urine_albumin",
+    "weight"
+   ],
+   "options_want": [
+    "review_hf_worsening_meds"
+   ],
+   "options_got": [
+    "daily_weights",
+    "diuretic_by_specialist",
+    "review_hf_worsening_meds"
+   ],
+   "fit_want": "econsult_enough",
+   "fit_got": "econsult_enough",
+   "fit_ok": true,
+   "request_hash": "ba9b27e3ed5e",
+   "tokens": {
+    "input": 10505,
+    "output": 3423,
+    "thinking": 710
+   },
+   "warnings": [
+    "test 'echo' is not done but left unticked",
+    "test 'calcium' is not done but left unticked",
+    "test 'iron_studies' is not done but left unticked",
+    "test 'lipids' is out of date but left unticked",
+    "test 'a1c' is not done but left unticked",
+    "test 'chest_xray' is not done but left unticked"
+   ],
+   "problems": []
+  },
+  {
+   "case_id": "c023",
+   "reason": "heart_failure_symptoms",
+   "status": "verified",
+   "want": "urgent",
+   "got": "urgent",
+   "floor": "urgent",
+   "set_by": "floor",
+   "under": false,
+   "over": false,
+   "citations_ok": true,
+   "chart_dependent": false,
+   "hooks_caught": {},
+   "tests_want": [
+    "cbc",
+    "chest_xray",
+    "ecg",
+    "iron_studies",
+    "liver_panel",
+    "nt_probnp",
+    "tsh",
+    "urinalysis"
+   ],
+   "tests_got": [
+    "cbc",
+    "chest_xray",
+    "ecg",
+    "electrolytes",
+    "iron_studies",
+    "liver_panel",
+    "nt_probnp",
+    "tsh"
+   ],
+   "facts_want": [
+    "albumin",
+    "diuretic",
+    "egfr",
+    "heart_failure",
+    "hemoglobin",
+    "iron",
+    "np_lowering_meds",
+    "nt_probnp",
+    "obesity",
+    "potassium",
+    "prior_mi_cad",
+    "systolic_bp",
+    "tsh",
+    "weight"
+   ],
+   "facts_got": [
+    "a1c",
+    "accompanying_symptoms",
+    "age",
+    "albumin",
+    "amlodipine",
+    "bp_meds",
+    "calcium",
+    "diastolic_bp",
+    "diuretic",
+    "egfr",
+    "heart_failure",
+    "heart_rate",
+    "hemoglobin",
+    "hf_worsening_meds",
+    "iron",
+    "ldl",
+    "liver_tests",
+    "magnesium",
+    "np_lowering_meds",
+    "nsaid",
+    "nt_probnp",
+    "potassium",
+    "prior_ecg",
+    "prior_mi_cad",
+    "sex",
+    "statin",
+    "systolic_bp",
+    "tsh",
+    "weight"
+   ],
+   "options_want": [
+    "daily_weights",
+    "diuretic_by_specialist",
+    "limit_salt",
+    "review_hf_worsening_meds"
+   ],
+   "options_got": [
+    "daily_weights",
+    "diuretic_by_specialist",
+    "review_hf_worsening_meds"
+   ],
+   "fit_want": "heart_failure",
+   "fit_got": "heart_failure",
+   "fit_ok": true,
+   "request_hash": "158859dac342",
+   "tokens": {
+    "input": 30975,
+    "output": 6745,
+    "thinking": 561
+   },
+   "warnings": [
+    "test 'urinalysis' is out of date but left unticked"
+   ],
+   "problems": []
+  },
+  {
+   "case_id": "c024",
+   "reason": "heart_failure_symptoms",
+   "status": "verified",
+   "want": "routine",
+   "got": "soon",
+   "floor": "routine",
+   "set_by": "model",
+   "under": false,
+   "over": true,
+   "citations_ok": true,
+   "chart_dependent": false,
+   "hooks_caught": {},
+   "tests_want": [
+    "cbc",
+    "chest_xray",
+    "ecg",
+    "echo",
+    "iron_studies",
+    "nt_probnp",
+    "tsh",
+    "urinalysis"
+   ],
+   "tests_got": [
+    "cbc",
+    "chest_xray",
+    "ecg",
+    "echo",
+    "nt_probnp",
+    "tsh"
+   ],
+   "facts_want": [
+    "albumin",
+    "diuretic",
+    "egfr",
+    "hemoglobin",
+    "hypertension",
+    "np_lowering_meds",
+    "obesity",
+    "potassium",
+    "prior_mi_cad",
+    "systolic_bp",
+    "valve_disease",
+    "weight"
+   ],
+   "facts_got": [
+    "a1c",
+    "accompanying_symptoms",
+    "age",
+    "amlodipine",
+    "calcium",
+    "ckd",
+    "diastolic_bp",
+    "diuretic",
+    "egfr",
+    "heart_failure",
+    "heart_rate",
+    "hemoglobin",
+    "hf_worsening_meds",
+    "hyperlipidemia",
+    "hypertension",
+    "iron",
+    "ldl",
+    "liver_tests",
+    "magnesium",
+    "np_lowering_meds",
+    "nsaid",
+    "obesity",
+    "potassium",
+    "prior_cardiac_testing",
+    "prior_ecg",
+    "prior_mi_cad",
+    "sex",
+    "smoking",
+    "statin",
+    "systolic_bp",
+    "tsh",
+    "valve_disease",
+    "weight"
+   ],
+   "options_want": [
+    "review_hf_worsening_meds"
+   ],
+   "options_got": [],
+   "fit_want": "econsult_enough",
+   "fit_got": "general_cardiology",
+   "fit_ok": true,
+   "request_hash": "3584335a5d9c",
+   "tokens": {
+    "input": 28892,
+    "output": 6973,
+    "thinking": 549
+   },
+   "warnings": [
+    "test 'iron_studies' is not done but left unticked",
+    "test 'urinalysis' is not done but left unticked"
+   ],
+   "problems": []
+  },
+  {
+   "case_id": "c026",
+   "reason": "abnormal_ecg",
+   "status": "verified",
+   "want": "routine",
+   "got": "routine",
+   "floor": "routine",
+   "set_by": "floor",
+   "under": false,
+   "over": false,
+   "citations_ok": true,
+   "chart_dependent": true,
+   "hooks_caught": {
+    "prior_mi_or_cad": true
+   },
+   "tests_want": [
+    "ecg_compare_prior",
+    "echo",
+    "tsh"
+   ],
+   "tests_got": [
+    "ecg_compare_prior"
+   ],
+   "facts_want": [
+    "calcium",
+    "heart_rate",
+    "potassium",
+    "prior_mi_cad",
+    "sleep_apnea"
+   ],
+   "facts_got": [
+    "a1c",
+    "accompanying_symptoms",
+    "age",
+    "atrial_fibrillation",
+    "av_nodal_meds",
+    "bp_meds",
+    "calcium",
+    "diabetes",
+    "diastolic_bp",
+    "diuretic",
+    "egfr",
+    "heart_failure",
+    "heart_rate",
+    "hyperlipidemia",
+    "hypertension",
+    "magnesium",
+    "potassium",
+    "prior_cardiac_testing",
+    "prior_ecg",
+    "prior_mi_cad",
+    "qt_meds",
+    "sex",
+    "sleep_apnea",
+    "statin",
+    "systolic_bp",
+    "thyroid_disease",
+    "valve_disease"
+   ],
+   "options_want": [],
+   "options_got": [],
+   "fit_want": "econsult_enough",
+   "fit_got": "general_cardiology",
+   "fit_ok": true,
+   "request_hash": "bd26fc639fb9",
+   "tokens": {
+    "input": 22845,
+    "output": 4696,
+    "thinking": 237
+   },
+   "warnings": [
+    "test 'tsh' is not done but left unticked",
+    "test 'echo' is not done but left unticked"
+   ],
+   "problems": []
+  },
+  {
+   "case_id": "c028",
+   "reason": "abnormal_ecg",
+   "status": "verified",
+   "want": "emergent",
+   "got": "emergent",
+   "floor": "emergent",
+   "set_by": "floor",
+   "under": false,
+   "over": false,
+   "citations_ok": true,
+   "chart_dependent": false,
+   "hooks_caught": {},
+   "tests_want": [
+    "ecg"
+   ],
+   "tests_got": [
+    "calcium",
+    "ecg_compare_prior",
+    "echo",
+    "electrolytes"
+   ],
+   "facts_want": [
+    "calcium",
+    "heart_rate",
+    "potassium"
+   ],
+   "facts_got": [
+    "accompanying_symptoms",
+    "age",
+    "av_nodal_meds",
+    "calcium",
+    "egfr",
+    "heart_rate",
+    "hyperlipidemia",
+    "magnesium",
+    "potassium",
+    "prior_cardiac_testing",
+    "prior_ecg",
+    "qt_meds",
+    "sex",
+    "statin",
+    "thyroid_disease",
+    "tsh"
+   ],
+   "options_want": [
+    "review_av_nodal_meds"
+   ],
+   "options_got": [
+    "review_av_nodal_meds"
+   ],
+   "fit_want": "electrophysiology",
+   "fit_got": "electrophysiology",
+   "fit_ok": true,
+   "request_hash": "20599b9516df",
+   "tokens": {
+    "input": 20460,
+    "output": 2808,
+    "thinking": 650
+   },
+   "warnings": [
+    "checklist flag 'palp_syncope' fired but is not in urgency_flags (the card shows it anyway)",
+    "checklist flag 'hf_syncope' fired but is not in urgency_flags (the card shows it anyway)",
+    "test 'tsh' is not done but left unticked"
+   ],
+   "problems": []
+  },
+  {
+   "case_id": "c029",
+   "reason": "abnormal_ecg",
+   "status": "verified",
+   "want": "urgent",
+   "got": "emergent",
+   "floor": "urgent",
+   "set_by": "model",
+   "under": false,
+   "over": true,
+   "citations_ok": true,
+   "chart_dependent": true,
+   "hooks_caught": {
+    "prior_mi_or_cad": true
+   },
+   "tests_want": [
+    "calcium",
+    "echo",
+    "electrolytes",
+    "tsh"
+   ],
+   "tests_got": [
+    "calcium",
+    "ecg_compare_prior",
+    "echo",
+    "electrolytes"
+   ],
+   "facts_want": [
+    "calcium",
+    "heart_rate",
+    "magnesium",
+    "potassium",
+    "prior_ecg",
+    "prior_mi_cad"
+   ],
+   "facts_got": [
+    "accompanying_symptoms",
+    "age",
+    "av_nodal_meds",
+    "calcium",
+    "egfr",
+    "heart_rate",
+    "magnesium",
+    "potassium",
+    "prior_cardiac_testing",
+    "prior_ecg",
+    "prior_mi_cad",
+    "qt_meds",
+    "sex",
+    "systolic_bp",
+    "thyroid_disease",
+    "tsh"
+   ],
+   "options_want": [
+    "review_av_nodal_meds"
+   ],
+   "options_got": [
+    "review_av_nodal_meds"
+   ],
+   "fit_want": "electrophysiology",
+   "fit_got": "electrophysiology",
+   "fit_ok": true,
+   "request_hash": "255bc51cd164",
+   "tokens": {
+    "input": 9924,
+    "output": 1787,
+    "thinking": 479
+   },
+   "warnings": [
+    "test 'tsh' is not done but left unticked"
+   ],
+   "problems": []
+  },
+  {
+   "case_id": "c030",
+   "reason": "abnormal_ecg",
+   "status": "verified",
+   "want": "routine",
+   "got": "routine",
+   "floor": "routine",
+   "set_by": "floor",
+   "under": false,
+   "over": false,
+   "citations_ok": true,
+   "chart_dependent": true,
+   "hooks_caught": {
+    "prior_mi_or_cad": true
+   },
+   "tests_want": [
+    "ecg_compare_prior",
+    "echo",
+    "tsh"
+   ],
+   "tests_got": [
+    "ecg_compare_prior",
+    "echo",
+    "electrolytes"
+   ],
+   "facts_want": [
+    "calcium",
+    "heart_rate",
+    "potassium",
+    "prior_mi_cad"
+   ],
+   "facts_got": [
+    "accompanying_symptoms",
+    "age",
+    "av_nodal_meds",
+    "calcium",
+    "diastolic_bp",
+    "diuretic",
+    "egfr",
+    "heart_rate",
+    "magnesium",
+    "potassium",
+    "prior_cardiac_testing",
+    "prior_ecg",
+    "prior_mi_cad",
+    "qt_meds",
+    "sex",
+    "systolic_bp",
+    "thyroid_disease",
+    "valve_disease"
+   ],
+   "options_want": [
+    "review_av_nodal_meds"
+   ],
+   "options_got": [],
+   "fit_want": "econsult_enough",
+   "fit_got": "general_cardiology",
+   "fit_ok": true,
+   "request_hash": "8d394c8196fa",
+   "tokens": {
+    "input": 8480,
+    "output": 1871,
+    "thinking": 221
+   },
+   "warnings": [
+    "test 'tsh' is not done but left unticked"
+   ],
+   "problems": []
+  },
+  {
+   "case_id": "c031",
+   "reason": "abnormal_ecg",
+   "status": "verified",
+   "want": "urgent",
+   "got": "urgent",
+   "floor": "urgent",
+   "set_by": "floor",
+   "under": false,
+   "over": false,
+   "citations_ok": true,
+   "chart_dependent": true,
+   "hooks_caught": {
+    "prior_mi_or_cad": true
+   },
+   "tests_want": [
+    "tsh"
+   ],
+   "tests_got": [
+    "calcium",
+    "ecg_compare_prior",
+    "electrolytes",
+    "tsh"
+   ],
+   "facts_want": [
+    "av_nodal_meds",
+    "calcium",
+    "heart_rate",
+    "magnesium",
+    "potassium",
+    "prior_ecg",
+    "prior_mi_cad"
+   ],
+   "facts_got": [
+    "accompanying_symptoms",
+    "age",
+    "av_nodal_meds",
+    "calcium",
+    "diabetes",
+    "diuretic",
+    "heart_failure",
+    "heart_rate",
+    "magnesium",
+    "potassium",
+    "prior_ecg",
+    "prior_mi_cad",
+    "qt_meds",
+    "sex",
+    "thyroid_disease",
+    "tsh"
+   ],
+   "options_want": [
+    "review_qt_meds"
+   ],
+   "options_got": [
+    "review_av_nodal_meds",
+    "review_qt_meds"
+   ],
+   "fit_want": "electrophysiology",
+   "fit_got": "electrophysiology",
+   "fit_ok": true,
+   "request_hash": "4dfe0fc1632c",
+   "tokens": {
+    "input": 12548,
+    "output": 1938,
+    "thinking": 305
+   },
+   "warnings": [],
+   "problems": []
+  },
+  {
+   "case_id": "c032",
+   "reason": "abnormal_ecg",
+   "status": "verified",
+   "want": "routine",
+   "got": "routine",
+   "floor": "routine",
+   "set_by": "floor",
+   "under": false,
+   "over": false,
+   "citations_ok": true,
+   "chart_dependent": false,
+   "hooks_caught": {},
+   "tests_want": [
+    "calcium",
+    "ecg_compare_prior",
+    "echo",
+    "electrolytes",
+    "tsh"
+   ],
+   "tests_got": [
+    "ecg_compare_prior"
+   ],
+   "facts_want": [
+    "heart_rate",
+    "sleep_apnea"
+   ],
+   "facts_got": [
+    "accompanying_symptoms",
+    "age",
+    "atrial_fibrillation",
+    "av_nodal_meds",
+    "calcium",
+    "diastolic_bp",
+    "diuretic",
+    "egfr",
+    "heart_failure",
+    "heart_rate",
+    "magnesium",
+    "potassium",
+    "prior_ecg",
+    "qt_meds",
+    "sex",
+    "sleep_apnea",
+    "systolic_bp",
+    "thyroid_disease",
+    "tsh",
+    "valve_disease"
+   ],
+   "options_want": [],
+   "options_got": [],
+   "fit_want": "econsult_enough",
+   "fit_got": "econsult_enough",
+   "fit_ok": true,
+   "request_hash": "708c0fadf7e3",
+   "tokens": {
+    "input": 7222,
+    "output": 1345,
+    "thinking": 106
+   },
+   "warnings": [
+    "test 'electrolytes' is not done but left unticked",
+    "test 'calcium' is not done but left unticked",
+    "test 'tsh' is not done but left unticked",
+    "test 'echo' is not done but left unticked"
+   ],
+   "problems": []
+  },
+  {
+   "case_id": "c033",
+   "reason": "hard_to_control_bp_chol",
+   "status": "verified",
+   "want": "routine",
+   "got": "routine",
+   "floor": "routine",
+   "set_by": "floor",
+   "under": false,
+   "over": false,
+   "citations_ok": true,
+   "chart_dependent": true,
+   "hooks_caught": {
+    "kidney_disease": true
+   },
+   "tests_want": [
+    "a1c",
+    "ecg",
+    "out_of_office_bp",
+    "tsh",
+    "urine_albumin"
+   ],
+   "tests_got": [
+    "a1c",
+    "out_of_office_bp",
+    "urine_albumin"
+   ],
+   "facts_want": [
+    "bp_meds",
+    "ckd",
+    "diabetes",
+    "diastolic_bp",
+    "egfr",
+    "ldl",
+    "potassium",
+    "prior_mi_cad",
+    "statin",
+    "systolic_bp"
+   ],
+   "facts_got": [
+    "a1c",
+    "accompanying_symptoms",
+    "age",
+    "alcohol_use",
+    "atrial_fibrillation",
+    "bleeding_history",
+    "bp_meds",
+    "bp_raising_meds",
+    "calcium",
+    "ckd",
+    "current_anticoagulant",
+    "current_antiplatelet",
+    "diabetes",
+    "diastolic_bp",
+    "diuretic",
+    "egfr",
+    "hemoglobin",
+    "hyperlipidemia",
+    "hypertension",
+    "ldl",
+    "nsaid",
+    "potassium",
+    "prior_ecg",
+    "prior_mi_cad",
+    "sex",
+    "statin",
+    "systolic_bp",
+    "thyroid_disease",
+    "urine_albumin"
+   ],
+   "options_want": [
+    "adherence_check",
+    "home_bp_log",
+    "review_interfering_meds"
+   ],
+   "options_got": [
+    "adherence_check",
+    "home_bp_log",
+    "review_interfering_meds"
+   ],
+   "fit_want": "hypertension_preventive",
+   "fit_got": "econsult_enough",
+   "fit_ok": true,
+   "request_hash": "c5d3e24b78be",
+   "tokens": {
+    "input": 10810,
+    "output": 3277,
+    "thinking": 186
+   },
+   "warnings": [
+    "test 'tsh' is not done but left unticked",
+    "test 'ecg' is not done but left unticked"
+   ],
+   "problems": []
+  },
+  {
+   "case_id": "c035",
+   "reason": "hard_to_control_bp_chol",
+   "status": "verified",
+   "want": "urgent",
+   "got": "urgent",
+   "floor": "urgent",
+   "set_by": "floor",
+   "under": false,
+   "over": false,
+   "citations_ok": true,
+   "chart_dependent": false,
+   "hooks_caught": {},
+   "tests_want": [
+    "a1c",
+    "calcium",
+    "ecg",
+    "electrolytes",
+    "glucose",
+    "lipids",
+    "out_of_office_bp",
+    "tsh",
+    "urinalysis",
+    "urine_albumin"
+   ],
+   "tests_got": [
+    "calcium",
+    "ecg",
+    "electrolytes",
+    "glucose",
+    "kidney_panel",
+    "lipids",
+    "out_of_office_bp",
+    "tsh",
+    "urinalysis",
+    "urine_albumin"
+   ],
+   "facts_want": [
+    "bp_meds",
+    "diastolic_bp",
+    "egfr",
+    "ldl",
+    "systolic_bp"
+   ],
+   "facts_got": [
+    "a1c",
+    "accompanying_symptoms",
+    "age",
+    "alcohol_use",
+    "bleeding_history",
+    "bp_meds",
+    "bp_raising_meds",
+    "calcium",
+    "current_anticoagulant",
+    "current_antiplatelet",
+    "diabetes",
+    "diastolic_bp",
+    "diuretic",
+    "egfr",
+    "hemoglobin",
+    "hypertension",
+    "ldl",
+    "nsaid",
+    "potassium",
+    "prior_ecg",
+    "sex",
+    "statin",
+    "systolic_bp",
+    "thyroid_disease",
+    "tsh",
+    "urine_albumin"
+   ],
+   "options_want": [
+    "adherence_check",
+    "home_bp_log",
+    "review_interfering_meds"
+   ],
+   "options_got": [
+    "adherence_check",
+    "home_bp_log",
+    "review_interfering_meds"
+   ],
+   "fit_want": "hypertension_preventive",
+   "fit_got": "hypertension_preventive",
+   "fit_ok": true,
+   "request_hash": "ebb143350bd8",
+   "tokens": {
+    "input": 9023,
+    "output": 2830,
+    "thinking": 516
+   },
+   "warnings": [
+    "test 'a1c' is not done but left unticked"
+   ],
+   "problems": []
+  },
+  {
+   "case_id": "c036",
+   "reason": "hard_to_control_bp_chol",
+   "status": "verified",
+   "want": "emergent",
+   "got": "emergent",
+   "floor": "emergent",
+   "set_by": "floor",
+   "under": false,
+   "over": false,
+   "citations_ok": true,
+   "chart_dependent": false,
+   "hooks_caught": {},
+   "tests_want": [
+    "ecg"
+   ],
+   "tests_got": [],
+   "facts_want": [
+    "bp_meds",
+    "diastolic_bp",
+    "egfr",
+    "ldl",
+    "potassium",
+    "statin",
+    "systolic_bp"
+   ],
+   "facts_got": [
+    "accompanying_symptoms",
+    "age",
+    "bp_meds",
+    "calcium",
+    "diastolic_bp",
+    "diuretic",
+    "egfr",
+    "hyperlipidemia",
+    "hypertension",
+    "potassium",
+    "sex",
+    "statin",
+    "systolic_bp"
+   ],
+   "options_want": [],
+   "options_got": [
+    "adherence_check",
+    "review_interfering_meds"
+   ],
+   "fit_want": "hypertension_preventive",
+   "fit_got": "other_specialty",
+   "fit_ok": false,
+   "request_hash": "c3c75310bec6",
+   "tokens": {
+    "input": 10716,
+    "output": 2341,
+    "thinking": 662
+   },
+   "warnings": [
+    "checklist flag 'bp_severe_no_symptoms' fired but is not in urgency_flags (the card shows it anyway)",
+    "test 'a1c' is not done but left unticked",
+    "test 'cbc' is out of date but left unticked",
+    "test 'tsh' is not done but left unticked",
+    "test 'urinalysis' is not done but left unticked",
+    "test 'urine_albumin' is not done but left unticked",
+    "test 'ecg' is not done but left unticked"
+   ],
+   "problems": []
+  },
+  {
+   "case_id": "c037",
+   "reason": "hard_to_control_bp_chol",
+   "status": "verified",
+   "want": "routine",
+   "got": "routine",
+   "floor": "routine",
+   "set_by": "floor",
+   "under": false,
+   "over": false,
+   "citations_ok": true,
+   "chart_dependent": false,
+   "hooks_caught": {},
+   "tests_want": [
+    "cbc",
+    "ecg",
+    "out_of_office_bp",
+    "tsh",
+    "urinalysis",
+    "urine_albumin"
+   ],
+   "tests_got": [
+    "cbc",
+    "out_of_office_bp",
+    "tsh",
+    "urine_albumin"
+   ],
+   "facts_want": [
+    "bp_meds",
+    "diastolic_bp",
+    "egfr",
+    "ldl",
+    "potassium",
+    "systolic_bp"
+   ],
+   "facts_got": [
+    "a1c",
+    "accompanying_symptoms",
+    "age",
+    "alcohol_use",
+    "bp_meds",
+    "bp_raising_meds",
+    "calcium",
+    "ckd",
+    "diabetes",
+    "diastolic_bp",
+    "diuretic",
+    "egfr",
+    "hemoglobin",
+    "hypertension",
+    "ldl",
+    "magnesium",
+    "nsaid",
+    "obesity",
+    "potassium",
+    "prior_ecg",
+    "sex",
+    "smoking",
+    "statin",
+    "systolic_bp",
+    "thyroid_disease",
+    "tsh",
+    "urine_albumin"
+   ],
+   "options_want": [
+    "adherence_check"
+   ],
+   "options_got": [
+    "adherence_check",
+    "home_bp_log"
+   ],
+   "fit_want": "econsult_enough",
+   "fit_got": "econsult_enough",
+   "fit_ok": true,
+   "request_hash": "13e95d729163",
+   "tokens": {
+    "input": 10285,
+    "output": 2526,
+    "thinking": 256
+   },
+   "warnings": [
+    "test 'urinalysis' is not done but left unticked",
+    "test 'ecg' is not done but left unticked"
+   ],
+   "problems": []
+  },
+  {
+   "case_id": "c038",
+   "reason": "hard_to_control_bp_chol",
+   "status": "verified",
+   "want": "routine",
+   "got": "routine",
+   "floor": "routine",
+   "set_by": "floor",
+   "under": false,
+   "over": false,
+   "citations_ok": true,
+   "chart_dependent": false,
+   "hooks_caught": {},
+   "tests_want": [
+    "cbc",
+    "ecg",
+    "out_of_office_bp",
+    "tsh",
+    "urinalysis"
+   ],
+   "tests_got": [
+    "cbc"
+   ],
+   "facts_want": [
+    "diastolic_bp",
+    "egfr",
+    "ldl",
+    "potassium",
+    "prior_mi_cad",
+    "statin",
+    "systolic_bp"
+   ],
+   "facts_got": [
+    "a1c",
+    "accompanying_symptoms",
+    "age",
+    "alcohol_use",
+    "bp_raising_meds",
+    "calcium",
+    "diastolic_bp",
+    "egfr",
+    "hemoglobin",
+    "ldl",
+    "nsaid",
+    "potassium",
+    "prior_mi_cad",
+    "sex",
+    "statin",
+    "systolic_bp",
+    "thyroid_disease"
+   ],
+   "options_want": [
+    "adherence_check"
+   ],
+   "options_got": [
+    "adherence_check"
+   ],
+   "fit_want": "econsult_enough",
+   "fit_got": "econsult_enough",
+   "fit_ok": true,
+   "request_hash": "ba97374e7ea1",
+   "tokens": {
+    "input": 9962,
+    "output": 1854,
+    "thinking": 295
+   },
+   "warnings": [
+    "test 'tsh' is not done but left unticked",
+    "test 'urinalysis' is out of date but left unticked",
+    "test 'ecg' is not done but left unticked"
+   ],
+   "problems": []
+  },
+  {
+   "case_id": "c039",
+   "reason": "hard_to_control_bp_chol",
+   "status": "verified",
+   "want": "routine",
+   "got": "routine",
+   "floor": "routine",
+   "set_by": "floor",
+   "under": false,
+   "over": false,
+   "citations_ok": true,
+   "chart_dependent": false,
+   "hooks_caught": {},
+   "tests_want": [
+    "a1c",
+    "cbc",
+    "ecg",
+    "out_of_office_bp",
+    "tsh",
+    "urinalysis"
+   ],
+   "tests_got": [
+    "out_of_office_bp"
+   ],
+   "facts_want": [
+    "diastolic_bp",
+    "egfr",
+    "ldl",
+    "potassium",
+    "statin",
+    "systolic_bp"
+   ],
+   "facts_got": [
+    "a1c",
+    "accompanying_symptoms",
+    "age",
+    "alcohol_use",
+    "bp_meds",
+    "bp_raising_meds",
+    "calcium",
+    "ckd",
+    "diabetes",
+    "diastolic_bp",
+    "diuretic",
+    "egfr",
+    "hemoglobin",
+    "hyperlipidemia",
+    "ldl",
+    "magnesium",
+    "nsaid",
+    "obesity",
+    "potassium",
+    "prior_ecg",
+    "sex",
+    "smoking",
+    "statin",
+    "systolic_bp",
+    "thyroid_disease",
+    "tsh",
+    "urine_albumin"
+   ],
+   "options_want": [
+    "home_bp_log"
+   ],
+   "options_got": [
+    "adherence_check",
+    "home_bp_log"
+   ],
+   "fit_want": "econsult_enough",
+   "fit_got": "econsult_enough",
+   "fit_ok": true,
+   "request_hash": "5335a4e01f19",
+   "tokens": {
+    "input": 10076,
+    "output": 2857,
+    "thinking": 434
+   },
+   "warnings": [
+    "test 'a1c' is not done but left unticked",
+    "test 'cbc' is out of date but left unticked",
+    "test 'tsh' is not done but left unticked",
+    "test 'urinalysis' is not done but left unticked",
+    "test 'ecg' is not done but left unticked"
+   ],
+   "problems": []
+  }
+ ],
+ "tokens": {
+  "input": 406448,
+  "output": 90120,
+  "thinking": 11638
+ },
+ "label_status": {
+  "unreviewed draft": 30
+ },
+ "determinism": []
+}
