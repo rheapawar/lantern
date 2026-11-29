@@ -8,12 +8,15 @@ queue. Since then the backend was finished. This brief says what changed and wha
   "live demo" routes from v1 changed shape (see PCP app below). Prefer `VITE_API_MODE=live` from now on; keep
   mocks for states that are awkward to reproduce. Not built yet on the backend: tag suggestions (the card
   always returns `tag_suggestions: []` - show the section empty), and a PCP replying to `request_info`.
-- **Card contract is now 0.5** (`lantern/card.py`, `schemas/openapi.json`):
+- **Card contract is now 0.6** (`lantern/card.py`, `schemas/openapi.json`):
   - `Card.chart_groups` (ordered `{group, why, facts}`) and `ChartFact.group` - pathway groups for this referral
     reason (your contract request 1). `group: null` = in no group.
   - `SpecialistInput.urgency_note` - required to SEND when `urgency_confirmed` is below `card.urgency.floor`.
   - `Card.requested_specialist` - the PCP asked for this user id; they own the card from the start.
   - New cards start with `specialist.selected_tests` = the pathway pre-ticks (your contract request 2).
+  - 0.6: `TestRow.missing_parts` - a multi-part test (electrolytes, CBC, liver panel, iron studies) counts as done
+    only when every part has a recent result; otherwise `status` is `not_done`/`out_of_date` and this lists
+    what's missing, e.g. `"magnesium: never measured"`. Empty for single-result tests.
 - **Workflow additions** (`lantern/api/models.py`): `referred_by` on `CardView` and `QueueRow` (the PCP who
   submitted it; null for imported cases); a third role `pcp`; referral/job/patient/reply shapes.
 - **Real sign-in exists on the API side** (hosted OIDC; the project uses Auth0).
@@ -81,7 +84,9 @@ Keep everything behind `src/auth` and `getToken()`; nothing else knows how sign-
      -> its source (value, unit, date, how long ago, display, ref) and send `source_viewed`. Cards without
      `chart_groups` (older runs) fall back to your current grouping.
    - Right: tests (ticked = `specialist.selected_tests`; model include/why shown as a suggestion beside each;
-     last result with "how long ago"), interim options (NEVER pre-ticked; each option's decision facts with their
+     last result with "how long ago"; when `missing_parts` isn't empty, show it under the status, e.g.
+     "Potassium 14 days ago - magnesium never measured", so "not done" next to a recent result makes sense),
+     interim options (NEVER pre-ticked; each option's decision facts with their
      chart values; model `relevant` only highlights), a BLANK interim-plan box, fit choices with the model's
      suggestion and routing notes, hints, missing info, verifier warnings.
    - Collaboration: owner, tags + tag suggestions (empty list for now), comments; tagged users see "suggest
