@@ -51,8 +51,11 @@ export function CardScreen({ id }: { id: string }) {
   }, [id, load.kind])
 
   const setView = useCallback((view: CardView) => setLoad({ kind: 'ok', view }), [])
-  // refresh in place (no loading flash, no unmount) e.g. after a 409 says the card was sent elsewhere
-  const refresh = useCallback(() => {
+  // A save got 409: the card was sent elsewhere. Reload it in place, and keep the notice here because the
+  // reloaded (sent) card remounts and would otherwise lose it.
+  const [lockedNotice, setLockedNotice] = useState<string | null>(null)
+  const onLocked = useCallback(() => {
+    setLockedNotice('This card was sent while you were editing, so it is locked. Your last change was not saved.')
     api.card(id).then(setView, () => {})
   }, [id, setView])
 
@@ -66,7 +69,15 @@ export function CardScreen({ id }: { id: string }) {
     )
   }
   // a new key when the card becomes sent resets the draft to the frozen copy
-  return <LoadedCard key={load.view.sent ? 'sent' : 'open'} view={load.view} setView={setView} refresh={refresh} />
+  return (
+    <LoadedCard
+      key={load.view.sent ? 'sent' : 'open'}
+      view={load.view}
+      setView={setView}
+      onLocked={onLocked}
+      lockedNotice={lockedNotice}
+    />
+  )
 }
 
 function SaveBar({ save, retry }: { save: SaveState; retry: () => void }) {
@@ -87,12 +98,19 @@ function SaveBar({ save, retry }: { save: SaveState; retry: () => void }) {
   return <p className={`savebar${cls}`} aria-live="polite"><span className="dot" aria-hidden="true" />{text}</p>
 }
 
-function LoadedCard({ view, setView, refresh }: { view: CardView; setView: (v: CardView) => void; refresh: () => void }) {
+interface LoadedProps {
+  view: CardView
+  setView: (v: CardView) => void
+  onLocked: () => void
+  lockedNotice: string | null
+}
+
+function LoadedCard({ view, setView, onLocked, lockedNotice }: LoadedProps) {
   const { card } = view
   const verified = card.status === 'verified'
   const cited = new Set(verified ? (card.cited_facts ?? []).map((f) => f.fact) : [])
   const editable = view.can_edit
-  const { draft, update, save, retry } = useDraft(view, setView, refresh)
+  const { draft, update, save, retry } = useDraft(view, setView, onLocked)
   const edit = { view, verified, draft, editable, update }
 
   return (
@@ -113,6 +131,7 @@ function LoadedCard({ view, setView, refresh }: { view: CardView; setView: (v: C
         </dl>
       </header>
 
+      {lockedNotice && <p className="error-box" role="alert">{lockedNotice}</p>}
       {editable
         ? <SaveBar save={save} retry={() => void retry()} />
         : !view.sent && <p className="readonly-note">Read only. Only the card’s owner can change it.</p>}

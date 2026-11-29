@@ -19,10 +19,18 @@ interface Props {
 function ConfirmUrgency({ view, draft, editable, update }: Props) {
   const u = view.card.urgency
   const confirmed = draft.urgency_confirmed ?? null
+  const below = confirmed !== null && rank(confirmed) > rank(u.floor)
+  const noteId = `urgency-note-${view.card.case_id}`
   if (!editable) {
-    return confirmed
-      ? <strong>Confirmed {TIER_LABEL[confirmed]}</strong>
-      : <span className="muted">Not confirmed yet. The owner confirms urgency before sending.</span>
+    if (!confirmed) return <span className="muted">Not confirmed yet. The owner confirms urgency before sending.</span>
+    return (
+      <>
+        <strong>Confirmed {TIER_LABEL[confirmed]}</strong>
+        {below && draft.urgency_note && (
+          <p className="confirm-note">Below the red-flag floor because: {draft.urgency_note}</p>
+        )}
+      </>
+    )
   }
   return (
     <fieldset className="confirm">
@@ -41,11 +49,23 @@ function ConfirmUrgency({ view, draft, editable, update }: Props) {
         ))}
       </div>
       {!confirmed && <p className="confirm-note muted">Pick a tier to confirm. Needed before sending.</p>}
-      {confirmed && rank(confirmed) > rank(u.floor) && (
-        <p className="confirm-note confirm-below" role="status">
-          <span aria-hidden="true">!</span> {TIER_LABEL[confirmed]} is below the checklist floor ({TIER_LABEL[u.floor]}).
-          The checklist flags are listed below.
-        </p>
+      {below && (
+        <div className="urgency-note">
+          <p className="confirm-note confirm-below" role="status">
+            <span aria-hidden="true">!</span> {TIER_LABEL[confirmed]} is below the red-flag floor ({TIER_LABEL[u.floor]}).
+            The checklist flags are listed below.
+          </p>
+          <label htmlFor={noteId} className="urgency-note-label">
+            Why below the red-flag floor? <span className="muted">(needed to send)</span>
+          </label>
+          <textarea
+            id={noteId}
+            className="plan-box urgency-note-box"
+            rows={2}
+            value={draft.urgency_note}
+            onChange={(e) => update({ urgency_note: e.target.value })}
+          />
+        </div>
       )}
     </fieldset>
   )
