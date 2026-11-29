@@ -147,3 +147,35 @@ describe('mock api permissions (README table)', () => {
     expect(await status(api.event({ type: 'queue_viewed' }))).toBe(200)
   })
 })
+
+describe('mock PCP side', () => {
+  it('my referrals match the recorded reply', async () => {
+    as('pcp-nguyen')
+    expect(await api.myReferrals()).toEqual(recorded.myReferralsWithReply)
+    as('pcp-adeyemi')
+    expect(await api.myReferrals()).toEqual([])
+    as('dr-haddad')
+    expect(await status(api.myReferrals())).toBe(403)
+  })
+
+  it('a referral goes queued -> running -> done and lands with the requested specialist', async () => {
+    as('pcp-adeyemi')
+    const patient = recorded.patients[0].patient_id
+    expect(await status(api.refer({ patient_id: patient, reason: 'chest_pain', note: 'too short' }))).toBe(422)
+    const job = await api.refer({
+      patient_id: patient, reason: 'chest_pain', requested_specialist: 'dr-chen',
+      note: 'Two weeks of exertional chest tightness, settles with rest.',
+    })
+    expect(job.status).toBe('queued')
+    expect((await api.job(job.job_id)).status).toBe('running')
+    const done = await api.job(job.job_id)
+    expect(done.status).toBe('done')
+    as('dr-chen')
+    const mine = await api.queue('mine')
+    expect(mine.some((r) => r.case_id === done.case_id && r.referred_by?.id === 'pcp-adeyemi')).toBe(true)
+    as('pcp-nguyen')
+    expect(await status(api.job(job.job_id))).toBe(403)
+    as('pcp-adeyemi')
+    expect((await api.myReferrals()).map((r) => r.case_id)).toEqual([done.case_id])
+  })
+})

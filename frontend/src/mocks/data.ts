@@ -22,7 +22,8 @@ export const recorded = {
       .map(([path, v]) => [path.split('/').pop()!.replace('.json', ''), v]),
   ), // key: "<view>__<user>"
   patients: Object.values(import.meta.glob<DemoPatient[]>('../../../samples/pcp/patients.json', { eager: true, import: 'default' }))[0] ?? [],
-  myReferrals: Object.values(import.meta.glob<PcpReferral[]>('../../../samples/pcp/my_referrals_before_reply.json', { eager: true, import: 'default' }))[0] ?? [],
+  // the recorded live card is already sent, so this is the one the mock must reproduce
+  myReferralsWithReply: Object.values(import.meta.glob<PcpReferral[]>('../../../samples/pcp/my_referrals_with_reply.json', { eager: true, import: 'default' }))[0] ?? [],
   jobDone: Object.values(import.meta.glob<Job>('../../../samples/pcp/job_done.json', { eager: true, import: 'default' }))[0],
 }
 

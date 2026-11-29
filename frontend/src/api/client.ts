@@ -1,8 +1,8 @@
 import { API_BASE_URL } from '../config'
 import { getToken, reportUnauthorized } from '../auth/core'
 import type {
-  CardView, CommentIn, EventIn, QueueRow, QueueState, QueueView,
-  SendIn, SpecialistInput, SuggestionIn, TagIn, User,
+  CardView, CommentIn, DemoPatient, EventIn, Job, PcpReferral, QueueRow, QueueState, QueueView, ReasonOption,
+  ReferralIn, SendIn, SpecialistInput, SuggestionIn, TagIn, User,
 } from './schema'
 
 export class ApiError extends Error {
@@ -62,4 +62,10 @@ export const api = {
     request<CardView>('POST', `${c(id)}/suggestions/${encodeURIComponent(sid)}/${decision}`),
   send: (id: string, body: SendIn) => request<CardView>('POST', `${c(id)}/send`, body),
   event: (body: EventIn) => request<void>('POST', '/events', body),
+  // PCP side
+  patients: () => request<DemoPatient[]>('GET', '/referrals/patients'),
+  reasons: () => request<ReasonOption[]>('GET', '/referrals/reasons'),
+  refer: (body: ReferralIn) => request<Job>('POST', '/referrals', body),
+  job: (jobId: string) => request<Job>('GET', `/referrals/${encodeURIComponent(jobId)}`),
+  myReferrals: () => request<PcpReferral[]>('GET', '/referrals/mine'),
 }

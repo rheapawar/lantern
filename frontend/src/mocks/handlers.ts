@@ -5,7 +5,7 @@
 import { http, HttpResponse, type DefaultBodyType, type StrictRequest } from 'msw'
 import { API_BASE_URL } from '../config'
 import type {
-  CardView, CommentIn, EventIn, InputPatch, Job, QueueRow, QueueState, QueueView, ReferralIn, SendIn,
+  CardView, CommentIn, EventIn, InputPatch, Job, PcpReferral, QueueRow, QueueState, QueueView, ReferralIn, SendIn,
   SpecialistInput, SuggestionIn, TagIn, Tier, User,
 } from '../api/schema'
 import { emptyInput, records, recorded, type MockRecord } from './data'
@@ -300,14 +300,35 @@ export const handlers = [
     return HttpResponse.json([...seen].map(([id, label]) => ({ id, label })))
   }),
 
+  // computed from the cards, so a specialist's reply in this session shows up for the PCP
   http.get(u('/referrals/mine'), ({ request }) => {
     const me = whoami(request)
     if (!me) return fail(401, 'Not signed in')
     if (!isPcp(me)) return fail(403, 'PCPs only')
-    return HttpResponse.json(me.id === recorded.jobDone?.submitted_by.id ? recorded.myReferrals : [])
+    const mine = [...records.values()]
+      .filter((r) => r.referred_by?.id === me.id)
+      .sort((a, b) => Date.parse(b.received_at) - Date.parse(a.received_at))
+      .map((r): PcpReferral => ({
+        case_id: r.card.case_id,
+        reason_label: r.card.reason_label,
+        submitted_at: r.received_at,
+        state: r.state,
+        requested_specialist: r.requested_specialist ?? null,
+        handled_by: r.owner ?? null,
+        reply: r.sent ? {
+          outcome: r.sent.outcome, at: r.sent.at, by: r.sent.by,
+          urgency: r.sent.specialist.urgency_confirmed ?? null,
+          question: r.sent.question ?? null, message: r.sent.message ?? null, redirect_to: r.sent.redirect_to ?? null,
+          plan_text: r.sent.specialist.interim_plan_text,
+          tests_requested: (r.sent.specialist.selected_tests ?? []).map((t) => r.card.tests.find((x) => x.id === t)?.name ?? t),
+          options_chosen: (r.sent.specialist.selected_options ?? []).map((o) => r.card.options.find((x) => x.id === o)?.text ?? o),
+        } : null,
+      }))
+    return HttpResponse.json(mine)
   }),
 
-  // the mock finishes jobs instantly, pointing at the recorded PCP-submitted card
+  // A job moves queued -> running -> done one step per poll. When done, a card appears in the queue,
+  // made from a recorded sample card with the same reason (the mock has no engine), with the PCP's note.
   http.post(u('/referrals'), async ({ request }) => {
     const me = whoami(request)
     if (!me) return fail(401, 'Not signed in')
@@ -315,14 +336,16 @@ export const handlers = [
     const b = (await request.json()) as ReferralIn
     const len = b.note?.trim().length ?? 0
     if (len < 20 || len > 4000) return fail(422, 'note: 20-4000 characters')
+    if (!recorded.patients.some((p) => p.patient_id === b.patient_id)) return fail(422, `Unknown patient '${b.patient_id}'`)
     if (b.requested_specialist && !isClinician(b.requested_specialist)) {
       return fail(422, `'${b.requested_specialist}' is not a specialist`)
     }
     const job: Job = {
-      job_id: nextId('job'), status: 'done', case_id: recorded.jobDone?.case_id ?? null, error: null,
+      job_id: nextId('job'), status: 'queued', case_id: null, error: null,
       reason: b.reason, submitted_by: ref(me.id), submitted_at: new Date().toISOString(),
     }
     jobs.set(job.job_id, job)
+    pendingReferrals.set(job.job_id, b)
     return HttpResponse.json(job, { status: 202 })
   }),
 
@@ -332,8 +355,41 @@ export const handlers = [
     const job = jobs.get(params.job as string)
     if (!job) return fail(404, `No job ${params.job as string}`)
     if (!isLead(me) && job.submitted_by.id !== me.id) return fail(403, 'Not your referral')
+    if (job.status === 'queued') job.status = 'running'
+    else if (job.status === 'running') finishJob(job)
     return HttpResponse.json(job)
   }),
 ]
 
 const jobs = new Map<string, Job>(recorded.jobDone ? [[recorded.jobDone.job_id, recorded.jobDone]] : [])
+const pendingReferrals = new Map<string, ReferralIn>()
+
+function finishJob(job: Job) {
+  const b = pendingReferrals.get(job.job_id)
+  pendingReferrals.delete(job.job_id)
+  const template = [...records.values()].find((r) => r.card.reason_id === b?.reason)
+  if (!b || !template) {
+    job.status = 'failed'
+    job.error = `No pathway for reason '${b?.reason ?? '?'}'`
+    return
+  }
+  const case_id = `live-${job.job_id}`
+  const card = structuredClone(template.card)
+  card.case_id = case_id
+  card.note = b.note
+  card.requested_specialist = b.requested_specialist ?? null
+  const owner = b.requested_specialist ? ref(b.requested_specialist) : null
+  records.set(case_id, {
+    card,
+    received_at: new Date().toISOString(),
+    owner,
+    requested_specialist: owner,
+    referred_by: job.submitted_by,
+    specialist: { ...emptyInput(), selected_tests: card.tests.filter((t) => t.prechecked).map((t) => t.id) },
+    state: 'new',
+    sent: null,
+    tags: [], comments: [], suggestions: [], tag_suggestions: [],
+  })
+  job.status = 'done'
+  job.case_id = case_id
+}
