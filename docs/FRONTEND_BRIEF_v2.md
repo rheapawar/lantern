@@ -4,9 +4,10 @@ This replaces `frontend/FRONTEND_BRIEF.md`. You've already built the scaffold (t
 queue. Since then the backend was finished. This brief says what changed and what to build next.
 
 ## What changed since v1
-- **The API is fully built.** Every route works, against an in-memory store or Postgres. Only the two "live
-  demo" routes from v1 changed shape (see PCP app below). Prefer `VITE_API_MODE=live` from now on; keep mocks
-  for states that are awkward to reproduce.
+- **Every API route the screens use is built** and works against an in-memory store or Postgres. Only the two
+  "live demo" routes from v1 changed shape (see PCP app below). Prefer `VITE_API_MODE=live` from now on; keep
+  mocks for states that are awkward to reproduce. Not built yet on the backend: tag suggestions (the card
+  always returns `tag_suggestions: []` - show the section empty), and a PCP replying to `request_info`.
 - **Card contract is now 0.5** (`lantern/card.py`, `schemas/openapi.json`):
   - `Card.chart_groups` (ordered `{group, why, facts}`) and `ChartFact.group` - pathway groups for this referral
     reason (your contract request 1). `group: null` = in no group.
