@@ -26,6 +26,8 @@
   color: var(--fg);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
+  /* lining figures: Cormorant's old-style 0 reads like 'o', unsafe for clinical numbers */
+  font-variant-numeric: lining-nums;
 }
 
 * { box-sizing: border-box; }
@@ -36,7 +38,8 @@ body {
   min-height: 100vh;
 }
 
-h1, h2, h3 {
+h1, h2, h3, blockquote {
+  font-variant-numeric: lining-nums;
   font-family: var(--serif);
   font-weight: 500;
   letter-spacing: 0.005em;
@@ -85,7 +88,7 @@ button, select, input, textarea { font: inherit; color: inherit; }
   background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px;
   padding: 5px 8px; color: var(--fg);
 }
-.shell-main { max-width: 1120px; margin: 0 auto; padding: 32px; }
+.shell-main { max-width: 1280px; margin: 0 auto; padding: 32px; }
 
 .empty-state {
   background: var(--surface); border: 1px solid var(--line); border-radius: 8px;

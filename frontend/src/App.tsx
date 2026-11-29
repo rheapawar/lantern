@@ -3,6 +3,7 @@ import { api, ApiError } from './api/client'
 import type { User } from './api/schema'
 import { DEV_USERS, getDevUser, setDevUser } from './auth'
 import { API_MODE } from './config'
+import { CardScreen } from './card/CardScreen'
 import { QueueScreen } from './queue/QueueScreen'
 
 // Tiny hash router: #/ (queue) and #/cards/:id. Hash keeps it working on any static host.
@@ -74,13 +75,7 @@ export default function App() {
         )}
         {meError && <p className="error-box" role="alert">{meError}</p>}
         {me && route.name === 'queue' && <QueueScreen key={me.id} me={me} />}
-        {me && route.name === 'card' && (
-          <div className="empty-state">
-            <h2>{route.id}</h2>
-            <p>The card view comes in step 3.</p>
-            <p><a href="#/">← Back to queue</a></p>
-          </div>
-        )}
+        {me && route.name === 'card' && <CardScreen key={`${me.id}|${route.id}`} id={route.id} />}
       </main>
     </>
   )
