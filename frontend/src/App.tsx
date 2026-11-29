@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { api, ApiError } from './api/client'
 import type { User } from './api/schema'
 import { AccountControl, SignInScreen, useAuth } from './auth'
@@ -8,9 +8,10 @@ import { PcpHome } from './pcp/PcpHome'
 import { QueueScreen } from './queue/QueueScreen'
 
 // Tiny hash router: #/ (queue) and #/cards/:id. Hash keeps it working on any static host.
-type Route = { name: 'queue' } | { name: 'card'; id: string }
+type Route = { name: 'queue' } | { name: 'card'; id: string } | { name: 'internal' }
 
 function parse(hash: string): Route {
+  if (hash === '#/internal') return { name: 'internal' }
   const m = /^#\/cards\/(.+)$/.exec(hash)
   return m ? { name: 'card', id: decodeURIComponent(m[1]) } : { name: 'queue' }
 }
@@ -24,6 +25,9 @@ function useRoute(): Route {
   }, [])
   return route
 }
+
+// the scorecards are big; only load them when someone opens the page
+const InternalPage = lazy(() => import('./internal/InternalPage').then((m) => ({ default: m.InternalPage })))
 
 type Me =
   | { kind: 'idle' }
@@ -63,6 +67,12 @@ export default function App() {
     <>
       <header className="shell-header">
         <a className="wordmark" href="#/">Lantern<span className="wordmark-dot" aria-hidden="true" /></a>
+        {user && user.role !== 'pcp' && (
+          <nav className="shell-nav" aria-label="Main">
+            <a href="#/" aria-current={route.name !== 'internal' ? 'page' : undefined}>Queue</a>
+            <a href="#/internal" aria-current={route.name === 'internal' ? 'page' : undefined}>Evaluation</a>
+          </nav>
+        )}
         <span className="shell-spacer" />
         {API_MODE === 'mock' && <span className="mode-pill">Mock data</span>}
         <AccountControl name={user?.name ?? null} />
@@ -83,6 +93,9 @@ export default function App() {
         {!needSignIn && user && user.role !== 'pcp' && route.name === 'queue' && <QueueScreen key={user.id} me={user} />}
         {!needSignIn && user && user.role !== 'pcp' && route.name === 'card' && (
           <CardScreen key={`${user.id}|${route.id}`} id={route.id} meId={user.id} />
+        )}
+        {!needSignIn && user && user.role !== 'pcp' && route.name === 'internal' && (
+          <Suspense fallback={<p className="muted">Loading…</p>}><InternalPage /></Suspense>
         )}
       </main>
     </>
