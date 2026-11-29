@@ -55,6 +55,37 @@
 .urg-facts { display: grid; grid-template-columns: 130px 1fr; gap: 6px 12px; margin: 0; font-size: 14px; }
 .urg-facts dt { color: var(--muted); font-size: 13px; }
 .urg-facts dd { margin: 0; }
+.confirm { border: 0; margin: 0; padding: 0; min-width: 0; }
+.confirm-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.confirm-opt {
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+  font-size: 13px; padding: 4px 10px; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--surface-2);
+}
+.confirm-opt input { accent-color: var(--accent); margin: 0; }
+.confirm-opt:focus-within { outline: 2px solid var(--focus); outline-offset: 1px; }
+.confirm-opt.is-on { font-weight: 600; border-color: currentColor; }
+.confirm-emergent.is-on { color: var(--emergent); background: var(--emergent-bg); }
+.confirm-urgent.is-on { color: var(--urgent); background: var(--urgent-bg); }
+.confirm-soon.is-on { color: var(--soon); background: var(--soon-bg); }
+.confirm-routine.is-on { color: var(--routine); background: var(--routine-bg); }
+.confirm-k { font-weight: 400; color: var(--muted); font-size: 11px; }
+.confirm-note { margin: 6px 0 0; font-size: 12px; }
+.confirm-below { color: var(--warn); }
+
+/* save status */
+.savebar { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); min-height: 24px; }
+.savebar .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.savebar.is-saved .dot { background: var(--routine); }
+.savebar.is-busy .dot { background: #c9a786; }
+.save-error { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.btn {
+  font-size: 13px; padding: 5px 12px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--accent); background: var(--surface); color: var(--accent);
+}
+.btn:hover { background: var(--accent-soft); }
+.readonly-note { font-size: 13px; color: var(--muted); margin: 0; }
+
 .flags ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .flags li { font-size: 14px; }
 .flags .tier { min-width: 0; font-size: 10px; padding: 1px 6px; margin-right: 4px; }

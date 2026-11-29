@@ -1,7 +1,7 @@
-// Right column, read-only for now (editing arrives in step 4).
-// Model output is always labelled as a suggestion; the specialist's own choices are the ticks.
+// Right column. The specialist's choices are the ticks, the plan text and the fit; they live in the draft
+// and autosave. Model output is always labelled as a suggestion. Editing follows view.can_edit only.
 import type { ReactNode } from 'react'
-import type { CardView, ChartFact, TestRow } from '../api/schema'
+import type { CardView, ChartFact, SpecialistInput } from '../api/schema'
 import { Source } from './Source'
 import { TEST_STATUS_LABEL, formatValue } from './format'
 
@@ -9,22 +9,40 @@ function Suggest({ children }: { children: ReactNode }) {
   return <span className="suggest"><span className="suggest-k">Model</span> {children}</span>
 }
 
-// Before anyone has worked the card, the ticks are the pathway's pre-ticks.
-// Afterwards they are exactly what the specialist saved.
-function testTicked(view: CardView, t: TestRow): boolean {
-  return view.state === 'new' ? t.prechecked : (view.specialist.selected_tests ?? []).includes(t.id)
+export interface EditProps {
+  view: CardView
+  verified: boolean
+  draft: SpecialistInput
+  editable: boolean
+  update: (patch: Partial<SpecialistInput>) => void
 }
 
-function Tests({ view, verified }: { view: CardView; verified: boolean }) {
+// toggle an id, keeping the card's own order so saved lists are stable
+function toggle(order: string[], selected: string[], id: string): string[] {
+  const set = new Set(selected)
+  if (set.has(id)) set.delete(id)
+  else set.add(id)
+  return order.filter((x) => set.has(x))
+}
+
+function Tests({ view, verified, draft, editable, update }: EditProps) {
   const { card } = view
+  const order = card.tests.map((t) => t.id)
+  const selected = draft.selected_tests ?? []
   return (
     <section className="panel" aria-labelledby="tests-h">
       <h2 id="tests-h" className="panel-h">Tests before the visit</h2>
+      {editable && <p className="panel-hint">Pathway pre-ticks start ticked. Untick anything you don’t want.</p>}
       <ul className="checklist">
         {card.tests.map((t) => (
           <li key={t.id} className="check-row">
             <label className="check-main">
-              <input type="checkbox" checked={testTicked(view, t)} disabled readOnly />
+              <input
+                type="checkbox"
+                checked={selected.includes(t.id)}
+                disabled={!editable}
+                onChange={() => update({ selected_tests: toggle(order, selected, t.id) })}
+              />
               <span className="check-name">{t.name}</span>
             </label>
             <div className="check-detail">
@@ -51,9 +69,10 @@ function Tests({ view, verified }: { view: CardView; verified: boolean }) {
   )
 }
 
-function Options({ view, verified, facts }: { view: CardView; verified: boolean; facts: Map<string, ChartFact> }) {
+function Options({ view, verified, draft, editable, update, facts }: EditProps & { facts: Map<string, ChartFact> }) {
   const { card } = view
-  const chosen = view.specialist.selected_options ?? []
+  const order = card.options.map((o) => o.id)
+  const chosen = draft.selected_options ?? []
   if (card.options.length === 0) return null
   return (
     <section className="panel" aria-labelledby="opts-h">
@@ -65,7 +84,12 @@ function Options({ view, verified, facts }: { view: CardView; verified: boolean;
           return (
             <li key={o.id} className={`check-row${relevant ? ' is-relevant' : ''}`}>
               <label className="check-main">
-                <input type="checkbox" checked={chosen.includes(o.id)} disabled readOnly />
+                <input
+                  type="checkbox"
+                  checked={chosen.includes(o.id)}
+                  disabled={!editable}
+                  onChange={() => update({ selected_options: toggle(order, chosen, o.id) })}
+                />
                 <span className="check-name">{o.text}</span>
               </label>
               {o.decision_facts && o.decision_facts.length > 0 && (
@@ -103,7 +127,7 @@ function Options({ view, verified, facts }: { view: CardView; verified: boolean;
   )
 }
 
-function PlanBox({ view }: { view: CardView }) {
+function PlanBox({ draft, editable, update }: EditProps) {
   return (
     <section className="panel" aria-labelledby="plan-h">
       <h2 id="plan-h" className="panel-h">Interim plan</h2>
@@ -111,26 +135,33 @@ function PlanBox({ view }: { view: CardView }) {
       <textarea
         className="plan-box"
         aria-labelledby="plan-h"
-        value={view.specialist.interim_plan_text}
-        placeholder="Nothing written yet."
-        readOnly
-        rows={5}
+        value={draft.interim_plan_text}
+        placeholder={editable ? 'What should the PCP do while the patient waits?' : 'Nothing written yet.'}
+        readOnly={!editable}
+        onChange={(e) => update({ interim_plan_text: e.target.value })}
+        rows={6}
       />
     </section>
   )
 }
 
-function Fit({ view, verified }: { view: CardView; verified: boolean }) {
+function Fit({ view, verified, draft, editable, update }: EditProps) {
   const { fit } = view.card
-  const chosen = view.specialist.chosen_fit
+  const chosen = draft.chosen_fit
   return (
     <section className="panel" aria-labelledby="fit-h">
       <h2 id="fit-h" className="panel-h">Who should see this</h2>
-      <ul className="fit-list">
+      <ul className="fit-list" aria-label="Fit choices">
         {Object.entries(fit.choices).map(([id, text]) => (
           <li key={id}>
             <label className="check-main">
-              <input type="radio" name="fit" checked={chosen === id} disabled readOnly />
+              <input
+                type="radio"
+                name={`fit-${view.card.case_id}`}
+                checked={chosen === id}
+                disabled={!editable}
+                onChange={() => update({ chosen_fit: id })}
+              />
               <span>{text}</span>
             </label>
             {verified && fit.suggested === id && <Suggest>suggests this</Suggest>}
@@ -191,14 +222,15 @@ function Notes({ view, verified }: { view: CardView; verified: boolean }) {
   )
 }
 
-export function PlanPanel({ view, verified }: { view: CardView; verified: boolean }) {
+export function PlanPanel(props: EditProps) {
+  const { view, verified } = props
   const facts = new Map(view.card.chart.map((f) => [f.id, f]))
   return (
     <div className="plan-col">
-      <Tests view={view} verified={verified} />
-      <Options view={view} verified={verified} facts={facts} />
-      <PlanBox view={view} />
-      <Fit view={view} verified={verified} />
+      <Tests {...props} />
+      <Options {...props} facts={facts} />
+      <PlanBox {...props} />
+      <Fit {...props} />
       <Notes view={view} verified={verified} />
     </div>
   )

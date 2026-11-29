@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { api, ApiError } from '../api/client'
 import type { CardView } from '../api/schema'
 import { track } from '../events'
@@ -7,6 +7,7 @@ import { StatusChip } from '../ui/badges'
 import { CardTop } from './CardTop'
 import { ChartPanel } from './ChartPanel'
 import { PlanPanel } from './PlanPanel'
+import { useDraft, type SaveState } from './useDraft'
 import './card.css'
 
 type Load = { kind: 'loading' } | { kind: 'ok'; view: CardView } | { kind: 'error'; message: string }
@@ -49,6 +50,12 @@ export function CardScreen({ id }: { id: string }) {
     }
   }, [id, load.kind])
 
+  const setView = useCallback((view: CardView) => setLoad({ kind: 'ok', view }), [])
+  // refresh in place (no loading flash, no unmount) e.g. after a 409 says the card was sent elsewhere
+  const refresh = useCallback(() => {
+    api.card(id).then(setView, () => {})
+  }, [id, setView])
+
   if (load.kind === 'loading') return <p className="muted" aria-live="polite">Loading card…</p>
   if (load.kind === 'error') {
     return (
@@ -58,11 +65,35 @@ export function CardScreen({ id }: { id: string }) {
       </div>
     )
   }
+  // a new key when the card becomes sent resets the draft to the frozen copy
+  return <LoadedCard key={load.view.sent ? 'sent' : 'open'} view={load.view} setView={setView} refresh={refresh} />
+}
 
-  const { view } = load
+function SaveBar({ save, retry }: { save: SaveState; retry: () => void }) {
+  if (save.kind === 'error') {
+    return (
+      <div className="error-box save-error" role="alert">
+        <span>{save.message}</span>
+        {save.status !== 409 && <button type="button" className="btn" onClick={retry}>Retry save</button>}
+      </div>
+    )
+  }
+  const text =
+    save.kind === 'pending' ? 'Unsaved changes…'
+    : save.kind === 'saving' ? 'Saving…'
+    : save.kind === 'saved' ? `Saved ${save.at.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`
+    : 'Changes save automatically.'
+  const cls = save.kind === 'saved' ? ' is-saved' : save.kind === 'pending' || save.kind === 'saving' ? ' is-busy' : ''
+  return <p className={`savebar${cls}`} aria-live="polite"><span className="dot" aria-hidden="true" />{text}</p>
+}
+
+function LoadedCard({ view, setView, refresh }: { view: CardView; setView: (v: CardView) => void; refresh: () => void }) {
   const { card } = view
   const verified = card.status === 'verified'
   const cited = new Set(verified ? (card.cited_facts ?? []).map((f) => f.fact) : [])
+  const editable = view.can_edit
+  const { draft, update, save, retry } = useDraft(view, setView, refresh)
+  const edit = { view, verified, draft, editable, update }
 
   return (
     <article className="card-screen">
@@ -81,6 +112,10 @@ export function CardScreen({ id }: { id: string }) {
           <div><dt>Engine</dt><dd><StatusChip status={card.status} /></dd></div>
         </dl>
       </header>
+
+      {editable
+        ? <SaveBar save={save} retry={() => void retry()} />
+        : !view.sent && <p className="readonly-note">Read only. Only the card’s owner can change it.</p>}
 
       {!verified && (
         <div className="banner banner-warn" role="status">
@@ -102,11 +137,11 @@ export function CardScreen({ id }: { id: string }) {
         </div>
       )}
 
-      <CardTop view={view} verified={verified} />
+      <CardTop {...edit} />
 
       <div className="card-cols">
         <ChartPanel caseId={card.case_id} chart={card.chart} citedIds={cited} />
-        <PlanPanel view={view} verified={verified} />
+        <PlanPanel {...edit} />
       </div>
     </article>
   )

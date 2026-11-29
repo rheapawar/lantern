@@ -1,13 +1,61 @@
-import type { CardView } from '../api/schema'
+import type { CardView, SpecialistInput, Tier } from '../api/schema'
 import { TierBadge } from '../ui/badges'
 import { TIER_LABEL } from '../queue/format'
 import { Source } from './Source'
 
+const TIERS: Tier[] = ['emergent', 'urgent', 'soon', 'routine']
+const rank = (t: Tier) => TIERS.indexOf(t)
+
+interface Props {
+  view: CardView
+  verified: boolean
+  draft: SpecialistInput
+  editable: boolean
+  update: (patch: Partial<SpecialistInput>) => void
+}
+
+// The specialist confirms urgency by picking a tier. Any tier is allowed (the specialist decides);
+// below the checklist floor gets a plain note, not a block.
+function ConfirmUrgency({ view, draft, editable, update }: Props) {
+  const u = view.card.urgency
+  const confirmed = draft.urgency_confirmed ?? null
+  if (!editable) {
+    return confirmed
+      ? <strong>Confirmed {TIER_LABEL[confirmed]}</strong>
+      : <span className="muted">Not confirmed yet. The owner confirms urgency before sending.</span>
+  }
+  return (
+    <fieldset className="confirm">
+      <legend className="sr-only">Confirm urgency</legend>
+      <div className="confirm-opts">
+        {TIERS.map((t) => (
+          <label key={t} className={`confirm-opt confirm-${t}${confirmed === t ? ' is-on' : ''}`}>
+            <input
+              type="radio"
+              name={`urgency-${view.card.case_id}`}
+              checked={confirmed === t}
+              onChange={() => update({ urgency_confirmed: t })}
+            />
+            {TIER_LABEL[t]}{t === u.final && <span className="confirm-k"> (card)</span>}
+          </label>
+        ))}
+      </div>
+      {!confirmed && <p className="confirm-note muted">Pick a tier to confirm. Needed before sending.</p>}
+      {confirmed && rank(confirmed) > rank(u.floor) && (
+        <p className="confirm-note confirm-below" role="status">
+          <span aria-hidden="true">!</span> {TIER_LABEL[confirmed]} is below the checklist floor ({TIER_LABEL[u.floor]}).
+          The checklist flags are listed below.
+        </p>
+      )}
+    </fieldset>
+  )
+}
+
 // PCP note in their own words, then the urgency decision and where it came from.
-export function CardTop({ view, verified }: { view: CardView; verified: boolean }) {
+export function CardTop(props: Props) {
+  const { view, verified } = props
   const { card } = view
   const u = card.urgency
-  const confirmed = view.specialist.urgency_confirmed
 
   return (
     <div className="card-top">
@@ -49,11 +97,7 @@ export function CardTop({ view, verified }: { view: CardView; verified: boolean 
           <dt>{verified ? 'Model’s reason' : 'Reason'}</dt>
           <dd>{u.reason}</dd>
           <dt>Specialist</dt>
-          <dd>
-            {confirmed
-              ? <strong>Confirmed {TIER_LABEL[confirmed]}</strong>
-              : <span className="muted">Not confirmed yet — the specialist confirms urgency before sending.</span>}
-          </dd>
+          <dd><ConfirmUrgency {...props} /></dd>
         </dl>
 
         {u.checklist_flags && u.checklist_flags.length > 0 && (
