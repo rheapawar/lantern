@@ -40,6 +40,14 @@
             "title": "Chart",
             "type": "array"
           },
+          "chart_groups": {
+            "description": "display order for chart facts",
+            "items": {
+              "$ref": "#/components/schemas/ChartGroup"
+            },
+            "title": "Chart Groups",
+            "type": "array"
+          },
           "cited_facts": {
             "items": {
               "$ref": "#/components/schemas/CitedFact"
@@ -48,7 +56,7 @@
             "type": "array"
           },
           "contract_version": {
-            "default": "0.3",
+            "default": "0.5",
             "title": "Contract Version",
             "type": "string"
           },
@@ -248,6 +256,17 @@
             "title": "Received At",
             "type": "string"
           },
+          "referred_by": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UserRef"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "the PCP who submitted it (None for imported cases)"
+          },
           "requested_specialist": {
             "anyOf": [
               {
@@ -323,6 +342,18 @@
             "title": "Found",
             "type": "boolean"
           },
+          "group": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "this reason's pathway group (first match, in chart_groups order); None = in no group: show under 'Other chart facts'",
+            "title": "Group"
+          },
           "id": {
             "description": "pathway fact id",
             "title": "Id",
@@ -346,6 +377,42 @@
           "found"
         ],
         "title": "ChartFact",
+        "type": "object"
+      },
+      "ChartGroup": {
+        "additionalProperties": false,
+        "description": "A pathway decision-fact group for this referral reason, in display order (copied from the pathway).",
+        "properties": {
+          "facts": {
+            "description": "pathway fact ids, in pathway order",
+            "items": {
+              "type": "string"
+            },
+            "title": "Facts",
+            "type": "array"
+          },
+          "group": {
+            "title": "Group",
+            "type": "string"
+          },
+          "why": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "one line: why these facts matter for this referral",
+            "title": "Why"
+          }
+        },
+        "required": [
+          "group",
+          "facts"
+        ],
+        "title": "ChartGroup",
         "type": "object"
       },
       "ChartItem": {
@@ -520,6 +587,57 @@
           "facts"
         ],
         "title": "DecisionGroup",
+        "type": "object"
+      },
+      "DemoPatient": {
+        "additionalProperties": false,
+        "description": "A synthetic patient a PCP can refer in the demo (their chart is already built and cut at a date).",
+        "properties": {
+          "age": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Age"
+          },
+          "conditions": {
+            "description": "active conditions, for picking",
+            "items": {
+              "type": "string"
+            },
+            "title": "Conditions",
+            "type": "array"
+          },
+          "patient_id": {
+            "title": "Patient Id",
+            "type": "string"
+          },
+          "referral_date": {
+            "description": "the chart is cut here; Lantern sees nothing after it",
+            "title": "Referral Date",
+            "type": "string"
+          },
+          "sex": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sex"
+          }
+        },
+        "required": [
+          "patient_id",
+          "referral_date"
+        ],
+        "title": "DemoPatient",
         "type": "object"
       },
       "EventIn": {
@@ -774,6 +892,17 @@
               }
             ],
             "title": "Urgency Confirmed"
+          },
+          "urgency_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Urgency Note"
           }
         },
         "title": "InputPatch",
@@ -791,10 +920,27 @@
                 "type": "null"
               }
             ],
+            "description": "the new card, once done",
             "title": "Case Id"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "why it failed (e.g. out of API quota, server restarted)",
+            "title": "Error"
           },
           "job_id": {
             "title": "Job Id",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
             "type": "string"
           },
           "status": {
@@ -806,11 +952,22 @@
             ],
             "title": "Status",
             "type": "string"
+          },
+          "submitted_at": {
+            "format": "date-time",
+            "title": "Submitted At",
+            "type": "string"
+          },
+          "submitted_by": {
+            "$ref": "#/components/schemas/UserRef"
           }
         },
         "required": [
           "job_id",
-          "status"
+          "status",
+          "reason",
+          "submitted_by",
+          "submitted_at"
         ],
         "title": "Job",
         "type": "object"
@@ -961,6 +1118,179 @@
         "title": "OptionRow",
         "type": "object"
       },
+      "PcpReferral": {
+        "additionalProperties": false,
+        "description": "One referral in the PCP's own list: where it is, and the reply once there is one.",
+        "properties": {
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "handled_by": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UserRef"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "the owning specialist, once assigned"
+          },
+          "reason_label": {
+            "title": "Reason Label",
+            "type": "string"
+          },
+          "reply": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PcpReply"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "requested_specialist": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UserRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state": {
+            "enum": [
+              "new",
+              "in_progress",
+              "waiting_on_pcp",
+              "sent"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "submitted_at": {
+            "format": "date-time",
+            "title": "Submitted At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "case_id",
+          "reason_label",
+          "submitted_at",
+          "state"
+        ],
+        "title": "PcpReferral",
+        "type": "object"
+      },
+      "PcpReply": {
+        "additionalProperties": false,
+        "description": "What the specialist sent back, as the PCP sees it.",
+        "properties": {
+          "at": {
+            "format": "date-time",
+            "title": "At",
+            "type": "string"
+          },
+          "by": {
+            "$ref": "#/components/schemas/UserRef"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          },
+          "options_chosen": {
+            "description": "interim options the specialist chose",
+            "items": {
+              "type": "string"
+            },
+            "title": "Options Chosen",
+            "type": "array"
+          },
+          "outcome": {
+            "enum": [
+              "book_visit",
+              "econsult_answer",
+              "redirect",
+              "request_info"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          },
+          "plan_text": {
+            "default": "",
+            "title": "Plan Text",
+            "type": "string"
+          },
+          "question": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "request_info: what the specialist needs",
+            "title": "Question"
+          },
+          "redirect_to": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "redirect: the fit (e.g. another subspecialty)",
+            "title": "Redirect To"
+          },
+          "tests_requested": {
+            "description": "test names to do before the visit",
+            "items": {
+              "type": "string"
+            },
+            "title": "Tests Requested",
+            "type": "array"
+          },
+          "urgency": {
+            "anyOf": [
+              {
+                "enum": [
+                  "emergent",
+                  "urgent",
+                  "soon",
+                  "routine"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "the urgency the specialist confirmed",
+            "title": "Urgency"
+          }
+        },
+        "required": [
+          "outcome",
+          "at",
+          "by"
+        ],
+        "title": "PcpReply",
+        "type": "object"
+      },
       "Provenance": {
         "additionalProperties": false,
         "properties": {
@@ -1086,6 +1416,17 @@
             "title": "Reason Label",
             "type": "string"
           },
+          "referred_by": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UserRef"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "the PCP who submitted it (None for imported cases)"
+          },
           "requested_specialist": {
             "anyOf": [
               {
@@ -1158,11 +1499,33 @@
         "title": "QueueRow",
         "type": "object"
       },
+      "ReasonOption": {
+        "additionalProperties": false,
+        "description": "A referral reason a PCP can pick (from the pathway).",
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label"
+        ],
+        "title": "ReasonOption",
+        "type": "object"
+      },
       "ReferralIn": {
         "additionalProperties": false,
-        "description": "Live demo (not built yet): a note + a synthetic patient in, a card out.",
+        "description": "A PCP's referral: a note for one of the demo patients (GET /referrals/patients). Stands in for the\nreferral order an EHR would send; the pipeline turns it into a card in the background.",
         "properties": {
           "note": {
+            "maxLength": 4000,
+            "minLength": 20,
             "title": "Note",
             "type": "string"
           },
@@ -1171,15 +1534,9 @@
             "type": "string"
           },
           "reason": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Reason"
+            "description": "a pathway referral reason id (pathways/<specialty>.json -> reasons)",
+            "title": "Reason",
+            "type": "string"
           },
           "requested_specialist": {
             "anyOf": [
@@ -1190,13 +1547,14 @@
                 "type": "null"
               }
             ],
-            "description": "user id",
+            "description": "user id of a specialist the PCP asks for",
             "title": "Requested Specialist"
           }
         },
         "required": [
           "patient_id",
-          "note"
+          "note",
+          "reason"
         ],
         "title": "ReferralIn",
         "type": "object"
@@ -1412,6 +1770,12 @@
               }
             ],
             "title": "Urgency Confirmed"
+          },
+          "urgency_note": {
+            "default": "",
+            "description": "why, when urgency_confirmed is below the red-flag floor (required to send then; kept for re-evaluating decisions)",
+            "title": "Urgency Note",
+            "type": "string"
           }
         },
         "title": "SpecialistInput",
@@ -1798,7 +2162,8 @@
           "role": {
             "enum": [
               "triage_lead",
-              "specialist"
+              "specialist",
+              "pcp"
             ],
             "title": "Role",
             "type": "string"
@@ -1945,7 +2310,7 @@
     },
     "/cards/{case_id}/assign": {
       "post": {
-        "description": "Triage lead only.",
+        "description": "Triage lead only; not after sending. The new owner is dropped from the tags.",
         "operationId": "assign_cards__case_id__assign_post",
         "parameters": [
           {
@@ -1995,7 +2360,7 @@
     },
     "/cards/{case_id}/comments": {
       "post": {
-        "description": "Anyone who can open the card.",
+        "description": "Anyone who can open the card; still allowed after sending.",
         "operationId": "comment_cards__case_id__comments_post",
         "parameters": [
           {
@@ -2045,7 +2410,7 @@
     },
     "/cards/{case_id}/send": {
       "post": {
-        "description": "Owner only. Needs confirmed urgency; econsult_answer needs plan text; redirect_to must be a fit choice.\nrequest_info keeps the card editable; the other outcomes lock it.",
+        "description": "Owner only. Needs confirmed urgency (and an urgency note if it is below the red-flag floor);\neconsult_answer needs plan text; redirect_to must be a fit choice.\nrequest_info keeps the card editable; the other outcomes lock it.",
         "operationId": "send_cards__case_id__send_post",
         "parameters": [
           {
@@ -2095,7 +2460,7 @@
     },
     "/cards/{case_id}/specialist": {
       "put": {
-        "description": "Owner only, not after sending. Ids must be on this card.",
+        "description": "Owner only, not after sending. Ids must be on this card. A draft may lack the urgency note; send checks it.",
         "operationId": "save_input_cards__case_id__specialist_put",
         "parameters": [
           {
@@ -2145,7 +2510,7 @@
     },
     "/cards/{case_id}/suggestions": {
       "post": {
-        "description": "Tagged specialists only; the owner edits directly.",
+        "description": "Tagged specialists only (the owner edits directly); not after sending. Ids must be on this card.",
         "operationId": "suggest_cards__case_id__suggestions_post",
         "parameters": [
           {
@@ -2195,7 +2560,7 @@
     },
     "/cards/{case_id}/suggestions/{sid}/{decision}": {
       "post": {
-        "description": "Owner only; a suggestion is decided once.",
+        "description": "Owner only; not after sending; a suggestion is decided once. Accepting merges it into the owner's input.",
         "operationId": "decide_cards__case_id__suggestions__sid___decision__post",
         "parameters": [
           {
@@ -2257,7 +2622,7 @@
     },
     "/cards/{case_id}/tags": {
       "post": {
-        "description": "Owner or triage lead.",
+        "description": "Owner or triage lead; still allowed after sending. Tagging the owner is refused; re-tagging is a no-op.",
         "operationId": "add_tag_cards__case_id__tags_post",
         "parameters": [
           {
@@ -2307,7 +2672,7 @@
     },
     "/cards/{case_id}/tags/{user_id}": {
       "delete": {
-        "description": "Owner, triage lead, or the tagged person themselves.",
+        "description": "Owner, triage lead, or the tagged person themselves; still allowed after sending.",
         "operationId": "remove_tag_cards__case_id__tags__user_id__delete",
         "parameters": [
           {
@@ -2356,7 +2721,7 @@
     },
     "/events": {
       "post": {
-        "description": "Anyone signed in; an event about a card needs permission to open that card.",
+        "description": "Anyone signed in; an event about a card needs permission to open that card. Server time is stored too.",
         "operationId": "event_events_post",
         "requestBody": {
           "content": {
@@ -2406,7 +2771,7 @@
     },
     "/queue": {
       "get": {
-        "description": "Rows sorted by tier (emergent first), then longest wait. 'unassigned' is for triage leads only.",
+        "description": "Rows sorted by tier (emergent first), then longest wait. 'unassigned' and 'all' are for triage leads only.",
         "operationId": "queue_queue_get",
         "parameters": [
           {
@@ -2472,6 +2837,7 @@
     },
     "/referrals": {
       "post": {
+        "description": "PCPs only. Queues a background job: retriever -> red-flag floor -> LLM -> verifier -> card in the queue.",
         "operationId": "new_referral_referrals_post",
         "requestBody": {
           "content": {
@@ -2508,8 +2874,78 @@
         "summary": "New Referral"
       }
     },
+    "/referrals/mine": {
+      "get": {
+        "description": "PCPs: the referrals they submitted - where each is, and the specialist's reply once sent.",
+        "operationId": "my_referrals_referrals_mine_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PcpReferral"
+                  },
+                  "title": "Response My Referrals Referrals Mine Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "My Referrals"
+      }
+    },
+    "/referrals/patients": {
+      "get": {
+        "description": "PCPs (and triage leads): the synthetic patients a referral can be written for.",
+        "operationId": "demo_patients_referrals_patients_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/DemoPatient"
+                  },
+                  "title": "Response Demo Patients Referrals Patients Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Demo Patients"
+      }
+    },
+    "/referrals/reasons": {
+      "get": {
+        "description": "PCPs (and triage leads): the referral reasons to choose from, in pathway order.",
+        "operationId": "referral_reasons_referrals_reasons_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ReasonOption"
+                  },
+                  "title": "Response Referral Reasons Referrals Reasons Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Referral Reasons"
+      }
+    },
     "/referrals/{job_id}": {
       "get": {
+        "description": "The PCP who submitted it (or a triage lead): queued / running / done (with the case id) / failed.",
         "operationId": "referral_job_referrals__job_id__get",
         "parameters": [
           {

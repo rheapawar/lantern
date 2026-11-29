@@ -1,0 +1,19 @@
+[
+ {
+  "case_id": "live-1ab538",
+  "reason_label": "Heart failure symptoms",
+  "submitted_at": "2026-11-29T08:09:20.034622Z",
+  "state": "new",
+  "requested_specialist": {
+   "id": "dr-haddad",
+   "name": "Dr. Haddad",
+   "subspecialty": "heart_failure"
+  },
+  "handled_by": {
+   "id": "dr-haddad",
+   "name": "Dr. Haddad",
+   "subspecialty": "heart_failure"
+  },
+  "reply": null
+ }
+]

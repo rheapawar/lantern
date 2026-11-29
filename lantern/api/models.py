@@ -15,7 +15,7 @@ from lantern.card import Card, SpecialistInput, Tier
 
 API_VERSION = "0.1"
 
-Role = Literal["triage_lead", "specialist"]
+Role = Literal["triage_lead", "specialist", "pcp"]   # pcp: the thin EHR stand-in (submit, track, read the reply)
 CardState = Literal["new", "in_progress", "waiting_on_pcp", "sent"]
 Outcome = Literal["book_visit", "econsult_answer", "redirect", "request_info"]
 EventType = Literal["queue_viewed", "card_opened", "card_closed", "source_viewed"]
@@ -54,6 +54,7 @@ class QueueRow(_M):
     days_waiting: int
     owner: Optional[UserRef] = None
     requested_specialist: Optional[UserRef] = None
+    referred_by: Optional[UserRef] = Field(None, description="the PCP who submitted it (None for imported cases)")
     tagged: list[UserRef] = Field(default_factory=list)
     my_relation: Literal["owner", "tagged", "none"] = "none"
 
@@ -97,6 +98,7 @@ class InputPatch(_M):
     interim_plan_text: Optional[str] = None
     chosen_fit: Optional[str] = None
     urgency_confirmed: Optional[Tier] = None
+    urgency_note: Optional[str] = None
 
 
 class SuggestionIn(_M):
@@ -155,6 +157,7 @@ class CardView(_M):
     days_waiting: int
     owner: Optional[UserRef] = None
     requested_specialist: Optional[UserRef] = None
+    referred_by: Optional[UserRef] = Field(None, description="the PCP who submitted it (None for imported cases)")
     tags: list[Tag] = Field(default_factory=list)
     tag_suggestions: list[TagSuggestion] = Field(default_factory=list)
     specialist: SpecialistInput
@@ -174,14 +177,59 @@ class EventIn(_M):
 
 
 class ReferralIn(_M):
-    """Live demo (not built yet): a note + a synthetic patient in, a card out."""
+    """A PCP's referral: a note for one of the demo patients (GET /referrals/patients). Stands in for the
+    referral order an EHR would send; the pipeline turns it into a card in the background."""
     patient_id: str
-    note: str
-    reason: Optional[str] = None
-    requested_specialist: Optional[str] = Field(None, description="user id")
+    note: str = Field(min_length=20, max_length=4000)
+    reason: str = Field(description="a pathway referral reason id (pathways/<specialty>.json -> reasons)")
+    requested_specialist: Optional[str] = Field(None, description="user id of a specialist the PCP asks for")
 
 
 class Job(_M):
     job_id: str
     status: Literal["queued", "running", "done", "failed"]
-    case_id: Optional[str] = None
+    case_id: Optional[str] = Field(None, description="the new card, once done")
+    error: Optional[str] = Field(None, description="why it failed (e.g. out of API quota, server restarted)")
+    reason: str
+    submitted_by: UserRef
+    submitted_at: datetime
+
+
+class ReasonOption(_M):
+    """A referral reason a PCP can pick (from the pathway)."""
+    id: str
+    label: str
+
+
+class DemoPatient(_M):
+    """A synthetic patient a PCP can refer in the demo (their chart is already built and cut at a date)."""
+    patient_id: str
+    age: Optional[int] = None
+    sex: Optional[str] = None
+    conditions: list[str] = Field(default_factory=list, description="active conditions, for picking")
+    referral_date: str = Field(description="the chart is cut here; Lantern sees nothing after it")
+
+
+class PcpReply(_M):
+    """What the specialist sent back, as the PCP sees it."""
+    outcome: Outcome
+    at: datetime
+    by: UserRef
+    urgency: Optional[Tier] = Field(None, description="the urgency the specialist confirmed")
+    question: Optional[str] = Field(None, description="request_info: what the specialist needs")
+    message: Optional[str] = None
+    redirect_to: Optional[str] = Field(None, description="redirect: the fit (e.g. another subspecialty)")
+    plan_text: str = ""
+    tests_requested: list[str] = Field(default_factory=list, description="test names to do before the visit")
+    options_chosen: list[str] = Field(default_factory=list, description="interim options the specialist chose")
+
+
+class PcpReferral(_M):
+    """One referral in the PCP's own list: where it is, and the reply once there is one."""
+    case_id: str
+    reason_label: str
+    submitted_at: datetime
+    state: CardState
+    requested_specialist: Optional[UserRef] = None
+    handled_by: Optional[UserRef] = Field(None, description="the owning specialist, once assigned")
+    reply: Optional[PcpReply] = None

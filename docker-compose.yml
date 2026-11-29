@@ -1,0 +1,20 @@
+# Local Postgres for Lantern (synthetic data only).  docker compose up -d   |  wipe: docker compose down -v
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: lantern
+      POSTGRES_PASSWORD: ${LANTERN_DB_PASSWORD:-lantern-dev}
+      POSTGRES_DB: lantern
+    ports:
+      - "127.0.0.1:5432:5432"          # only reachable from this machine
+    volumes:
+      - lantern-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lantern -d lantern"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  lantern-pgdata:

@@ -1,0 +1,29 @@
+[
+ {
+  "case_id": "c001",
+  "tier": "urgent",
+  "advise_er": false,
+  "age": 70,
+  "sex": "female",
+  "reason_label": "Chest pain",
+  "summary": "70-year-old woman with diabetes and hypertension; new, increasingly frequent exertional chest tightness relieved by rest.",
+  "status": "verified",
+  "state": "new",
+  "days_waiting": 3,
+  "owner": {
+   "id": "dr-okafor",
+   "name": "Dr. Okafor",
+   "subspecialty": "general_cardiology"
+  },
+  "requested_specialist": null,
+  "referred_by": null,
+  "tagged": [
+   {
+    "id": "dr-haddad",
+    "name": "Dr. Haddad",
+    "subspecialty": "heart_failure"
+   }
+  ],
+  "my_relation": "tagged"
+ }
+]

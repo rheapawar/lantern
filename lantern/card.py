@@ -20,7 +20,7 @@ from typing import Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
-CONTRACT_VERSION = "0.3"   # 0.3: requested_specialist
+CONTRACT_VERSION = "0.5"   # 0.3: requested_specialist; 0.4: SpecialistInput.urgency_note; 0.5: chart groups
 
 Tier = Literal["emergent", "urgent", "soon", "routine"]
 TIER_ORDER = ("emergent", "urgent", "soon", "routine")          # same as pathway tier_order
@@ -51,6 +51,15 @@ class ChartFact(_M):
     text: str
     found: bool
     items: list[ChartItem] = Field(default_factory=list)
+    group: Optional[str] = Field(None, description="this reason's pathway group (first match, in chart_groups "
+                                                   "order); None = in no group: show under 'Other chart facts'")
+
+
+class ChartGroup(_M):
+    """A pathway decision-fact group for this referral reason, in display order (copied from the pathway)."""
+    group: str
+    why: Optional[str] = Field(None, description="one line: why these facts matter for this referral")
+    facts: list[str] = Field(description="pathway fact ids, in pathway order")
 
 
 class CitedFact(_M):
@@ -150,6 +159,8 @@ class SpecialistInput(_M):
     interim_plan_text: str = ""
     chosen_fit: Optional[str] = None
     urgency_confirmed: Optional[Tier] = None
+    urgency_note: str = Field("", description="why, when urgency_confirmed is below the red-flag floor "
+                                              "(required to send then; kept for re-evaluating decisions)")
 
 
 class Provenance(_M):
@@ -180,6 +191,7 @@ class Card(_M):
 
     urgency: Urgency
     chart: list[ChartFact]
+    chart_groups: list[ChartGroup] = Field(default_factory=list, description="display order for chart facts")
     cited_facts: list[CitedFact] = Field(default_factory=list)
     tests: list[TestRow]
     options: list[OptionRow]
@@ -241,6 +253,13 @@ def build_card(case, prep, outcome, pathway, provenance) -> Card:
         options.append(OptionRow(id=oid, text=o["text"], kind=o.get("kind"), decision_facts=o.get("decision_facts", []),
                                  relevant=a.get("relevant"), why=a.get("why"), depends_on=a.get("depends_on", [])))
 
+    groups = [{"group": g["group"], "why": g.get("why"), "facts": list(g.get("facts", []))}
+              for g in r.get("decision_facts", [])]
+    fact_group = {}
+    for g in groups:                                   # first group wins when a fact is in several
+        for fid in g["facts"]:
+            fact_group.setdefault(fid, g["group"])
+
     attempts = outcome.get("attempts", [])
     last_check = next((a.get("check") for a in reversed(attempts) if a.get("check")), None) or {}
     return Card(
@@ -254,7 +273,8 @@ def build_card(case, prep, outcome, pathway, provenance) -> Card:
                         checklist_flags=[FlagHit(**{k: h.get(k) for k in ("id", "tier", "text")},
                                                  why=h.get("why") or []) for h in prep["flags"]],
                         model_flags=ans.get("urgency_flags", []), advise_er=(final == "emergent")),
-        chart=list(ctx["facts"].values()), cited_facts=ans.get("facts", []), tests=tests, options=options,
+        chart=[{**f, "group": fact_group.get(f["id"])} for f in ctx["facts"].values()],
+        chart_groups=groups, cited_facts=ans.get("facts", []), tests=tests, options=options,
         hints=prep.get("hints", []),
         fit=Fit(suggested=ans.get("fit"), reason=ans.get("fit_reason"),
                 choices={f: pathway["fits"][f] for f in r["fit_choices"]}, routing=prep.get("routes", [])),

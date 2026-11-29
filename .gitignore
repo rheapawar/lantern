@@ -23,3 +23,6 @@ runs/
 
 # held-out selection lists hold later diagnoses (answer key) - keep them in ../lantern-heldout
 selection/heldout*.csv
+
+# real emails for real sign-in (lantern/api/auth.py uses it when present)
+config/users.local.yaml

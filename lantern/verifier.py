@@ -6,10 +6,13 @@ model side - every check is re-done here.
 Errors reject the answer (one retry with the errors, then "needs manual review"); warnings are shown.
 Whatever the model says, the final urgency is max(floor, model urgency) - red flags can only raise it.
 """
+import functools
+import os
 import re
 from datetime import date
 
 import jsonschema
+import yaml
 
 from lantern.retriever import cited_refs
 
@@ -146,6 +149,41 @@ def _known_doses(context, note):
     return {(float(m.group(1)), m.group(2).lower().rstrip("s")) for t in texts for m in DOSE.finditer(t)}
 
 
+@functools.lru_cache(maxsize=1)
+def instruction_phrases():
+    """config/verifier.yaml: patient-disposition phrases the model may not write ('call 911', 'by ambulance'...)."""
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config", "verifier.yaml")
+    with open(path) as fh:
+        return tuple(p.lower() for p in yaml.safe_load(fh).get("instruction_phrases", []))
+
+
+def _norm_text(text):
+    return " ".join(text.lower().replace("\u2019", "'").split())
+
+
+def disposition_errors(answer, note, phrases=None):
+    """Errors for patient instructions about where to go / how to get there. Allowed in a cited fact's statement
+    only when the note itself says it, and never flagged inside a question."""
+    phrases = instruction_phrases() if phrases is None else phrases
+    note_n = _norm_text(note)
+    errs = []
+    for field, text in _free_text(answer):
+        is_fact = field.startswith("facts/") and field.endswith("/statement")
+        for c in CLAUSE.findall(text):
+            if c.strip().endswith("?") or QUESTION_START.match(c):
+                continue
+            cn = _norm_text(c)
+            for p in phrases:
+                if re.search(r"(?<![a-z0-9])" + re.escape(p) + r"(?![a-z0-9])", cn):
+                    if is_fact and p in note_n:
+                        continue                   # the PCP's own words, reported as a fact
+                    errs.append(f"{field}: '{c.strip()[:80]}' tells the patient where to go ('{p}') - explain why, "
+                                "don't instruct; the card shows 'advise ER now' itself and ER advice is the "
+                                "specialist's choice")
+                    break
+    return errs
+
+
 def plan_errors(answer, context, note, meds):
     """Errors for doses not in the chart/note and for treatment instructions in free text."""
     errs = []
@@ -238,6 +276,7 @@ def verify(answer, request, context, pathway, reason, floor, note, meds=None, fi
 
     # facilitate, don't draft
     errors += plan_errors(answer, context, note, meds or GENERAL_MED_WORDS + pathway.get("plan_check_terms", []))
+    errors += disposition_errors(answer, note)
 
     # warnings: checklist flags the model left out; tests left unticked that are not done / out of date
     for fid in [f for f in fired_flags if f not in answer["urgency_flags"]]:
