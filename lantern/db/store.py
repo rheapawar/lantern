@@ -12,7 +12,7 @@ import uuid
 
 from sqlalchemy import delete, select
 
-from lantern.api.store import Record, now
+from lantern.api.store import Record, now, starting_input
 from lantern.card import Card, SpecialistInput
 from lantern.db.engine import make_engine, make_sessionmaker
 from lantern.db.models import (CardRow, CommentRow, EventRow, JobRow, Referral, SendRow, SuggestionRow, TagRow)
@@ -41,7 +41,7 @@ class PostgresStore:
                                requested_specialist=card.requested_specialist,
                                received_at=received_at or now(), state="new",
                                owner=owner or card.requested_specialist, referred_by=referred_by,
-                               specialist=SpecialistInput().model_dump())
+                               specialist=starting_input(card).model_dump(mode="json"))
                 s.add(ref)
                 s.flush()
             row = s.get(CardRow, card.case_id) or CardRow(case_id=card.case_id)

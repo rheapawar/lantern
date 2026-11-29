@@ -17,6 +17,12 @@ def now():
     return dt.datetime.now(dt.timezone.utc)
 
 
+def starting_input(card: Card) -> SpecialistInput:
+    """A new card's specialist input: the pathway's pre-ticked tests start ticked (contract request 2), so an
+    untouched card and 'specialist unticked everything' are different saved states. Nothing else is pre-filled."""
+    return SpecialistInput(selected_tests=[t.id for t in card.tests if t.prechecked])
+
+
 class Record:
     def __init__(self, card: Card, received_at):
         self.card = card
@@ -26,7 +32,7 @@ class Record:
         self.requested = card.requested_specialist
         self.referred_by = None   # PCP user id, for referrals submitted through POST /referrals
         self.tags = []            # dicts: user, by, at, note
-        self.specialist = SpecialistInput()
+        self.specialist = starting_input(card)
         self.comments = []
         self.suggestions = []
         self.sent = None

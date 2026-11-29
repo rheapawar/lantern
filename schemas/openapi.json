@@ -40,6 +40,14 @@
             "title": "Chart",
             "type": "array"
           },
+          "chart_groups": {
+            "description": "display order for chart facts",
+            "items": {
+              "$ref": "#/components/schemas/ChartGroup"
+            },
+            "title": "Chart Groups",
+            "type": "array"
+          },
           "cited_facts": {
             "items": {
               "$ref": "#/components/schemas/CitedFact"
@@ -48,7 +56,7 @@
             "type": "array"
           },
           "contract_version": {
-            "default": "0.4",
+            "default": "0.5",
             "title": "Contract Version",
             "type": "string"
           },
@@ -334,6 +342,18 @@
             "title": "Found",
             "type": "boolean"
           },
+          "group": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "this reason's pathway group (first match, in chart_groups order); None = in no group: show under 'Other chart facts'",
+            "title": "Group"
+          },
           "id": {
             "description": "pathway fact id",
             "title": "Id",
@@ -357,6 +377,42 @@
           "found"
         ],
         "title": "ChartFact",
+        "type": "object"
+      },
+      "ChartGroup": {
+        "additionalProperties": false,
+        "description": "A pathway decision-fact group for this referral reason, in display order (copied from the pathway).",
+        "properties": {
+          "facts": {
+            "description": "pathway fact ids, in pathway order",
+            "items": {
+              "type": "string"
+            },
+            "title": "Facts",
+            "type": "array"
+          },
+          "group": {
+            "title": "Group",
+            "type": "string"
+          },
+          "why": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "one line: why these facts matter for this referral",
+            "title": "Why"
+          }
+        },
+        "required": [
+          "group",
+          "facts"
+        ],
+        "title": "ChartGroup",
         "type": "object"
       },
       "ChartItem": {

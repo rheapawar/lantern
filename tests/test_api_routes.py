@@ -150,6 +150,19 @@ class GetCard(StoreMixin, unittest.TestCase):
     def test_outsider_gets_403(self):
         self.assertEqual(self.get("x2", "dr-chen").status_code, 403)          # x2 is dr-okafor's
 
+    def test_new_card_starts_with_the_pathway_preticks(self):
+        v = self.get("x2", "dr-okafor").json()
+        pre = [t["id"] for t in v["card"]["tests"] if t["prechecked"]]
+        self.assertTrue(pre)
+        self.assertEqual(v["specialist"]["selected_tests"], pre)
+        self.assertEqual(v["specialist"]["selected_options"], [])                # options are never pre-ticked
+
+    def test_chart_groups_come_with_the_card(self):
+        c = self.get("x2", "dr-okafor").json()["card"]
+        self.assertTrue(c["chart_groups"])
+        names = [g["group"] for g in c["chart_groups"]]
+        self.assertTrue(all(f["group"] in names for f in c["chart"] if f["group"]))
+
     def test_owner(self):
         v = self.get("x2", "dr-okafor").json()
         self.assertEqual((v["my_relation"], v["can_edit"], v["can_assign"]), ("owner", True, False))
@@ -340,9 +353,10 @@ class CommentsAndSuggestions(StoreMixin, unittest.TestCase):
         sid = self.post("/cards/x2/suggestions", "dr-haddad", changes={"selected_tests": [self.t]}).json()[
             "suggestions"][0]["id"]
         self.assertEqual(self.post(f"/cards/x2/suggestions/nope/accept", "dr-okafor").status_code, 404)
+        pre = [t.id for t in self.card.tests if t.prechecked]                    # the input a new card starts with
         v = self.post(f"/cards/x2/suggestions/{sid}/reject", "dr-okafor").json()
         self.assertEqual((v["suggestions"][0]["status"], v["specialist"]["selected_tests"], v["state"]),
-                         ("rejected", [], "new"))
+                         ("rejected", pre, "new"))
         self.assertEqual(self.post(f"/cards/x2/suggestions/{sid}/accept", "dr-okafor").status_code, 409)
 
     def test_no_deciding_after_sending(self):
