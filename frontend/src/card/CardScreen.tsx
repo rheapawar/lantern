@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api, ApiError } from '../api/client'
-import type { CardView } from '../api/schema'
+import type { CardView, SpecialistInput } from '../api/schema'
 import { track } from '../events'
 import { STATE_LABEL, ageSex, daysLabel, statusLabel } from '../queue/format'
 import { StatusChip } from '../ui/badges'
 import { CardTop } from './CardTop'
 import { ChartPanel } from './ChartPanel'
 import { PlanPanel } from './PlanPanel'
-import { useDraft, type SaveState } from './useDraft'
+import { Collab } from './Collab'
+import { diffInput, isEmptyPatch } from './suggest'
+import { initialDraft, useDraft, type SaveState } from './useDraft'
 import './card.css'
 
 type Load = { kind: 'loading' } | { kind: 'ok'; view: CardView } | { kind: 'error'; message: string }
@@ -19,7 +21,7 @@ const OUTCOME_LABEL = {
   request_info: 'Asked the PCP for information',
 } as const
 
-export function CardScreen({ id }: { id: string }) {
+export function CardScreen({ id, meId }: { id: string; meId: string }) {
   const [load, setLoad] = useState<Load>({ kind: 'loading' })
 
   useEffect(() => {
@@ -68,10 +70,11 @@ export function CardScreen({ id }: { id: string }) {
       </div>
     )
   }
-  // a new key when the card becomes sent resets the draft to the frozen copy
+  // a new key when the card is locked by sending resets the draft to the frozen copy
   return (
     <LoadedCard
-      key={load.view.sent ? 'sent' : 'open'}
+      key={load.view.state === 'sent' ? 'sent' : 'open'}
+      meId={meId}
       view={load.view}
       setView={setView}
       onLocked={onLocked}
@@ -99,22 +102,54 @@ function SaveBar({ save, retry }: { save: SaveState; retry: () => void }) {
 }
 
 interface LoadedProps {
+  meId: string
   view: CardView
   setView: (v: CardView) => void
   onLocked: () => void
   lockedNotice: string | null
 }
 
-function LoadedCard({ view, setView, onLocked, lockedNotice }: LoadedProps) {
+// A tagged specialist proposes changes by editing a private copy of the card's input; only what they
+// changed is sent, as a suggestion the owner accepts or rejects.
+function useSuggestMode(view: CardView, setView: (v: CardView) => void) {
+  const [on, setOn] = useState(false)
+  const [copy, setCopy] = useState<SpecialistInput>(() => initialDraft(view))
+  const [note, setNote] = useState('')
+  const [error, setError] = useState<string | null>(null)
+  const [busy, setBusy] = useState(false)
+  const start = () => { setCopy(initialDraft(view)); setNote(''); setError(null); setOn(true) }
+  const cancel = () => { setOn(false); setError(null) }
+  const update = (p: Partial<SpecialistInput>) => setCopy((c) => ({ ...c, ...p }))
+  const patch = diffInput(initialDraft(view), copy)
+  const submit = async () => {
+    if (isEmptyPatch(patch)) { setError('Change something on the card first.'); return }
+    setBusy(true); setError(null)
+    try {
+      setView(await api.suggest(view.card.case_id, { changes: patch, note: note.trim() || null }))
+      setOn(false)
+    } catch (e) {
+      setError(e instanceof ApiError ? `${e.message} (${e.status})` : 'Could not reach the server.')
+    } finally {
+      setBusy(false)
+    }
+  }
+  return { on, copy, update, note, setNote, error, busy, start, cancel, submit, changed: !isEmptyPatch(patch) }
+}
+
+function LoadedCard({ meId, view, setView, onLocked, lockedNotice }: LoadedProps) {
   const { card } = view
   const verified = card.status === 'verified'
   const cited = new Set(verified ? (card.cited_facts ?? []).map((f) => f.fact) : [])
-  const editable = view.can_edit
-  const { draft, update, save, retry } = useDraft(view, setView, onLocked)
-  const edit = { view, verified, draft, editable, update }
+  const { draft, update, save, retry, flush, replace } = useDraft(view, setView, onLocked)
+  const sug = useSuggestMode(view, setView)
+  const canSuggest = view.my_relation === 'tagged' && view.state !== 'sent'
+  const edit = sug.on
+    ? { view, verified, draft: sug.copy, editable: true, update: sug.update }
+    : { view, verified, draft, editable: view.can_edit, update }
+  const pending = (view.suggestions ?? []).filter((x) => x.status === 'pending').length
 
   return (
-    <article className="card-screen">
+    <article className={`card-screen${sug.on ? ' is-suggesting' : ''}`}>
       <p className="crumb"><a href="#/">← Queue</a></p>
       <header className="card-head">
         <div>
@@ -132,9 +167,35 @@ function LoadedCard({ view, setView, onLocked, lockedNotice }: LoadedProps) {
       </header>
 
       {lockedNotice && <p className="error-box" role="alert">{lockedNotice}</p>}
-      {editable
-        ? <SaveBar save={save} retry={() => void retry()} />
-        : !view.sent && <p className="readonly-note">Read only. Only the card’s owner can change it.</p>}
+      {view.can_edit && <SaveBar save={save} retry={() => void retry()} />}
+      {!view.can_edit && view.state !== 'sent' && !sug.on && (
+        <div className="readonly-row">
+          <p className="readonly-note">Read only. Only the card’s owner can change it.</p>
+          {canSuggest && <button type="button" className="btn" onClick={sug.start}>Suggest changes</button>}
+        </div>
+      )}
+      {sug.on && (
+        <div className="suggest-bar" role="region" aria-label="Suggesting changes">
+          <p><strong>Suggesting changes.</strong> Edit the card below; the owner sees only what you change and decides.</p>
+          <label htmlFor="sugg-note" className="sr-only">Note for the owner</label>
+          <input id="sugg-note" className="text-in" placeholder="Note for the owner (optional)"
+            value={sug.note} onChange={(e) => sug.setNote(e.target.value)} />
+          <button type="button" className="btn btn-primary" disabled={sug.busy || !sug.changed} onClick={() => void sug.submit()}>
+            Send suggestion
+          </button>
+          <button type="button" className="btn" onClick={sug.cancel}>Cancel</button>
+          {sug.error && <p className="error-box" role="alert">{sug.error}</p>}
+        </div>
+      )}
+      {view.can_edit && pending > 0 && (
+        <p className="banner banner-info">
+          {pending === 1 ? 'A colleague suggested changes.' : `${pending} suggestions from colleagues.`}{' '}
+          <a href={`#/cards/${encodeURIComponent(card.case_id)}`} onClick={(e) => {
+            e.preventDefault()
+            document.getElementById(`suggestions-${card.case_id}`)?.scrollIntoView({ behavior: 'smooth' })
+          }}>Review below</a>
+        </p>
+      )}
 
       {!verified && (
         <div className="banner banner-warn" role="status">
@@ -152,7 +213,9 @@ function LoadedCard({ view, setView, onLocked, lockedNotice }: LoadedProps) {
           {OUTCOME_LABEL[view.sent.outcome]}
           {view.sent.redirect_to && <> to {card.fit.choices[view.sent.redirect_to] ?? view.sent.redirect_to}</>}
           {view.sent.question && <> — “{view.sent.question}”</>}
-          . The card is locked.
+          {view.state === 'sent'
+            ? '. The card is locked.'
+            : '. Waiting for the PCP; the card stays editable and can be sent again.'}
         </div>
       )}
 
@@ -162,6 +225,14 @@ function LoadedCard({ view, setView, onLocked, lockedNotice }: LoadedProps) {
         <ChartPanel caseId={card.case_id} chart={card.chart} chartGroups={card.chart_groups} citedIds={cited} />
         <PlanPanel {...edit} />
       </div>
+
+      <Collab
+        meId={meId}
+        view={view}
+        setView={setView}
+        beforeDecide={flush}
+        afterDecide={(v) => replace(v.specialist)}
+      />
     </article>
   )
 }

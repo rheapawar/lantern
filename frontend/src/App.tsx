@@ -82,7 +82,7 @@ export default function App() {
         {!needSignIn && user && user.role === 'pcp' && <PcpHome me={user} />}
         {!needSignIn && user && user.role !== 'pcp' && route.name === 'queue' && <QueueScreen key={user.id} me={user} />}
         {!needSignIn && user && user.role !== 'pcp' && route.name === 'card' && (
-          <CardScreen key={`${user.id}|${route.id}`} id={route.id} />
+          <CardScreen key={`${user.id}|${route.id}`} id={route.id} meId={user.id} />
         )}
       </main>
     </>

@@ -98,5 +98,16 @@ export function useDraft(
     }
   }, [flush])
 
-  return { draft, update, save, retry: flush }
+  // the server changed the input itself (e.g. the owner accepted a suggestion): take its copy.
+  // Callers flush() first so no local edit is lost.
+  const replace = useCallback((input: SpecialistInput) => {
+    clearTimeout(timer.current)
+    const next = initialDraft({ ...view, specialist: input })
+    latest.current = next
+    dirty.current = false
+    setDraft(next)
+    setSave({ kind: 'saved', at: new Date() })
+  }, [view])
+
+  return { draft, update, save, retry: flush, flush, replace }
 }
