@@ -26,5 +26,5 @@ metrics:
                  # "pulse ox" / "pulse oximetry" is oxygen saturation (%), not heart rate
                  # (research/vocabulary.md, W-oximetry)
                  not_followed_by: ["ox", "oximetry", "oximeter"]}
-  qtc:          {names: ["qtc", "qt"], scale: {s: 1000, sec: 1000, seconds: 1000}, range: [250, 800]}
+  qtc:          {names: ["qtc", "qt"], scale: {s: 1000, sec: 1000, second: 1000, seconds: 1000}, range: [250, 800]}
   nt_probnp:    {names_regex: "nt-?pro-?bnp|probnp", range: [1, 100000]}

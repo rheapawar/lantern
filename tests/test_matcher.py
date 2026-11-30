@@ -203,6 +203,42 @@ class TimingAndResolution(unittest.TestCase):
 
 
 
+class GrammarFixes(unittest.TestCase):
+    """Matcher grammar (floor-gap group B): each fix has a case it must catch and one it must leave quiet."""
+
+    def test_plural_of_last_word(self):
+        self.assertIn("cp_ecg_ischemia", fired("New T wave inversions in V1-V3 on today's ECG."))
+        # short abbreviations never take a plural: "sobs" is crying, not "sob"
+        from lantern.matcher import _phrase_regex
+        self.assertIsNone(_phrase_regex("sob").search("patient sobs when discussing diagnosis."))
+
+    def test_spelled_fraction_of_a_second(self):
+        from lantern.matcher import latest_reading
+        self.assertEqual(latest_reading("qtc half a second on today's ecg.", "qtc"), 500)
+        self.assertIn("ecg_long_qt", fired("QTc half a second on today's ECG."))
+        self.assertIsNone(latest_reading("waited half a minute.", "qtc"))
+
+    def test_orthopnea_wording_counts_alone(self):
+        for note in ["Can't lie flat, sleeping in the recliner the past week.", "PND twice this week.",
+                     "Short of breath, sleeps propped up."]:
+            self.assertIn("hf_breathless_rest", fired("Heart failure symptoms. " + note), note)
+        # posture words alone are not orthopnea (reflux, back pain); vocabulary.md: lying flat for back pain
+        for note in ["Propped up on 3 pillows at night.", "Sleeps in recliner for back pain.",
+                     "Back pain when lying flat."]:
+            self.assertNotIn("hf_breathless_rest", fired("Heart failure symptoms. " + note), note)
+
+
+    def test_fast_rate_with_low_bp_from_numbers(self):
+        F = "palp_fast_low_bp"
+        for note in ["HR 170s on the monitor with BP 82/50, pale and lightheaded.", "HR 160, BP 85/50.",
+                     "Very fast heartbeat, BP 86/54."]:
+            self.assertIn(F, fired("Palpitations. " + note), note)
+        # fast with normal BP, low BP with a normal rate, or both only weeks ago: not this flag
+        for note in ["HR 160, BP 128/80, feels well.", "BP 84/50 at baseline, HR 72.",
+                     "HR 160 and BP 82/50 two weeks ago, fine today."]:
+            self.assertNotIn(F, fired("Palpitations. " + note), note)
+
+
 class ExplainedByOtherCause(unittest.TestCase):
     """'X from <other cause>' in the same clause: ignored for urgent/soon flags only, never red flags."""
     F = "palp_heart_failure_signs"

@@ -521,6 +521,20 @@ class Referrals(StoreMixin, unittest.TestCase):
                           reply["message"]), ("econsult_answer", "dr-lindqvist", "Holter, then clinic.", [t["name"]],
                                               "Thanks"))
 
+    def test_request_info_reply_shows_only_the_question(self):
+        case_id = self.c.get(f"/referrals/{self.submit(requested_specialist='dr-lindqvist').json()['job_id']}",
+                             headers=H("pcp-nguyen")).json()["case_id"]
+        h = H("dr-lindqvist")
+        card = self.c.get(f"/cards/{case_id}", headers=h).json()["card"]
+        self.c.put(f"/cards/{case_id}/specialist", headers=h,
+                   json={"urgency_confirmed": card["urgency"]["floor"], "selected_tests": [card["tests"][0]["id"]],
+                         "selected_options": [card["options"][0]["id"]], "interim_plan_text": "draft"})
+        self.c.post(f"/cards/{case_id}/send", headers=h, json={"outcome": "request_info", "question": "Prior ECG?"})
+        reply = self.c.get("/referrals/mine", headers=H("pcp-nguyen")).json()[0]["reply"]
+        self.assertEqual((reply["outcome"], reply["question"], reply["urgency"]),
+                         ("request_info", "Prior ECG?", card["urgency"]["floor"]))
+        self.assertEqual((reply["tests_requested"], reply["options_chosen"], reply["plan_text"]), ([], [], ""))
+
     def test_pcps_are_not_on_the_team(self):
         team = {u["role"] for u in self.c.get("/specialists", headers=H("lead-rivera")).json()}
         self.assertNotIn("pcp", team)

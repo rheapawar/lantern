@@ -2,6 +2,7 @@
 services:
   db:
     image: postgres:16
+    restart: unless-stopped            # comes back after a WSL/Docker restart; `docker compose stop` still stops it
     environment:
       POSTGRES_USER: lantern
       POSTGRES_PASSWORD: ${LANTERN_DB_PASSWORD:-lantern-dev}

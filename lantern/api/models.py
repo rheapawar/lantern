@@ -219,9 +219,11 @@ class PcpReply(_M):
     question: Optional[str] = Field(None, description="request_info: what the specialist needs")
     message: Optional[str] = None
     redirect_to: Optional[str] = Field(None, description="redirect: the fit (e.g. another subspecialty)")
-    plan_text: str = ""
-    tests_requested: list[str] = Field(default_factory=list, description="test names to do before the visit")
-    options_chosen: list[str] = Field(default_factory=list, description="interim options the specialist chose")
+    plan_text: str = Field("", description="empty on request_info (the plan is still a draft)")
+    tests_requested: list[str] = Field(default_factory=list, description="test names to do before the visit; "
+                                       "empty on request_info")
+    options_chosen: list[str] = Field(default_factory=list, description="interim options the specialist chose; "
+                                      "empty on request_info")
 
 
 class PcpReferral(_M):
