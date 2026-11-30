@@ -15,6 +15,7 @@ User list: config/users.local.yaml if it exists (gitignored: real emails), else 
 or whatever LANTERN_USERS points to.
 """
 import functools
+import logging
 import os
 
 import jwt
@@ -26,6 +27,8 @@ from lantern.api.models import User
 from lantern.cases import ROOT
 
 load_dotenv(os.path.join(ROOT, ".env"))       # existing environment variables win over .env (tests rely on this)
+
+log = logging.getLogger("uvicorn.error")     # shows in the uvicorn terminal / host logs
 
 ALGORITHMS = ["RS256"]                        # what hosted providers sign access tokens with
 LEEWAY_SECONDS = 60                           # small clock differences between machines
@@ -132,6 +135,15 @@ def user_from_claims(claims, settings):
 # --- the dependency every route uses --------------------------------------------------------------------
 
 def current_user(request: Request) -> User:
+    try:
+        return _current_user(request)
+    except HTTPException as e:
+        # the reason only (never the token or the email), so sign-in problems can be read from the server log
+        log.warning("sign-in refused (%s) on %s: %s", e.status_code, request.url.path, e.detail)
+        raise
+
+
+def _current_user(request: Request) -> User:
     h = request.headers.get("authorization", "")
     if not h.lower().startswith("bearer "):
         raise HTTPException(401, "missing bearer token")
