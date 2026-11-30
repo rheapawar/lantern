@@ -228,6 +228,17 @@ class GrammarFixes(unittest.TestCase):
             self.assertNotIn("hf_breathless_rest", fired("Heart failure symptoms. " + note), note)
 
 
+    def test_fast_rate_with_low_bp_from_numbers(self):
+        F = "palp_fast_low_bp"
+        for note in ["HR 170s on the monitor with BP 82/50, pale and lightheaded.", "HR 160, BP 85/50.",
+                     "Very fast heartbeat, BP 86/54."]:
+            self.assertIn(F, fired("Palpitations. " + note), note)
+        # fast with normal BP, low BP with a normal rate, or both only weeks ago: not this flag
+        for note in ["HR 160, BP 128/80, feels well.", "BP 84/50 at baseline, HR 72.",
+                     "HR 160 and BP 82/50 two weeks ago, fine today."]:
+            self.assertNotIn(F, fired("Palpitations. " + note), note)
+
+
 class ExplainedByOtherCause(unittest.TestCase):
     """'X from <other cause>' in the same clause: ignored for urgent/soon flags only, never red flags."""
     F = "palp_heart_failure_signs"
