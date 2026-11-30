@@ -51,7 +51,8 @@ export function setDevUser(id: string | null): void {
 
 // ---------- oidc mode ----------
 
-// set by the Auth0 bridge once the SDK is ready (src/auth/oidc.tsx)
+// set by the Auth0 bridge (src/auth/oidc.tsx); the session is not `ready` until it is, so no API call starts
+// before there is a way to get a token
 let tokenSource: (() => Promise<string | undefined>) | null = null
 export function setTokenSource(fn: (() => Promise<string | undefined>) | null): void {
   tokenSource = fn
@@ -64,8 +65,11 @@ export async function getToken(): Promise<string | null> {
   if (!tokenSource) return null
   try {
     return (await tokenSource()) ?? null
-  } catch {
-    return null // not signed in / session gone: the API answers 401 and the app asks to sign in again
+  } catch (e) {
+    // not signed in / session gone: the API answers 401 and the app asks to sign in again. Logged (never the
+    // token) so a provider error such as "Missing Refresh Token" or "consent_required" can be seen.
+    console.warn('sign-in: could not get an access token:', e instanceof Error ? e.message : e)
+    return null
   }
 }
 
