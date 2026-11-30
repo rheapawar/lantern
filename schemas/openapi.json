@@ -1210,7 +1210,7 @@
             "title": "Message"
           },
           "options_chosen": {
-            "description": "interim options the specialist chose",
+            "description": "interim options the specialist chose; empty on request_info",
             "items": {
               "type": "string"
             },
@@ -1229,6 +1229,7 @@
           },
           "plan_text": {
             "default": "",
+            "description": "empty on request_info (the plan is still a draft)",
             "title": "Plan Text",
             "type": "string"
           },
@@ -1257,7 +1258,7 @@
             "title": "Redirect To"
           },
           "tests_requested": {
-            "description": "test names to do before the visit",
+            "description": "test names to do before the visit; empty on request_info",
             "items": {
               "type": "string"
             },

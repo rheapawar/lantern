@@ -106,6 +106,8 @@ In the real product the PCP never opens Lantern; this is a demo stand-in. Keep i
   (then "Sent to cardiology") or `failed` (show `error`). Show 429 plainly. Mention the chart is synthetic.
 - **My referrals** (`GET /referrals/mine`): state, who's handling it, and the reply once sent - outcome,
   confirmed urgency, plan text, tests requested (names), options chosen, question (request_info), message.
+  A `request_info` reply carries only the question, message and urgency: plan text, tests and options are
+  empty (the card is still a draft), so show just the question there.
 - A PCP never sees specialist cards (403) - don't link to them.
 
 ## Internal page (last)

@@ -401,11 +401,15 @@ def pcp_referral(rec):
         si = si if hasattr(si, "selected_tests") else SpecialistInput.model_validate(si)
         tests = {t.id: t.name for t in rec.card.tests}
         options = {o.id: o.text for o in rec.card.options}
+        # request_info is a question, not a decision: the card's ticks and plan are still a draft (and start as
+        # the pathway pre-ticks), so the PCP gets only the question - never tests, options or plan text
+        decided = rec.sent["outcome"] != "request_info"
         reply = PcpReply(outcome=rec.sent["outcome"], at=rec.sent["at"], by=ref(rec.sent["by"]),
                          urgency=si.urgency_confirmed, question=rec.sent.get("question"),
                          message=rec.sent.get("message"), redirect_to=rec.sent.get("redirect_to"),
-                         plan_text=si.interim_plan_text, tests_requested=[tests.get(t, t) for t in si.selected_tests],
-                         options_chosen=[options.get(o, o) for o in si.selected_options])
+                         plan_text=si.interim_plan_text if decided else "",
+                         tests_requested=[tests.get(t, t) for t in si.selected_tests] if decided else [],
+                         options_chosen=[options.get(o, o) for o in si.selected_options] if decided else [])
     return PcpReferral(case_id=rec.card.case_id, reason_label=rec.card.reason_label, submitted_at=rec.received_at,
                        state=rec.state, requested_specialist=ref(rec.requested), handled_by=ref(rec.owner),
                        reply=reply)
