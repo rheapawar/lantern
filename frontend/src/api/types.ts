@@ -820,7 +820,7 @@ export interface components {
             message?: string | null;
             /**
              * Options Chosen
-             * @description interim options the specialist chose
+             * @description interim options the specialist chose; empty on request_info
              */
             options_chosen?: string[];
             /**
@@ -830,6 +830,7 @@ export interface components {
             outcome: "book_visit" | "econsult_answer" | "redirect" | "request_info";
             /**
              * Plan Text
+             * @description empty on request_info (the plan is still a draft)
              * @default
              */
             plan_text: string;
@@ -845,7 +846,7 @@ export interface components {
             redirect_to?: string | null;
             /**
              * Tests Requested
-             * @description test names to do before the visit
+             * @description test names to do before the visit; empty on request_info
              */
             tests_requested?: string[];
             /**
