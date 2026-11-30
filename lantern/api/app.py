@@ -42,7 +42,12 @@ async def lifespan(_app):
 
 
 app = FastAPI(title="Lantern API", version=API_VERSION, lifespan=lifespan)
-app.add_middleware(CORSMiddleware, allow_origins=os.environ.get("LANTERN_CORS", "http://localhost:5173").split(","),
+# Browsers may call the API from: LANTERN_CORS (comma-separated origins) when set; otherwise only a frontend dev
+# server on this machine, any port (Vite moves to 5174+ when 5173 is taken).
+_cors = os.environ.get("LANTERN_CORS", "").strip()
+app.add_middleware(CORSMiddleware,
+                   allow_origins=[o.strip() for o in _cors.split(",") if o.strip()] if _cors else [],
+                   allow_origin_regex=None if _cors else r"http://(localhost|127\.0\.0\.1)(:\d+)?",
                    allow_methods=["*"], allow_headers=["*"])
 
 

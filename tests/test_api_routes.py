@@ -58,6 +58,17 @@ class Api(StoreMixin, unittest.TestCase):
         api.store.add_card(self.card.model_copy(update={"case_id": "x2", "requested_specialist": "dr-okafor"}))
         self.c = TestClient(api.app)
 
+    def test_cors_default_allows_only_local_dev_servers(self):
+        def preflight(origin):
+            return self.c.options("/me", headers={"Origin": origin, "Access-Control-Request-Method": "GET",
+                                                  "Access-Control-Request-Headers": "authorization"}).status_code
+        if os.environ.get("LANTERN_CORS"):
+            self.skipTest("LANTERN_CORS is set: an explicit list is in use")
+        for origin in ("http://localhost:5173", "http://localhost:5174", "http://127.0.0.1:5173"):
+            self.assertEqual(preflight(origin), 200, origin)
+        for origin in ("https://evil.example.com", "http://localhost.evil.com", "https://localhost:5173"):
+            self.assertEqual(preflight(origin), 400, origin)
+
     def test_auth(self):
         self.assertEqual(self.c.get("/me").status_code, 401)
         self.assertEqual(self.c.get("/me", headers=H("nobody")).status_code, 401)
