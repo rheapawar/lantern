@@ -1,0 +1,17 @@
+.tier {
+  display: inline-block; min-width: 76px; text-align: center;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 4px; border: 1px solid currentColor;
+}
+.tier-emergent { color: var(--emergent); background: var(--emergent-bg); }
+.tier-urgent   { color: var(--urgent);   background: var(--urgent-bg); }
+.tier-soon     { color: var(--soon);     background: var(--soon-bg); }
+.tier-routine  { color: var(--routine);  background: var(--routine-bg); }
+
+.status {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12px; padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+}
+.status-ok   { color: var(--routine); background: var(--routine-bg); }
+.status-warn { color: var(--warn);    background: var(--warn-bg); }
+.status-bad  { color: var(--emergent); background: var(--emergent-bg); }
