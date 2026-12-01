@@ -1,0 +1,26 @@
+# ALLOW-LIST: everything is left out of the image unless named below. Keeps out label.json, held-out cases,
+# selection/ (answer keys), output/ and the Synthea jar, runs/, .env, config/users.local.yaml, docs/clinician/.
+# tests/test_demo_data.py checks this file.
+*
+
+!requirements.txt
+!alembic.ini
+!lantern/
+!config/
+!pathways/
+!prompts/
+!migrations/
+!schemas/openapi.json
+!scorecards/*.json
+!tools/demo_reset.py
+!deploy/start.sh
+!demo_data/
+!frontend/
+
+# re-excluded inside allowed folders
+config/users.local.yaml
+**/__pycache__
+frontend/node_modules
+frontend/dist
+frontend/.env*.local
+frontend/.env.development
