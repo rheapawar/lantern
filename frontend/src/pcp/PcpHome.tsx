@@ -2,6 +2,7 @@
 // New referral -> poll the job -> "Sent to cardiology"; My referrals shows where each is and the reply.
 // A PCP never sees specialist cards, so nothing here links to them.
 import { useEffect, useRef, useState } from 'react'
+import { useAutoRefresh } from '../ui/useAutoRefresh'
 import { api, ApiError } from '../api/client'
 import type { DemoPatient, Job, PcpReferral, ReasonOption, User } from '../api/schema'
 import { STATE_LABEL, TIER_LABEL } from '../queue/format'
@@ -192,13 +193,16 @@ function MyReferrals({ refreshKey }: { refreshKey: number }) {
   const [rows, setRows] = useState<PcpReferral[] | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [tick, setTick] = useState(0)
+  const auto = useAutoRefresh()                      // replies show up without pressing Refresh
 
   useEffect(() => {
     let live = true
-    setError(null)
-    api.myReferrals().then((r) => { if (live) setRows(r) }, (e: unknown) => { if (live) setError(errText(e)) })
+    api.myReferrals().then(
+      (r) => { if (live) { setRows(r); setError(null) } },
+      (e: unknown) => { if (live) setError(errText(e)) },
+    )
     return () => { live = false }
-  }, [refreshKey, tick])
+  }, [refreshKey, tick, auto])
 
   return (
     <section className="pcp-list" aria-labelledby="mine-h">

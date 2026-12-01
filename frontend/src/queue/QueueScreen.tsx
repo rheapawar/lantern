@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useAutoRefresh } from '../ui/useAutoRefresh'
 import { api, ApiError } from '../api/client'
 import type { QueueRow, QueueState, QueueView, User } from '../api/schema'
 import { QueueList } from './QueueList'
@@ -33,24 +34,32 @@ export function QueueScreen({ me }: { me: User }) {
   const [state, setState] = useState<QueueState>('open')
   const [load, setLoad] = useState<Load>({ kind: 'loading' })
   const tabRefs = useRef<Partial<Record<QueueView, HTMLButtonElement | null>>>({})
+  // re-fetch every few seconds and when the tab comes back, so new referrals show up without a reload
+  const tick = useAutoRefresh()
+  const [manual, setManual] = useState(0)
+  const shown = useRef<string | null>(null)          // which view+state the rows on screen belong to
 
   useEffect(() => {
     let live = true
-    setLoad({ kind: 'loading' })
+    const key = `${view}|${state}`
+    const fresh = shown.current !== key               // a different list: show "Loading…" and log the view
+    if (fresh) setLoad({ kind: 'loading' })
     api.queue(view, state).then(
       (rows) => {
         if (!live) return
         setLoad({ kind: 'ok', rows })
-        api.event({ type: 'queue_viewed', at: new Date().toISOString() }).catch(() => {})
+        shown.current = key
+        if (fresh) api.event({ type: 'queue_viewed', at: new Date().toISOString() }).catch(() => {})
       },
       (e: unknown) => {
         if (!live) return
+        if (!fresh) return                            // a background refresh failed: keep the rows on screen
         const msg = e instanceof ApiError ? `${e.message} (${e.status})` : 'Could not reach the server.'
         setLoad({ kind: 'error', message: msg })
       },
     )
     return () => { live = false }
-  }, [view, state])
+  }, [view, state, tick, manual])
 
   // arrow keys move between tabs (WAI-ARIA tabs pattern)
   function onTabKey(e: KeyboardEvent<HTMLButtonElement>) {
@@ -89,6 +98,7 @@ export function QueueScreen({ me }: { me: User }) {
             </button>
           ))}
         </div>
+        <button type="button" className="btn" onClick={() => setManual((m) => m + 1)}>Refresh</button>
       </div>
 
       <div role="tablist" aria-label="Queue" className="tabs">
