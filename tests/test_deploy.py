@@ -37,6 +37,22 @@ class VersionStampWithoutGit(unittest.TestCase):
             self.assertEqual(pipeline.git_state()["git_commit"], "unknown")
 
 
+class ModelCallFailureIsVisible(unittest.TestCase):
+    """status 'error' (the call failed, nothing to check): the card says why, with key-like text hidden."""
+
+    def test_reason_recorded_and_key_hidden(self):
+        from lantern.card import call_failure
+        got = call_failure([{"n": 1, "error": "AuthenticationError: Incorrect API key provided: sk-proj-abcd1234XYZ"}])
+        self.assertEqual(len(got), 1)
+        self.assertIn("AuthenticationError", got[0])
+        self.assertNotIn("1234XYZ", got[0])
+        self.assertIn("[hidden]", got[0])
+
+    def test_no_error_no_problem(self):
+        from lantern.card import call_failure
+        self.assertEqual(call_failure([{"n": 1, "check": {"errors": ["bad ref"]}}]), [])
+
+
 class UsersFromSecret(unittest.TestCase):
     def tearDown(self):
         auth.users.cache_clear()

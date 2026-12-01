@@ -15,6 +15,7 @@ code parts alone: urgency = the floor, tests pre-checked from the pathway, optio
 """
 from __future__ import annotations
 
+import re
 from datetime import date as Date, datetime
 from typing import Literal, Optional
 
@@ -219,6 +220,19 @@ def _first_value(chart, fid):
     return f["items"][0]["value"] if f and f["found"] and f["items"] else None
 
 
+_SECRETISH = re.compile(r"(sk-[A-Za-z0-9_-]{4})[A-Za-z0-9_*-]+|(Bearer\s+)\S+|(key=)[^&\s]+", re.I)
+
+
+def call_failure(attempts) -> list[str]:
+    """Why the model call failed, when it never produced an answer to check (status 'error'): the last
+    attempt's exception text, with anything key-like blanked, so the card and the log can say why."""
+    err = next((a.get("error") for a in reversed(attempts) if a.get("error")), None)
+    if not err:
+        return []
+    clean = _SECRETISH.sub(lambda m: (m.group(1) or m.group(2) or m.group(3) or "") + "[hidden]", str(err))
+    return [f"The model call failed: {clean[:300]}"]
+
+
 def build_card(case, prep, outcome, pathway, provenance) -> Card:
     """case: lantern.cases.load_case(); prep: lantern.llm.prepare(); outcome: verifier.call_and_verify()
     (or {'status': 'error', ...}); provenance: dict for Provenance."""
@@ -282,6 +296,6 @@ def build_card(case, prep, outcome, pathway, provenance) -> Card:
         fit=Fit(suggested=ans.get("fit"), reason=ans.get("fit_reason"),
                 choices={f: pathway["fits"][f] for f in r["fit_choices"]}, routing=prep.get("routes", [])),
         missing_info=ans.get("missing_info", []), warnings=outcome.get("warnings", []) if ok else [],
-        problems=[] if ok else last_check.get("errors", []),
+        problems=[] if ok else (last_check.get("errors") or call_failure(attempts)),
         provenance=Provenance(**{**provenance, "attempts": len(attempts)}),
     )

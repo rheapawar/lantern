@@ -11,6 +11,7 @@ Job outcomes: the pipeline ran -> 'done' with a card, even if the model failed t
 """
 import copy
 import json
+import logging
 import os
 import threading
 import uuid
@@ -23,6 +24,7 @@ from lantern.chart import add_service_request, condition_records, load_map
 
 MAX_RUNNING = 2        # referrals processed at once
 MAX_QUEUED = 10        # beyond this, POST /referrals answers 429 (stops runaway clicking from running up a bill)
+log = logging.getLogger("uvicorn.error")      # shows in the host log
 RESTARTED = "the server restarted before this referral finished - please submit it again"
 
 
@@ -114,8 +116,12 @@ class Runner:
                 store.update_job(job_id, status="failed", finished_at=now(),
                                  error="Lantern's AI service is out of quota - try again later")
                 return
+            if rec["card"]["status"] != "verified":    # visible in the host log, not only on the card
+                log.warning("referral %s -> card %s: %s %s", job_id, case["id"], rec["card"]["status"],
+                            "; ".join(rec["card"].get("problems") or [])[:500])
             store.add_card(Card.model_validate(rec["card"]), received_at=now(),
                            owner=job["requested_specialist"], referred_by=job["submitted_by"])
             store.update_job(job_id, status="done", case_id=case["id"], finished_at=now())
         except Exception as e:                         # anything unexpected: the job fails visibly, never hangs
+            log.warning("referral %s failed: %s: %s", job_id, type(e).__name__, str(e)[:300])
             store.update_job(job_id, status="failed", finished_at=now(), error=f"{type(e).__name__}: {e}"[:500])

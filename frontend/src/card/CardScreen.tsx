@@ -200,8 +200,11 @@ function LoadedCard({ meId, view, setView, onLocked, lockedNotice }: LoadedProps
 
       {!verified && (
         <div className="banner banner-warn" role="status">
-          <strong>{statusLabel(card.status)}.</strong> The model’s output did not pass checks, so this card shows
-          only what plain code produced: the checklist floor and flags, pathway tests and options, and the chart.
+          <strong>{statusLabel(card.status)}.</strong>{' '}
+          {card.status === 'error'
+            ? 'The model call failed (no answer to check)'
+            : 'The model’s output did not pass checks'}, so this card shows only what plain code produced: the
+          checklist floor and flags, pathway tests and options, and the chart.
           {card.problems && card.problems.length > 0 && (
             <ul>{card.problems.map((p, i) => <li key={i}>{p}</li>)}</ul>
           )}
