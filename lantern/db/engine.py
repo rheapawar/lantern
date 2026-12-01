@@ -13,6 +13,10 @@ def database_url():
     url = os.environ.get("DATABASE_URL")
     if not url:
         raise RuntimeError("No DATABASE_URL - add it to .env (see .env.example) and run: docker compose up -d")
+    # hosts (Railway, Heroku) hand out postgres:// or postgresql://; SQLAlchemy needs the driver we install
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            return "postgresql+psycopg://" + url[len(prefix):]
     return url
 
 

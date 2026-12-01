@@ -165,9 +165,17 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("run_dir")
     ap.add_argument("--yes", action="store_true", help="really wipe the database and reset it")
+    ap.add_argument("--if-empty", action="store_true",
+                    help="only when the database has no referrals yet (first start of a deployment); never wipes")
     a = ap.parse_args()
     from lantern.db.store import PostgresStore
     store = PostgresStore()
+    if a.if_empty:
+        if store.all():
+            print("demo data already loaded - left as it is")
+            return
+        print(reset(store, a.run_dir))
+        return
     if not a.yes:
         raise SystemExit(f"this wipes every referral and workflow row in {store.engine.url.database!r} "
                          "and resets the demo; run again with --yes")

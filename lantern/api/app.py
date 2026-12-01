@@ -219,6 +219,23 @@ def view(rec, user):
 
 # --- who am I / who's on the team (done: use these as the pattern) ---------------------------------
 
+@app.get("/health", include_in_schema=False)
+def health():
+    """For the host's health check: no sign-in, no data. 'db' is checked when the store is Postgres."""
+    out = {"ok": True, "api_version": API_VERSION}
+    engine = getattr(store, "engine", None)
+    if engine is not None:
+        from sqlalchemy import text
+        try:
+            with engine.connect() as c:
+                c.execute(text("SELECT 1"))
+            out["db"] = "ok"
+        except Exception as e:                        # report, don't crash: the host restarts us on failure
+            out.update(ok=False, db=type(e).__name__)
+            raise HTTPException(503, out)
+    return out
+
+
 @app.get("/me", response_model=User)
 def me(user: User = Depends(current_user)):
     return user
@@ -472,3 +489,12 @@ def referral_job(job_id: str, user: User = Depends(current_user)):
         raise HTTPException(404, f"no such referral job: {job_id}")
     forbid_unless(job["submitted_by"] == user.id or is_lead(user), "this referral was submitted by someone else")
     return job_view(job)
+
+
+# --- the built frontend (deployed image only) ----------------------------------------------------------
+# LANTERN_STATIC = the React build (frontend/dist). Mounted last, so every API route above wins; the app uses
+# hash routes (#/card/...), so only / and /assets/* are ever asked for. Unset locally: Vite serves the frontend.
+_static = os.environ.get("LANTERN_STATIC")
+if _static:
+    from fastapi.staticfiles import StaticFiles
+    app.mount("/", StaticFiles(directory=_static, html=True), name="frontend")

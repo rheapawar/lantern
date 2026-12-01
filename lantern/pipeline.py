@@ -48,11 +48,20 @@ def _file_hash(rel):
 
 
 def git_state():
-    """{'git_commit', 'dirty', 'diff_hash'}: uncommitted edits to tracked files make the tree dirty."""
+    """{'git_commit', 'dirty', 'diff_hash'}: uncommitted edits to tracked files make the tree dirty.
+    A deployed image has no git and no .git: it uses the commit the host built from (LANTERN_GIT_COMMIT, or
+    Railway's RAILWAY_GIT_COMMIT_SHA), else 'unknown' - a card is never lost for want of a version stamp."""
+    built_from = os.environ.get("LANTERN_GIT_COMMIT") or os.environ.get("RAILWAY_GIT_COMMIT_SHA")
+    if built_from:
+        return {"git_commit": built_from, "dirty": False, "diff_hash": None}
+
     def git(*a):
-        return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True).stdout
+        try:
+            return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True).stdout
+        except FileNotFoundError:                    # git not installed
+            return ""
     diff = git("diff", "HEAD")
-    return {"git_commit": git("rev-parse", "HEAD").strip(), "dirty": bool(diff.strip()),
+    return {"git_commit": git("rev-parse", "HEAD").strip() or "unknown", "dirty": bool(diff.strip()),
             "diff_hash": _sha(diff) if diff.strip() else None}
 
 

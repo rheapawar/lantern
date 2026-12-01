@@ -43,8 +43,12 @@ def users_file():
 
 @functools.lru_cache(maxsize=1)
 def users() -> dict:
-    with open(users_file()) as fh:
-        return {u["id"]: User(**u) for u in yaml.safe_load(fh)["users"]}
+    """LANTERN_USERS_YAML (the list itself, e.g. a host secret) wins; otherwise the file from users_file()."""
+    text = os.environ.get("LANTERN_USERS_YAML", "").strip()
+    if not text:
+        with open(users_file()) as fh:
+            text = fh.read()
+    return {u["id"]: User(**u) for u in yaml.safe_load(text)["users"]}
 
 
 def users_by_email() -> dict:
