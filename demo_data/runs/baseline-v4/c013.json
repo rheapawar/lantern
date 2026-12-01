@@ -1,0 +1,1450 @@
+{
+ "card": {
+  "contract_version": "0.6",
+  "case_id": "c013",
+  "specialty": "cardiology",
+  "status": "verified",
+  "reason_id": "palpitations_afib",
+  "reason_label": "Palpitations / suspected atrial fibrillation",
+  "referral_date": "2026-04-20",
+  "age": 52,
+  "sex": "female",
+  "note_ref": "ServiceRequest/referral-c013",
+  "note": "This is a 52 year old woman with hyperlipidemia on simvastatin who has noticed skipped beats at night when lying in bed for the past couple of months. She is otherwise well and denies fainting or chest pain. ECG in clinic today shows normal sinus rhythm, and her electrolytes and blood count are normal. She is still bothered by the episodes. Is a Holter monitor worthwhile, or is reassurance enough?\n",
+  "requested_specialist": null,
+  "summary": "Bothersome nighttime skipped beats for two months; sinus rhythm on clinic ECG. Is ambulatory monitoring worthwhile?",
+  "urgency": {
+   "final": "routine",
+   "floor": "routine",
+   "model": "routine",
+   "set_by": "floor",
+   "reason": "Intermittent skipped beats for a couple of months. She denies fainting and chest pain, and the referral reports normal sinus rhythm on the clinic ECG. No checklist red flags fired.",
+   "checklist_flags": [],
+   "model_flags": [],
+   "advise_er": false
+  },
+  "chart": [
+   {
+    "id": "age",
+    "text": "Age",
+    "found": true,
+    "items": [
+     {
+      "value": 52,
+      "unit": "years",
+      "date": null,
+      "days_ago": null,
+      "ref": "Patient/f2e46f22-1947-9f88-e9be-c0c04260d6d7",
+      "display": null,
+      "from_note": false
+     }
+    ],
+    "group": "Stroke-risk factors (CHA2DS2-VASc parts): heart failure, high BP, age 65-74 / 75+, diabetes, prior stroke/TIA/clot, vascular disease (prior heart attack, PAD), female sex"
+   },
+   {
+    "id": "sex",
+    "text": "Sex",
+    "found": true,
+    "items": [
+     {
+      "value": "female",
+      "unit": null,
+      "date": null,
+      "days_ago": null,
+      "ref": "Patient/f2e46f22-1947-9f88-e9be-c0c04260d6d7",
+      "display": null,
+      "from_note": false
+     }
+    ],
+    "group": "Stroke-risk factors (CHA2DS2-VASc parts): heart failure, high BP, age 65-74 / 75+, diabetes, prior stroke/TIA/clot, vascular disease (prior heart attack, PAD), female sex"
+   },
+   {
+    "id": "smoking",
+    "text": "Smoking status",
+    "found": true,
+    "items": [
+     {
+      "value": "Never smoked tobacco (finding)",
+      "unit": null,
+      "date": "2026-03-19",
+      "days_ago": 32,
+      "ref": "Observation/f2e46f22-1947-9f88-b5fc-bdb264650751",
+      "display": null,
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "family_history",
+    "text": "Family history of early heart disease (from the referral note)",
+    "found": false,
+    "items": [
+     {
+      "value": "see referral note",
+      "unit": null,
+      "date": null,
+      "days_ago": null,
+      "ref": "ServiceRequest/referral-c013",
+      "display": null,
+      "from_note": true
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "hypertension",
+    "text": "High blood pressure",
+    "found": false,
+    "items": [],
+    "group": "Stroke-risk factors (CHA2DS2-VASc parts): heart failure, high BP, age 65-74 / 75+, diabetes, prior stroke/TIA/clot, vascular disease (prior heart attack, PAD), female sex"
+   },
+   {
+    "id": "diabetes",
+    "text": "Diabetes",
+    "found": false,
+    "items": [],
+    "group": "Stroke-risk factors (CHA2DS2-VASc parts): heart failure, high BP, age 65-74 / 75+, diabetes, prior stroke/TIA/clot, vascular disease (prior heart attack, PAD), female sex"
+   },
+   {
+    "id": "hyperlipidemia",
+    "text": "High cholesterol",
+    "found": true,
+    "items": [
+     {
+      "value": "Hyperlipidemia (disorder)",
+      "unit": null,
+      "date": "2022-03-31",
+      "days_ago": 1481,
+      "ref": "Condition/f2e46f22-1947-9f88-15ed-19e2ab40c8e3",
+      "display": null,
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "heart_failure",
+    "text": "Heart failure",
+    "found": false,
+    "items": [],
+    "group": "Stroke-risk factors (CHA2DS2-VASc parts): heart failure, high BP, age 65-74 / 75+, diabetes, prior stroke/TIA/clot, vascular disease (prior heart attack, PAD), female sex"
+   },
+   {
+    "id": "atrial_fibrillation",
+    "text": "Atrial fibrillation",
+    "found": false,
+    "items": [],
+    "group": "Known AFib and rate-control considerations: heart rate, BP, lung disease"
+   },
+   {
+    "id": "prior_mi_cad",
+    "text": "Prior heart attack, coronary disease, stent or bypass",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "valve_disease",
+    "text": "Heart valve disease",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "prior_stroke_tia",
+    "text": "Prior stroke, TIA or blood clot",
+    "found": false,
+    "items": [],
+    "group": "Stroke-risk factors (CHA2DS2-VASc parts): heart failure, high BP, age 65-74 / 75+, diabetes, prior stroke/TIA/clot, vascular disease (prior heart attack, PAD), female sex"
+   },
+   {
+    "id": "vascular_disease",
+    "text": "Vascular disease (prior heart attack, peripheral artery disease)",
+    "found": false,
+    "items": [],
+    "group": "Stroke-risk factors (CHA2DS2-VASc parts): heart failure, high BP, age 65-74 / 75+, diabetes, prior stroke/TIA/clot, vascular disease (prior heart attack, PAD), female sex"
+   },
+   {
+    "id": "ckd",
+    "text": "Chronic kidney disease",
+    "found": false,
+    "items": [],
+    "group": "Bleeding-risk factors: prior bleeding, heavy alcohol, NSAID or antiplatelet use, kidney or liver disease, anemia"
+   },
+   {
+    "id": "copd",
+    "text": "COPD (chronic lung disease)",
+    "found": false,
+    "items": [],
+    "group": "Known AFib and rate-control considerations: heart rate, BP, lung disease"
+   },
+   {
+    "id": "liver_disease",
+    "text": "Liver disease",
+    "found": false,
+    "items": [],
+    "group": "Bleeding-risk factors: prior bleeding, heavy alcohol, NSAID or antiplatelet use, kidney or liver disease, anemia"
+   },
+   {
+    "id": "sleep_apnea",
+    "text": "Sleep apnea",
+    "found": false,
+    "items": [],
+    "group": "AFib drivers: obesity, sleep apnea, alcohol, high BP"
+   },
+   {
+    "id": "obesity",
+    "text": "Body mass index (BMI)",
+    "found": true,
+    "items": [
+     {
+      "value": 29.35,
+      "unit": "kg/m2",
+      "date": "2026-03-19",
+      "days_ago": 32,
+      "ref": "Observation/f2e46f22-1947-9f88-0b0b-476c58950633",
+      "display": "Body mass index (BMI) [Ratio]",
+      "from_note": false
+     },
+     {
+      "value": 28.74,
+      "unit": "kg/m2",
+      "date": "2025-03-13",
+      "days_ago": 403,
+      "ref": "Observation/f2e46f22-1947-9f88-f75b-72c3bfa1307f",
+      "display": "Body mass index (BMI) [Ratio]",
+      "from_note": false
+     },
+     {
+      "value": 28.14,
+      "unit": "kg/m2",
+      "date": "2024-03-07",
+      "days_ago": 774,
+      "ref": "Observation/f2e46f22-1947-9f88-51db-44caec761cd6",
+      "display": "Body mass index (BMI) [Ratio]",
+      "from_note": false
+     }
+    ],
+    "group": "AFib drivers: obesity, sleep apnea, alcohol, high BP"
+   },
+   {
+    "id": "alcohol_use",
+    "text": "Heavy alcohol use",
+    "found": false,
+    "items": [],
+    "group": "Bleeding-risk factors: prior bleeding, heavy alcohol, NSAID or antiplatelet use, kidney or liver disease, anemia"
+   },
+   {
+    "id": "bleeding_history",
+    "text": "Prior bleeding",
+    "found": false,
+    "items": [],
+    "group": "Bleeding-risk factors: prior bleeding, heavy alcohol, NSAID or antiplatelet use, kidney or liver disease, anemia"
+   },
+   {
+    "id": "thyroid_disease",
+    "text": "Thyroid disease",
+    "found": false,
+    "items": [],
+    "group": "Thyroid (TSH)"
+   },
+   {
+    "id": "egfr",
+    "text": "Kidney function (eGFR, creatinine)",
+    "found": true,
+    "items": [
+     {
+      "value": 77.126,
+      "unit": "mL/min",
+      "date": "2026-04-20",
+      "days_ago": 0,
+      "ref": "Observation/f2e46f22-1947-9f88-a577-77794fb5ac03",
+      "display": "Glomerular filtration rate [Volume Rate/Area] in Serum or Plasma by Creatinine-based formula (MDRD)/1.73 sq M",
+      "from_note": false
+     },
+     {
+      "value": 77.683,
+      "unit": "mL/min",
+      "date": "2025-04-20",
+      "days_ago": 365,
+      "ref": "Observation/f2e46f22-1947-9f88-ec8e-c1bcee8ad960",
+      "display": "Glomerular filtration rate [Volume Rate/Area] in Serum or Plasma by Creatinine-based formula (MDRD)/1.73 sq M",
+      "from_note": false
+     },
+     {
+      "value": 71.082,
+      "unit": "mL/min",
+      "date": "2024-04-20",
+      "days_ago": 730,
+      "ref": "Observation/f2e46f22-1947-9f88-331c-8f34ed7420ca",
+      "display": "Glomerular filtration rate [Volume Rate/Area] in Serum or Plasma by Creatinine-based formula (MDRD)/1.73 sq M",
+      "from_note": false
+     }
+    ],
+    "group": "Kidney and liver function"
+   },
+   {
+    "id": "potassium",
+    "text": "Potassium",
+    "found": true,
+    "items": [
+     {
+      "value": 4.27,
+      "unit": "mmol/L",
+      "date": "2026-04-20",
+      "days_ago": 0,
+      "ref": "Observation/f2e46f22-1947-9f88-6958-883b2e7e00f0",
+      "display": "Potassium [Moles/volume] in Blood",
+      "from_note": false
+     },
+     {
+      "value": 5.18,
+      "unit": "mmol/L",
+      "date": "2025-04-20",
+      "days_ago": 365,
+      "ref": "Observation/f2e46f22-1947-9f88-6ad6-50953c22143a",
+      "display": "Potassium [Moles/volume] in Blood",
+      "from_note": false
+     },
+     {
+      "value": 4.73,
+      "unit": "mmol/L",
+      "date": "2024-04-20",
+      "days_ago": 730,
+      "ref": "Observation/f2e46f22-1947-9f88-0870-acb6f74581a8",
+      "display": "Potassium [Moles/volume] in Blood",
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "magnesium",
+    "text": "Magnesium",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "calcium",
+    "text": "Calcium",
+    "found": true,
+    "items": [
+     {
+      "value": 9.9,
+      "unit": "mg/dL",
+      "date": "2026-04-20",
+      "days_ago": 0,
+      "ref": "Observation/f2e46f22-1947-9f88-60d2-a45e245683da",
+      "display": "Calcium [Mass/volume] in Blood",
+      "from_note": false
+     },
+     {
+      "value": 9.36,
+      "unit": "mg/dL",
+      "date": "2025-04-20",
+      "days_ago": 365,
+      "ref": "Observation/f2e46f22-1947-9f88-9ba7-b06339e9f711",
+      "display": "Calcium [Mass/volume] in Blood",
+      "from_note": false
+     },
+     {
+      "value": 8.6,
+      "unit": "mg/dL",
+      "date": "2024-04-20",
+      "days_ago": 730,
+      "ref": "Observation/f2e46f22-1947-9f88-89b7-f33f4567a10e",
+      "display": "Calcium [Mass/volume] in Blood",
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "tsh",
+    "text": "Thyroid (TSH)",
+    "found": false,
+    "items": [],
+    "group": "Thyroid (TSH)"
+   },
+   {
+    "id": "nt_probnp",
+    "text": "NT-proBNP",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "hemoglobin",
+    "text": "Hemoglobin",
+    "found": true,
+    "items": [
+     {
+      "value": 15.269,
+      "unit": "g/dL",
+      "date": "2026-03-19",
+      "days_ago": 32,
+      "ref": "Observation/f2e46f22-1947-9f88-0e2b-f1cbee071310",
+      "display": "Hemoglobin [Mass/volume] in Blood",
+      "from_note": false
+     },
+     {
+      "value": 15.994,
+      "unit": "g/dL",
+      "date": "2020-03-26",
+      "days_ago": 2216,
+      "ref": "Observation/f2e46f22-1947-9f88-c8a5-3798a149dabf",
+      "display": "Hemoglobin [Mass/volume] in Blood",
+      "from_note": false
+     }
+    ],
+    "group": "Bleeding-risk factors: prior bleeding, heavy alcohol, NSAID or antiplatelet use, kidney or liver disease, anemia"
+   },
+   {
+    "id": "iron",
+    "text": "Iron studies (ferritin, transferrin saturation)",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "albumin",
+    "text": "Serum albumin",
+    "found": true,
+    "items": [
+     {
+      "value": 4.2776,
+      "unit": "g/dL",
+      "date": "2026-04-20",
+      "days_ago": 0,
+      "ref": "Observation/f2e46f22-1947-9f88-f294-53b255267b42",
+      "display": "Albumin [Mass/volume] in Serum or Plasma",
+      "from_note": false
+     },
+     {
+      "value": 4.5527,
+      "unit": "g/dL",
+      "date": "2025-04-20",
+      "days_ago": 365,
+      "ref": "Observation/f2e46f22-1947-9f88-9ae7-6ff06716444a",
+      "display": "Albumin [Mass/volume] in Serum or Plasma",
+      "from_note": false
+     },
+     {
+      "value": 3.8467,
+      "unit": "g/dL",
+      "date": "2024-04-20",
+      "days_ago": 730,
+      "ref": "Observation/f2e46f22-1947-9f88-f6b3-93a721cd7b4b",
+      "display": "Albumin [Mass/volume] in Serum or Plasma",
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "ldl",
+    "text": "LDL / total cholesterol",
+    "found": true,
+    "items": [
+     {
+      "value": 132.46,
+      "unit": "mg/dL",
+      "date": "2026-04-20",
+      "days_ago": 0,
+      "ref": "Observation/f2e46f22-1947-9f88-5447-22556994b3ba",
+      "display": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by Direct assay",
+      "from_note": false
+     },
+     {
+      "value": 201.13,
+      "unit": "mg/dL",
+      "date": "2026-04-20",
+      "days_ago": 0,
+      "ref": "Observation/f2e46f22-1947-9f88-db5c-2b54b4b0af35",
+      "display": "Cholesterol [Mass/volume] in Serum or Plasma",
+      "from_note": false
+     },
+     {
+      "value": 104.88,
+      "unit": "mg/dL",
+      "date": "2025-04-20",
+      "days_ago": 365,
+      "ref": "Observation/f2e46f22-1947-9f88-a0ff-048460233029",
+      "display": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by Direct assay",
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "a1c",
+    "text": "Hemoglobin A1c",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "liver_tests",
+    "text": "Liver tests (ALT, AST)",
+    "found": true,
+    "items": [
+     {
+      "value": 9.4597,
+      "unit": "U/L",
+      "date": "2026-04-20",
+      "days_ago": 0,
+      "ref": "Observation/f2e46f22-1947-9f88-2e08-48d81330f156",
+      "display": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "from_note": false
+     },
+     {
+      "value": 28.986,
+      "unit": "U/L",
+      "date": "2026-04-20",
+      "days_ago": 0,
+      "ref": "Observation/f2e46f22-1947-9f88-00cc-c3dc83f82ea4",
+      "display": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "from_note": false
+     },
+     {
+      "value": 15.338,
+      "unit": "U/L",
+      "date": "2025-04-20",
+      "days_ago": 365,
+      "ref": "Observation/f2e46f22-1947-9f88-4ac2-664246c6c059",
+      "display": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "from_note": false
+     }
+    ],
+    "group": "Bleeding-risk factors: prior bleeding, heavy alcohol, NSAID or antiplatelet use, kidney or liver disease, anemia"
+   },
+   {
+    "id": "urine_albumin",
+    "text": "Urine albumin/creatinine ratio",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "inr",
+    "text": "INR (warfarin level)",
+    "found": false,
+    "items": [],
+    "group": "Already on a blood thinner? (warfarin INR if so)"
+   },
+   {
+    "id": "systolic_bp",
+    "text": "Systolic blood pressure",
+    "found": true,
+    "items": [
+     {
+      "value": 110,
+      "unit": "mm[Hg]",
+      "date": "2026-03-19",
+      "days_ago": 32,
+      "ref": "Observation/f2e46f22-1947-9f88-7b24-ef870443171a",
+      "display": "Systolic Blood Pressure",
+      "from_note": false
+     },
+     {
+      "value": 121,
+      "unit": "mm[Hg]",
+      "date": "2025-03-13",
+      "days_ago": 403,
+      "ref": "Observation/f2e46f22-1947-9f88-1a31-3a773e7a2681",
+      "display": "Systolic Blood Pressure",
+      "from_note": false
+     },
+     {
+      "value": 121,
+      "unit": "mm[Hg]",
+      "date": "2024-03-07",
+      "days_ago": 774,
+      "ref": "Observation/f2e46f22-1947-9f88-c29d-0aa5a55f6251",
+      "display": "Systolic Blood Pressure",
+      "from_note": false
+     }
+    ],
+    "group": "Known AFib and rate-control considerations: heart rate, BP, lung disease"
+   },
+   {
+    "id": "diastolic_bp",
+    "text": "Diastolic blood pressure",
+    "found": true,
+    "items": [
+     {
+      "value": 65,
+      "unit": "mm[Hg]",
+      "date": "2026-03-19",
+      "days_ago": 32,
+      "ref": "Observation/f2e46f22-1947-9f88-7b24-ef870443171a",
+      "display": "Diastolic Blood Pressure",
+      "from_note": false
+     },
+     {
+      "value": 66,
+      "unit": "mm[Hg]",
+      "date": "2025-03-13",
+      "days_ago": 403,
+      "ref": "Observation/f2e46f22-1947-9f88-1a31-3a773e7a2681",
+      "display": "Diastolic Blood Pressure",
+      "from_note": false
+     },
+     {
+      "value": 66,
+      "unit": "mm[Hg]",
+      "date": "2024-03-07",
+      "days_ago": 774,
+      "ref": "Observation/f2e46f22-1947-9f88-c29d-0aa5a55f6251",
+      "display": "Diastolic Blood Pressure",
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "heart_rate",
+    "text": "Recent heart rate",
+    "found": true,
+    "items": [
+     {
+      "value": 97,
+      "unit": "/min",
+      "date": "2026-03-19",
+      "days_ago": 32,
+      "ref": "Observation/f2e46f22-1947-9f88-7594-e9943dd62e77",
+      "display": "Heart rate",
+      "from_note": false
+     },
+     {
+      "value": 85,
+      "unit": "/min",
+      "date": "2025-03-13",
+      "days_ago": 403,
+      "ref": "Observation/f2e46f22-1947-9f88-20bc-2473904ec3cc",
+      "display": "Heart rate",
+      "from_note": false
+     },
+     {
+      "value": 84,
+      "unit": "/min",
+      "date": "2024-03-07",
+      "days_ago": 774,
+      "ref": "Observation/f2e46f22-1947-9f88-ed9d-e56c1e239bf2",
+      "display": "Heart rate",
+      "from_note": false
+     }
+    ],
+    "group": "Known AFib and rate-control considerations: heart rate, BP, lung disease"
+   },
+   {
+    "id": "weight",
+    "text": "Weight trend",
+    "found": true,
+    "items": [
+     {
+      "value": 67,
+      "unit": "kg",
+      "date": "2026-03-19",
+      "days_ago": 32,
+      "ref": "Observation/f2e46f22-1947-9f88-a08f-b5f42592a099",
+      "display": "Body Weight",
+      "from_note": false
+     },
+     {
+      "value": 65.6,
+      "unit": "kg",
+      "date": "2025-03-13",
+      "days_ago": 403,
+      "ref": "Observation/f2e46f22-1947-9f88-41b5-7cc8da534cda",
+      "display": "Body Weight",
+      "from_note": false
+     },
+     {
+      "value": 64.2,
+      "unit": "kg",
+      "date": "2024-03-07",
+      "days_ago": 774,
+      "ref": "Observation/f2e46f22-1947-9f88-ab6d-dfade738f7ac",
+      "display": "Body Weight",
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "current_anticoagulant",
+    "text": "On a blood thinner",
+    "found": false,
+    "items": [],
+    "group": "Already on a blood thinner? (warfarin INR if so)"
+   },
+   {
+    "id": "current_antiplatelet",
+    "text": "On aspirin or clopidogrel",
+    "found": false,
+    "items": [],
+    "group": "Bleeding-risk factors: prior bleeding, heavy alcohol, NSAID or antiplatelet use, kidney or liver disease, anemia"
+   },
+   {
+    "id": "nsaid",
+    "text": "Regular NSAID (ibuprofen, naproxen)",
+    "found": false,
+    "items": [],
+    "group": "Bleeding-risk factors: prior bleeding, heavy alcohol, NSAID or antiplatelet use, kidney or liver disease, anemia"
+   },
+   {
+    "id": "bp_meds",
+    "text": "Blood pressure medicines (number and classes)",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "diuretic",
+    "text": "On a diuretic (water pill)",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "statin",
+    "text": "Statin or ezetimibe",
+    "found": true,
+    "items": [
+     {
+      "value": "Simvastatin 10 MG Oral Tablet",
+      "unit": null,
+      "date": "2026-04-20",
+      "days_ago": 0,
+      "ref": "MedicationRequest/f2e46f22-1947-9f88-7bdf-d820285005f8",
+      "display": null,
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "rate_control_meds",
+    "text": "Heart-rate medicines",
+    "found": false,
+    "items": [],
+    "group": "Current heart-rate medicines (beta blocker, diltiazem, verapamil, digoxin)"
+   },
+   {
+    "id": "av_nodal_meds",
+    "text": "Medicines that slow the heart or conduction",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "qt_meds",
+    "text": "QT-prolonging medicines",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "amlodipine",
+    "text": "On amlodipine or nifedipine (can cause ankle swelling)",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "hf_worsening_meds",
+    "text": "Medicines that can worsen heart failure",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "bp_raising_meds",
+    "text": "Medicines that raise BP",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "np_lowering_meds",
+    "text": "Heart medicines that can lower NT-proBNP",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "prior_ecg",
+    "text": "Earlier ECGs",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "prior_cardiac_testing",
+    "text": "Earlier stress test or coronary angiogram",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "accompanying_symptoms",
+    "text": "Accompanying symptoms (nausea, fatigue, breathlessness, jaw/arm/back pain)",
+    "found": false,
+    "items": [
+     {
+      "value": "see referral note",
+      "unit": null,
+      "date": null,
+      "days_ago": null,
+      "ref": "ServiceRequest/referral-c013",
+      "display": null,
+      "from_note": true
+     }
+    ],
+    "group": null
+   }
+  ],
+  "chart_groups": [
+   {
+    "group": "Stroke-risk factors (CHA2DS2-VASc parts): heart failure, high BP, age 65-74 / 75+, diabetes, prior stroke/TIA/clot, vascular disease (prior heart attack, PAD), female sex",
+    "why": "Drives the blood-thinner decision. Guideline recommends a blood thinner when yearly stroke risk is about 2%+ (roughly score 2+ in men, 3+ in women) - verify. Lantern shows the parts; the specialist decides.",
+    "facts": [
+     "heart_failure",
+     "hypertension",
+     "age",
+     "diabetes",
+     "prior_stroke_tia",
+     "vascular_disease",
+     "sex"
+    ]
+   },
+   {
+    "group": "Bleeding-risk factors: prior bleeding, heavy alcohol, NSAID or antiplatelet use, kidney or liver disease, anemia",
+    "why": "Weighed against stroke risk; modifiable ones should be fixed rather than used as a reason to withhold a blood thinner",
+    "facts": [
+     "bleeding_history",
+     "alcohol_use",
+     "nsaid",
+     "current_antiplatelet",
+     "ckd",
+     "liver_disease",
+     "hemoglobin",
+     "liver_tests"
+    ]
+   },
+   {
+    "group": "Already on a blood thinner? (warfarin INR if so)",
+    "why": "Changes the decision from 'whether' to 'is it working'",
+    "facts": [
+     "current_anticoagulant",
+     "inr"
+    ]
+   },
+   {
+    "group": "Thyroid (TSH)",
+    "why": "Overactive thyroid causes AFib and should be treated first",
+    "facts": [
+     "tsh",
+     "thyroid_disease"
+    ]
+   },
+   {
+    "group": "Kidney and liver function",
+    "why": "Needed to choose and dose blood thinners",
+    "facts": [
+     "egfr",
+     "liver_tests"
+    ]
+   },
+   {
+    "group": "AFib drivers: obesity, sleep apnea, alcohol, high BP",
+    "why": "2023 guideline makes risk-factor treatment a core part of AFib care",
+    "facts": [
+     "obesity",
+     "sleep_apnea",
+     "alcohol_use",
+     "hypertension"
+    ]
+   },
+   {
+    "group": "Current heart-rate medicines (beta blocker, diltiazem, verapamil, digoxin)",
+    "why": "Shows whether rate control has been tried",
+    "facts": [
+     "rate_control_meds"
+    ]
+   },
+   {
+    "group": "Known AFib and rate-control considerations: heart rate, BP, lung disease",
+    "why": "Tells a new diagnosis from known AFib; low BP or lung disease limits which rate medicines are safe (clinician to confirm: beta-blocker caution is mainly about asthma)",
+    "facts": [
+     "atrial_fibrillation",
+     "heart_rate",
+     "systolic_bp",
+     "copd"
+    ]
+   }
+  ],
+  "cited_facts": [
+   {
+    "fact": "accompanying_symptoms",
+    "ref": "ServiceRequest/referral-c013",
+    "statement": "Skipped beats at night while lying in bed for a couple of months.",
+    "quote": "skipped beats at night when lying in bed for the past couple of months"
+   },
+   {
+    "fact": "accompanying_symptoms",
+    "ref": "ServiceRequest/referral-c013",
+    "statement": "Denies fainting and chest pain.",
+    "quote": "denies fainting or chest pain"
+   },
+   {
+    "fact": "accompanying_symptoms",
+    "ref": "ServiceRequest/referral-c013",
+    "statement": "Episodes remain bothersome.",
+    "quote": "She is still bothered by the episodes."
+   },
+   {
+    "fact": "prior_ecg",
+    "ref": "ServiceRequest/referral-c013",
+    "statement": "Referral-day clinic ECG reportedly showed normal sinus rhythm; tracing not supplied.",
+    "quote": "ECG in clinic today shows normal sinus rhythm"
+   },
+   {
+    "fact": "age",
+    "ref": "Patient/f2e46f22-1947-9f88-e9be-c0c04260d6d7",
+    "statement": "52 years.",
+    "quote": ""
+   },
+   {
+    "fact": "sex",
+    "ref": "Patient/f2e46f22-1947-9f88-e9be-c0c04260d6d7",
+    "statement": "Female.",
+    "quote": ""
+   },
+   {
+    "fact": "hyperlipidemia",
+    "ref": "Condition/f2e46f22-1947-9f88-15ed-19e2ab40c8e3",
+    "statement": "Hyperlipidemia documented 2022-03-31.",
+    "quote": ""
+   },
+   {
+    "fact": "statin",
+    "ref": "MedicationRequest/f2e46f22-1947-9f88-7bdf-d820285005f8",
+    "statement": "Simvastatin 10 MG Oral Tablet listed 2026-04-20.",
+    "quote": ""
+   },
+   {
+    "fact": "obesity",
+    "ref": "Observation/f2e46f22-1947-9f88-0b0b-476c58950633",
+    "statement": "BMI 29.35 kg/m2 on 2026-03-19 (32 days before referral); overweight, not obesity.",
+    "quote": ""
+   },
+   {
+    "fact": "obesity",
+    "ref": "Observation/f2e46f22-1947-9f88-f75b-72c3bfa1307f",
+    "statement": "BMI 28.74 kg/m2 on 2025-03-13 (403 days before referral).",
+    "quote": ""
+   },
+   {
+    "fact": "obesity",
+    "ref": "Observation/f2e46f22-1947-9f88-51db-44caec761cd6",
+    "statement": "BMI 28.14 kg/m2 on 2024-03-07 (774 days before referral).",
+    "quote": ""
+   },
+   {
+    "fact": "egfr",
+    "ref": "Observation/f2e46f22-1947-9f88-a577-77794fb5ac03",
+    "statement": "eGFR 77.126 mL/min on 2026-04-20.",
+    "quote": ""
+   },
+   {
+    "fact": "egfr",
+    "ref": "Observation/f2e46f22-1947-9f88-ec8e-c1bcee8ad960",
+    "statement": "eGFR 77.683 mL/min on 2025-04-20 (365 days before referral).",
+    "quote": ""
+   },
+   {
+    "fact": "egfr",
+    "ref": "Observation/f2e46f22-1947-9f88-331c-8f34ed7420ca",
+    "statement": "eGFR 71.082 mL/min on 2024-04-20 (730 days before referral).",
+    "quote": ""
+   },
+   {
+    "fact": "potassium",
+    "ref": "Observation/f2e46f22-1947-9f88-6958-883b2e7e00f0",
+    "statement": "Potassium 4.27 mmol/L on 2026-04-20.",
+    "quote": ""
+   },
+   {
+    "fact": "calcium",
+    "ref": "Observation/f2e46f22-1947-9f88-60d2-a45e245683da",
+    "statement": "Calcium 9.9 mg/dL on 2026-04-20.",
+    "quote": ""
+   },
+   {
+    "fact": "hemoglobin",
+    "ref": "Observation/f2e46f22-1947-9f88-0e2b-f1cbee071310",
+    "statement": "Hemoglobin 15.269 g/dL on 2026-03-19 (32 days before referral).",
+    "quote": ""
+   },
+   {
+    "fact": "hemoglobin",
+    "ref": "Observation/f2e46f22-1947-9f88-c8a5-3798a149dabf",
+    "statement": "Hemoglobin 15.994 g/dL on 2020-03-26 (2216 days before referral).",
+    "quote": ""
+   },
+   {
+    "fact": "liver_tests",
+    "ref": "Observation/f2e46f22-1947-9f88-2e08-48d81330f156",
+    "statement": "Liver test value 9.4597 U/L on 2026-04-20; individual analyte not identified in the extract.",
+    "quote": ""
+   },
+   {
+    "fact": "liver_tests",
+    "ref": "Observation/f2e46f22-1947-9f88-00cc-c3dc83f82ea4",
+    "statement": "Liver test value 28.986 U/L on 2026-04-20; individual analyte not identified in the extract.",
+    "quote": ""
+   },
+   {
+    "fact": "liver_tests",
+    "ref": "Observation/f2e46f22-1947-9f88-4ac2-664246c6c059",
+    "statement": "Liver test value 15.338 U/L on 2025-04-20 (365 days before referral); individual analyte not identified in the extract.",
+    "quote": ""
+   },
+   {
+    "fact": "systolic_bp",
+    "ref": "Observation/f2e46f22-1947-9f88-7b24-ef870443171a",
+    "statement": "Systolic BP 110 mm[Hg] on 2026-03-19 (32 days before referral).",
+    "quote": ""
+   },
+   {
+    "fact": "systolic_bp",
+    "ref": "Observation/f2e46f22-1947-9f88-1a31-3a773e7a2681",
+    "statement": "Systolic BP 121 mm[Hg] on 2025-03-13 (403 days before referral).",
+    "quote": ""
+   },
+   {
+    "fact": "systolic_bp",
+    "ref": "Observation/f2e46f22-1947-9f88-c29d-0aa5a55f6251",
+    "statement": "Systolic BP 121 mm[Hg] on 2024-03-07 (774 days before referral).",
+    "quote": ""
+   },
+   {
+    "fact": "diastolic_bp",
+    "ref": "Observation/f2e46f22-1947-9f88-7b24-ef870443171a",
+    "statement": "Diastolic BP 65 mm[Hg] on 2026-03-19 (32 days before referral).",
+    "quote": ""
+   },
+   {
+    "fact": "heart_rate",
+    "ref": "Observation/f2e46f22-1947-9f88-7594-e9943dd62e77",
+    "statement": "Heart rate 97 /min on 2026-03-19 (32 days before referral).",
+    "quote": ""
+   },
+   {
+    "fact": "heart_rate",
+    "ref": "Observation/f2e46f22-1947-9f88-20bc-2473904ec3cc",
+    "statement": "Heart rate 85 /min on 2025-03-13 (403 days before referral).",
+    "quote": ""
+   },
+   {
+    "fact": "heart_rate",
+    "ref": "Observation/f2e46f22-1947-9f88-ed9d-e56c1e239bf2",
+    "statement": "Heart rate 84 /min on 2024-03-07 (774 days before referral).",
+    "quote": ""
+   }
+  ],
+  "tests": [
+   {
+    "id": "ecg",
+    "name": "12-lead ECG",
+    "status": "not_done",
+    "last": null,
+    "valid_days": 90,
+    "redo_if": [
+     "New or changed symptoms (chest pain, palpitations, fainting, breathlessness)",
+     "Suspected arrhythmia, ischemia or conduction change",
+     "Heart-rate, rhythm or QT-affecting medicine started or changed"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": false,
+    "why": "The note reports a referral-day ECG with sinus rhythm despite the pathway status of not done. Obtain the existing tracing for review before duplicating it.",
+    "depends_on": [
+     "prior_ecg"
+    ]
+   },
+   {
+    "id": "tsh",
+    "name": "Thyroid (TSH)",
+    "status": "not_done",
+    "last": null,
+    "valid_days": 365,
+    "redo_if": [
+     "New palpitations or AFib",
+     "Amiodarone or other thyroid-affecting medicine started",
+     "Symptoms of thyroid disease"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": true,
+    "why": "No TSH is documented. This is a prechecked test for the ongoing palpitations.",
+    "depends_on": [
+     "tsh",
+     "thyroid_disease",
+     "accompanying_symptoms"
+    ]
+   },
+   {
+    "id": "electrolytes",
+    "name": "Potassium and magnesium",
+    "status": "not_done",
+    "last": {
+     "date": "2026-04-20",
+     "ago": "today",
+     "days_ago": 0,
+     "value": 4.27,
+     "unit": "mmol/L",
+     "display": "Potassium [Moles/volume] in Blood",
+     "ref": "Observation/f2e46f22-1947-9f88-6958-883b2e7e00f0"
+    },
+    "valid_days": 90,
+    "redo_if": [
+     "ACE inhibitor/ARB/ARNI/MRA or diuretic started or dose changed (NICE 1.7.4: recheck 1-2 weeks after; HF 2022 7.3.3: MRA ~1 week, 4 weeks, then every 6 months)",
+     "Vomiting or diarrhoea",
+     "New QT-prolonging medicine"
+    ],
+    "prechecked": true,
+    "missing_parts": [
+     "magnesium: never measured"
+    ],
+    "include": true,
+    "why": "Magnesium is the missing component. The note describes electrolytes as normal but does not specify the full panel; referral-day potassium is already documented.",
+    "depends_on": [
+     "potassium",
+     "magnesium"
+    ]
+   },
+   {
+    "id": "kidney_panel",
+    "name": "Kidney panel (creatinine, eGFR, BUN, sodium)",
+    "status": "done",
+    "last": {
+     "date": "2026-04-20",
+     "ago": "today",
+     "days_ago": 0,
+     "value": 7.6,
+     "unit": "mg/dL",
+     "display": "Urea nitrogen [Mass/volume] in Blood",
+     "ref": "Observation/f2e46f22-1947-9f88-7b38-c8cbfa54a242"
+    },
+    "valid_days": 90,
+    "redo_if": [
+     "ACE inhibitor/ARB/ARNI/MRA or diuretic started or dose changed (NICE 1.7.4: recheck 1-2 weeks after; HF 2022 7.3.3: MRA ~1 week, 4 weeks, then every 6 months)",
+     "Change in clinical condition (HF 2022 4.1.1)",
+     "Vomiting, diarrhoea or acute illness"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": false,
+    "why": "The pathway lists a referral-day kidney panel with no documented reason to repeat it.",
+    "depends_on": [
+     "egfr"
+    ]
+   },
+   {
+    "id": "liver_panel",
+    "name": "Liver tests (ALT, AST, bilirubin)",
+    "status": "done",
+    "last": {
+     "date": "2026-04-20",
+     "ago": "today",
+     "days_ago": 0,
+     "value": 0.38663,
+     "unit": "mg/dL",
+     "display": "Bilirubin.total [Mass/volume] in Serum or Plasma",
+     "ref": "Observation/f2e46f22-1947-9f88-1e75-20d71fb43f18"
+    },
+    "valid_days": 180,
+    "redo_if": [
+     "Liver-affecting medicine started (e.g. amiodarone)",
+     "Blood-thinner decision pending"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": false,
+    "why": "The pathway lists referral-day liver testing. No new liver-affecting treatment or current anticoagulation decision is documented.",
+    "depends_on": [
+     "liver_tests",
+     "atrial_fibrillation",
+     "current_anticoagulant"
+    ]
+   },
+   {
+    "id": "cbc",
+    "name": "Complete blood count",
+    "status": "done",
+    "last": {
+     "date": "2026-03-19",
+     "ago": "32 days ago",
+     "days_ago": 32,
+     "value": 10.042,
+     "unit": "10*3/uL",
+     "display": "Leukocytes [#/volume] in Blood by Automated count",
+     "ref": "Observation/f2e46f22-1947-9f88-66a0-01ddf8b8e992"
+    },
+    "valid_days": 90,
+    "redo_if": [
+     "Bleeding",
+     "Blood thinner or antiplatelet started"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": false,
+    "why": "The referral reports a normal blood count, and the charted CBC is within the pathway window. No repeat trigger is documented.",
+    "depends_on": [
+     "hemoglobin",
+     "bleeding_history"
+    ]
+   },
+   {
+    "id": "ambulatory_monitor",
+    "name": "Holter / event monitor",
+    "status": "not_done",
+    "last": null,
+    "valid_days": 365,
+    "redo_if": [
+     "New or different palpitations or fainting",
+     "Rhythm medicine started or changed"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": true,
+    "why": "The episodes remain bothersome, and a resting ECG does not establish the rhythm during them. Monitoring is worthwhile to match symptoms with rhythm. A Holter fits daily or near-daily episodes; less frequent episodes favor a longer monitor. The note gives timing at night, not frequency.",
+    "depends_on": [
+     "accompanying_symptoms",
+     "prior_ecg"
+    ]
+   },
+   {
+    "id": "echo",
+    "name": "Echocardiogram",
+    "status": "not_done",
+    "last": null,
+    "valid_days": 365,
+    "redo_if": [
+     "Significant clinical change (new or worse symptoms)",
+     "Treatment started that could change heart function (e.g. heart failure medicines, revascularization, cardiotoxic chemotherapy)",
+     "New murmur"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": false,
+    "why": "The initial question is what rhythm accompanies the skipped beats. No structural finding is reported. Reconsider if exam, ECG review, or monitoring raises concern for structural disease or documents AF.",
+    "depends_on": [
+     "accompanying_symptoms",
+     "prior_ecg",
+     "atrial_fibrillation",
+     "heart_failure",
+     "valve_disease"
+    ]
+   }
+  ],
+  "options": [
+   {
+    "id": "cut_caffeine_alcohol",
+    "text": "Cut back caffeine and alcohol",
+    "kind": "advice",
+    "decision_facts": [
+     {
+      "group": "Alcohol use",
+      "facts": [
+       "alcohol_use"
+      ]
+     }
+    ],
+    "relevant": false,
+    "why": "Caffeine and alcohol intake and any link to the episodes are not documented.",
+    "depends_on": [
+     "alcohol_use",
+     "accompanying_symptoms"
+    ]
+   },
+   {
+    "id": "risk_factor_modification",
+    "text": "Address weight, alcohol, sleep apnea and activity (AFib risk factors)",
+    "kind": "advice",
+    "decision_facts": [
+     {
+      "group": "AFib drivers",
+      "facts": [
+       "obesity",
+       "sleep_apnea",
+       "alcohol_use",
+       "hypertension"
+      ]
+     }
+    ],
+    "relevant": true,
+    "why": "The BMI trend and treated hyperlipidemia support a general cardiovascular prevention discussion. This is not treatment for confirmed AF.",
+    "depends_on": [
+     "obesity",
+     "hyperlipidemia",
+     "statin"
+    ]
+   },
+   {
+    "id": "anticoag_decision",
+    "text": "Blood-thinner (stroke prevention) decision - for the specialist",
+    "kind": "specialist_decision",
+    "decision_facts": [
+     {
+      "group": "Is AFib confirmed?",
+      "facts": [
+       "atrial_fibrillation"
+      ]
+     },
+     {
+      "group": "Stroke risk (CHA2DS2-VASc parts)",
+      "facts": [
+       "age",
+       "sex",
+       "heart_failure",
+       "hypertension",
+       "diabetes",
+       "prior_stroke_tia",
+       "vascular_disease"
+      ]
+     },
+     {
+      "group": "Bleeding risk",
+      "facts": [
+       "bleeding_history",
+       "alcohol_use",
+       "nsaid",
+       "current_antiplatelet",
+       "hemoglobin"
+      ]
+     },
+     {
+      "group": "Dosing (kidney and liver)",
+      "facts": [
+       "egfr",
+       "liver_tests"
+      ]
+     },
+     {
+      "group": "Current treatment",
+      "facts": [
+       "current_anticoagulant",
+       "inr"
+      ]
+     }
+    ],
+    "relevant": false,
+    "why": "AF is not documented. If confirmed, stroke and bleeding risks and current treatment would need clarification before a decision.",
+    "depends_on": [
+     "atrial_fibrillation",
+     "age",
+     "sex",
+     "heart_failure",
+     "hypertension",
+     "diabetes",
+     "prior_stroke_tia",
+     "vascular_disease",
+     "bleeding_history",
+     "alcohol_use",
+     "nsaid",
+     "current_antiplatelet",
+     "hemoglobin",
+     "egfr",
+     "liver_tests",
+     "current_anticoagulant",
+     "inr"
+    ]
+   },
+   {
+    "id": "rate_control_decision",
+    "text": "Heart-rate control medicine decision - for the specialist",
+    "kind": "specialist_decision",
+    "decision_facts": [
+     {
+      "group": "Current rate and treatment",
+      "facts": [
+       "heart_rate",
+       "rate_control_meds"
+      ]
+     },
+     {
+      "group": "Limits on rate medicines",
+      "facts": [
+       "heart_failure",
+       "systolic_bp",
+       "copd"
+      ]
+     }
+    ],
+    "relevant": false,
+    "why": "No tachyarrhythmia or ventricular rate during symptoms is documented. The historical clinic pulse does not establish the rate during an episode.",
+    "depends_on": [
+     "atrial_fibrillation",
+     "heart_rate",
+     "systolic_bp",
+     "rate_control_meds",
+     "heart_failure",
+     "copd"
+    ]
+   }
+  ],
+  "hints": [],
+  "fit": {
+   "suggested": "econsult_enough",
+   "reason": "The initial question is monitor selection versus reassurance. An eConsult can answer it once episode frequency is clarified and the tracing is reviewed. An abnormal monitor or new concerning symptoms could change routing.",
+   "choices": {
+    "electrophysiology": "Electrophysiology (heart rhythm)",
+    "general_cardiology": "General cardiology",
+    "econsult_enough": "eConsult answer is enough - no visit needed",
+    "other_specialty": "A different specialty (say which)"
+   },
+   "routing": []
+  },
+  "missing_info": [
+   "Episodes per night or week, duration, and whether these are isolated skips or sustained fast or irregular beats. This determines monitor type.",
+   "Any exertional episodes, near-fainting, or breathlessness; referral-day pulse, BP, and cardiac exam.",
+   "Referral-day ECG tracing and whether typical symptoms occurred during it.",
+   "Personal history of structural heart disease or arrhythmia and family history of sudden unexplained death or inherited arrhythmia.",
+   "Caffeine, energy drink and alcohol intake, symptom triggers, and a reconciled medication and supplement list, including stimulants and decongestants.",
+   "If AF is documented: verify stroke-risk diagnoses, bleeding history, and current antithrombotic use; these are not established by this extract."
+  ],
+  "warnings": [
+   "test 'ecg' is not done but left unticked",
+   "test 'echo' is not done but left unticked"
+  ],
+  "problems": [],
+  "specialist": {
+   "selected_tests": [],
+   "selected_options": [],
+   "interim_plan_text": "",
+   "chosen_fit": null,
+   "urgency_confirmed": null,
+   "urgency_note": ""
+  },
+  "provenance": {
+   "run_id": "baseline-v4",
+   "created_at": "2026-11-29T14:39:31.839731",
+   "pathway_version": "0.3-draft",
+   "model": "gpt-6.2-sol-healthcare",
+   "model_version": "gpt-6.2-sol",
+   "request_hash": "81942fd6804c",
+   "attempts": 1,
+   "tokens": {
+    "input": 10376,
+    "output": 3284,
+    "thinking": 416
+   }
+  }
+ }
+}

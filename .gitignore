@@ -19,7 +19,7 @@ cases/heldout/
 .venv/
 
 # raw LLM requests/responses per run (scorecards are saved separately)
-runs/
+/runs/
 
 # held-out selection lists hold later diagnoses (answer key) - keep them in ../lantern-heldout
 selection/heldout*.csv

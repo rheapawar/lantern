@@ -1,0 +1,1134 @@
+{
+ "card": {
+  "contract_version": "0.6",
+  "case_id": "c030",
+  "specialty": "cardiology",
+  "status": "verified",
+  "reason_id": "abnormal_ecg",
+  "reason_label": "Abnormal ECG",
+  "referral_date": "2026-07-09",
+  "age": 78,
+  "sex": "female",
+  "note_ref": "ServiceRequest/referral-c030",
+  "note": "78F, ECG at visit today: 1st degree AVB, PR ~230 ms. Asymptomatic. Hx pulmonic stenosis. Not on any rate-slowing meds. Last BP 92/50, K 5.2 last month. Feels well. ?needs any further w/u or f/u.\n",
+  "requested_specialist": null,
+  "summary": "Asymptomatic first-degree AV block (PR ~230 ms) in a 78-year-old woman with pulmonic stenosis and ischemic heart disease.",
+  "urgency": {
+   "final": "routine",
+   "floor": "routine",
+   "model": "routine",
+   "set_by": "floor",
+   "reason": "The note says \u201cAsymptomatic\u201d and reports first-degree AV block with PR ~230 ms, without reported higher-grade block. BP 92/50 mmHg and pulse 83/min were recorded on 2026-06-11, not at the referral visit. Current vitals and the ECG tracing are not provided.",
+   "checklist_flags": [],
+   "model_flags": [],
+   "advise_er": false
+  },
+  "chart": [
+   {
+    "id": "age",
+    "text": "Age",
+    "found": true,
+    "items": [
+     {
+      "value": 78,
+      "unit": "years",
+      "date": null,
+      "days_ago": null,
+      "ref": "Patient/2ec284ae-4816-6122-8e9e-048fa3dddf0e",
+      "display": null,
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "sex",
+    "text": "Sex",
+    "found": true,
+    "items": [
+     {
+      "value": "female",
+      "unit": null,
+      "date": null,
+      "days_ago": null,
+      "ref": "Patient/2ec284ae-4816-6122-8e9e-048fa3dddf0e",
+      "display": null,
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "smoking",
+    "text": "Smoking status",
+    "found": true,
+    "items": [
+     {
+      "value": "Ex-smoker (finding)",
+      "unit": null,
+      "date": "2026-06-11",
+      "days_ago": 28,
+      "ref": "Observation/2ec284ae-4816-6122-427b-1a0a9778acd0",
+      "display": null,
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "family_history",
+    "text": "Family history of early heart disease (from the referral note)",
+    "found": false,
+    "items": [
+     {
+      "value": "see referral note",
+      "unit": null,
+      "date": null,
+      "days_ago": null,
+      "ref": "ServiceRequest/referral-c030",
+      "display": null,
+      "from_note": true
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "hypertension",
+    "text": "High blood pressure",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "diabetes",
+    "text": "Diabetes",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "hyperlipidemia",
+    "text": "High cholesterol",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "heart_failure",
+    "text": "Heart failure",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "atrial_fibrillation",
+    "text": "Atrial fibrillation",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "prior_mi_cad",
+    "text": "Prior heart attack, coronary disease, stent or bypass",
+    "found": true,
+    "items": [
+     {
+      "value": "Ischemic heart disease (disorder)",
+      "unit": null,
+      "date": "2023-04-06",
+      "days_ago": 1190,
+      "ref": "Condition/2ec284ae-4816-6122-4a9b-8a416799de14",
+      "display": null,
+      "from_note": false
+     }
+    ],
+    "group": "Prior heart attack or coronary disease"
+   },
+   {
+    "id": "valve_disease",
+    "text": "Heart valve disease",
+    "found": true,
+    "items": [
+     {
+      "value": "Pulmonic valve stenosis (disorder)",
+      "unit": null,
+      "date": "1951-12-31",
+      "days_ago": 27219,
+      "ref": "Condition/2ec284ae-4816-6122-1cc3-7e263570a0ec",
+      "display": null,
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "prior_stroke_tia",
+    "text": "Prior stroke, TIA or blood clot",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "vascular_disease",
+    "text": "Vascular disease (prior heart attack, peripheral artery disease)",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "ckd",
+    "text": "Chronic kidney disease",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "copd",
+    "text": "COPD (chronic lung disease)",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "liver_disease",
+    "text": "Liver disease",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "sleep_apnea",
+    "text": "Sleep apnea",
+    "found": false,
+    "items": [],
+    "group": "Sleep apnea"
+   },
+   {
+    "id": "obesity",
+    "text": "Body mass index (BMI)",
+    "found": true,
+    "items": [
+     {
+      "value": 27.89,
+      "unit": "kg/m2",
+      "date": "2026-06-11",
+      "days_ago": 28,
+      "ref": "Observation/2ec284ae-4816-6122-a2f3-65899c4067bb",
+      "display": "Body mass index (BMI) [Ratio]",
+      "from_note": false
+     },
+     {
+      "value": 27.89,
+      "unit": "kg/m2",
+      "date": "2025-06-05",
+      "days_ago": 399,
+      "ref": "Observation/2ec284ae-4816-6122-adaf-1fbcbb9ab371",
+      "display": "Body mass index (BMI) [Ratio]",
+      "from_note": false
+     },
+     {
+      "value": 27.89,
+      "unit": "kg/m2",
+      "date": "2024-05-30",
+      "days_ago": 770,
+      "ref": "Observation/2ec284ae-4816-6122-6472-afae70e1053a",
+      "display": "Body mass index (BMI) [Ratio]",
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "alcohol_use",
+    "text": "Heavy alcohol use",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "bleeding_history",
+    "text": "Prior bleeding",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "thyroid_disease",
+    "text": "Thyroid disease",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "egfr",
+    "text": "Kidney function (eGFR, creatinine)",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "potassium",
+    "text": "Potassium",
+    "found": true,
+    "items": [
+     {
+      "value": 5.16,
+      "unit": "mmol/L",
+      "date": "2026-06-11",
+      "days_ago": 28,
+      "ref": "Observation/2ec284ae-4816-6122-51cd-47ba104e5a87",
+      "display": "Potassium [Moles/volume] in Blood",
+      "from_note": false
+     },
+     {
+      "value": 4.08,
+      "unit": "mmol/L",
+      "date": "2025-06-05",
+      "days_ago": 399,
+      "ref": "Observation/2ec284ae-4816-6122-e3c2-7b56585baf7e",
+      "display": "Potassium [Moles/volume] in Blood",
+      "from_note": false
+     },
+     {
+      "value": 5.2,
+      "unit": "mmol/L",
+      "date": "2024-05-30",
+      "days_ago": 770,
+      "ref": "Observation/2ec284ae-4816-6122-0083-39aa5459a8a2",
+      "display": "Potassium [Moles/volume] in Blood",
+      "from_note": false
+     }
+    ],
+    "group": "Potassium, magnesium, calcium, thyroid"
+   },
+   {
+    "id": "magnesium",
+    "text": "Magnesium",
+    "found": false,
+    "items": [],
+    "group": "Potassium, magnesium, calcium, thyroid"
+   },
+   {
+    "id": "calcium",
+    "text": "Calcium",
+    "found": true,
+    "items": [
+     {
+      "value": 9.72,
+      "unit": "mg/dL",
+      "date": "2026-06-11",
+      "days_ago": 28,
+      "ref": "Observation/2ec284ae-4816-6122-6a36-454bf42fa6a6",
+      "display": "Calcium [Mass/volume] in Blood",
+      "from_note": false
+     },
+     {
+      "value": 9.48,
+      "unit": "mg/dL",
+      "date": "2025-06-05",
+      "days_ago": 399,
+      "ref": "Observation/2ec284ae-4816-6122-9fa3-994b31fbd32b",
+      "display": "Calcium [Mass/volume] in Blood",
+      "from_note": false
+     },
+     {
+      "value": 9.09,
+      "unit": "mg/dL",
+      "date": "2024-05-30",
+      "days_ago": 770,
+      "ref": "Observation/2ec284ae-4816-6122-2c9e-29a939a1c58a",
+      "display": "Calcium [Mass/volume] in Blood",
+      "from_note": false
+     }
+    ],
+    "group": "Potassium, magnesium, calcium, thyroid"
+   },
+   {
+    "id": "tsh",
+    "text": "Thyroid (TSH)",
+    "found": false,
+    "items": [],
+    "group": "Potassium, magnesium, calcium, thyroid"
+   },
+   {
+    "id": "nt_probnp",
+    "text": "NT-proBNP",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "hemoglobin",
+    "text": "Hemoglobin",
+    "found": true,
+    "items": [
+     {
+      "value": 16.582,
+      "unit": "g/dL",
+      "date": "2025-06-05",
+      "days_ago": 399,
+      "ref": "Observation/2ec284ae-4816-6122-f26b-1e29f12d2afa",
+      "display": "Hemoglobin [Mass/volume] in Blood",
+      "from_note": false
+     },
+     {
+      "value": 17.454,
+      "unit": "g/dL",
+      "date": "2020-05-07",
+      "days_ago": 2254,
+      "ref": "Observation/2ec284ae-4816-6122-63ca-e68d3b8a60a3",
+      "display": "Hemoglobin [Mass/volume] in Blood",
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "iron",
+    "text": "Iron studies (ferritin, transferrin saturation)",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "albumin",
+    "text": "Serum albumin",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "ldl",
+    "text": "LDL / total cholesterol",
+    "found": true,
+    "items": [
+     {
+      "value": 215.71,
+      "unit": "mg/dL",
+      "date": "2025-06-05",
+      "days_ago": 399,
+      "ref": "Observation/2ec284ae-4816-6122-53aa-6efea5906871",
+      "display": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by Direct assay",
+      "from_note": false
+     },
+     {
+      "value": 297.65,
+      "unit": "mg/dL",
+      "date": "2025-06-05",
+      "days_ago": 399,
+      "ref": "Observation/2ec284ae-4816-6122-2521-88c3b3856f89",
+      "display": "Cholesterol [Mass/volume] in Serum or Plasma",
+      "from_note": false
+     },
+     {
+      "value": 191.96,
+      "unit": "mg/dL",
+      "date": "2022-05-19",
+      "days_ago": 1512,
+      "ref": "Observation/2ec284ae-4816-6122-b40c-6d614e250f41",
+      "display": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by Direct assay",
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "a1c",
+    "text": "Hemoglobin A1c",
+    "found": true,
+    "items": [
+     {
+      "value": 6.13,
+      "unit": "%",
+      "date": "2026-06-11",
+      "days_ago": 28,
+      "ref": "Observation/2ec284ae-4816-6122-a2ad-2e4dd99012ca",
+      "display": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "from_note": false
+     },
+     {
+      "value": 6.15,
+      "unit": "%",
+      "date": "2025-06-05",
+      "days_ago": 399,
+      "ref": "Observation/2ec284ae-4816-6122-8338-ab245a903083",
+      "display": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "from_note": false
+     },
+     {
+      "value": 6.05,
+      "unit": "%",
+      "date": "2024-05-30",
+      "days_ago": 770,
+      "ref": "Observation/2ec284ae-4816-6122-05d0-7f7bf789d546",
+      "display": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "liver_tests",
+    "text": "Liver tests (ALT, AST)",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "urine_albumin",
+    "text": "Urine albumin/creatinine ratio",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "inr",
+    "text": "INR (warfarin level)",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "systolic_bp",
+    "text": "Systolic blood pressure",
+    "found": true,
+    "items": [
+     {
+      "value": 92,
+      "unit": "mm[Hg]",
+      "date": "2026-06-11",
+      "days_ago": 28,
+      "ref": "Observation/2ec284ae-4816-6122-a766-c8ab9ff4b694",
+      "display": "Systolic Blood Pressure",
+      "from_note": false
+     },
+     {
+      "value": 85,
+      "unit": "mm[Hg]",
+      "date": "2025-06-05",
+      "days_ago": 399,
+      "ref": "Observation/2ec284ae-4816-6122-25ee-6137f5f09376",
+      "display": "Systolic Blood Pressure",
+      "from_note": false
+     },
+     {
+      "value": 93,
+      "unit": "mm[Hg]",
+      "date": "2024-05-30",
+      "days_ago": 770,
+      "ref": "Observation/2ec284ae-4816-6122-0a2a-93a136c552a7",
+      "display": "Systolic Blood Pressure",
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "diastolic_bp",
+    "text": "Diastolic blood pressure",
+    "found": true,
+    "items": [
+     {
+      "value": 50,
+      "unit": "mm[Hg]",
+      "date": "2026-06-11",
+      "days_ago": 28,
+      "ref": "Observation/2ec284ae-4816-6122-a766-c8ab9ff4b694",
+      "display": "Diastolic Blood Pressure",
+      "from_note": false
+     },
+     {
+      "value": 53,
+      "unit": "mm[Hg]",
+      "date": "2025-06-05",
+      "days_ago": 399,
+      "ref": "Observation/2ec284ae-4816-6122-25ee-6137f5f09376",
+      "display": "Diastolic Blood Pressure",
+      "from_note": false
+     },
+     {
+      "value": 47,
+      "unit": "mm[Hg]",
+      "date": "2024-05-30",
+      "days_ago": 770,
+      "ref": "Observation/2ec284ae-4816-6122-0a2a-93a136c552a7",
+      "display": "Diastolic Blood Pressure",
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "heart_rate",
+    "text": "Recent heart rate",
+    "found": true,
+    "items": [
+     {
+      "value": 83,
+      "unit": "/min",
+      "date": "2026-06-11",
+      "days_ago": 28,
+      "ref": "Observation/2ec284ae-4816-6122-6092-ba199066fa35",
+      "display": "Heart rate",
+      "from_note": false
+     },
+     {
+      "value": 85,
+      "unit": "/min",
+      "date": "2025-06-05",
+      "days_ago": 399,
+      "ref": "Observation/2ec284ae-4816-6122-9dda-d27084112169",
+      "display": "Heart rate",
+      "from_note": false
+     },
+     {
+      "value": 85,
+      "unit": "/min",
+      "date": "2024-05-30",
+      "days_ago": 770,
+      "ref": "Observation/2ec284ae-4816-6122-d0c3-15fbb76365d8",
+      "display": "Heart rate",
+      "from_note": false
+     }
+    ],
+    "group": "Current heart rate"
+   },
+   {
+    "id": "weight",
+    "text": "Weight trend",
+    "found": true,
+    "items": [
+     {
+      "value": 69.9,
+      "unit": "kg",
+      "date": "2026-06-11",
+      "days_ago": 28,
+      "ref": "Observation/2ec284ae-4816-6122-38b9-f600cca8f389",
+      "display": "Body Weight",
+      "from_note": false
+     },
+     {
+      "value": 69.9,
+      "unit": "kg",
+      "date": "2025-06-05",
+      "days_ago": 399,
+      "ref": "Observation/2ec284ae-4816-6122-83f5-a274ea6fa6c1",
+      "display": "Body Weight",
+      "from_note": false
+     },
+     {
+      "value": 69.9,
+      "unit": "kg",
+      "date": "2024-05-30",
+      "days_ago": 770,
+      "ref": "Observation/2ec284ae-4816-6122-dc3b-03ba9c401db8",
+      "display": "Body Weight",
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "current_anticoagulant",
+    "text": "On a blood thinner",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "current_antiplatelet",
+    "text": "On aspirin or clopidogrel",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "nsaid",
+    "text": "Regular NSAID (ibuprofen, naproxen)",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "bp_meds",
+    "text": "Blood pressure medicines (number and classes)",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "diuretic",
+    "text": "On a diuretic (water pill)",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "statin",
+    "text": "Statin or ezetimibe",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "rate_control_meds",
+    "text": "Heart-rate medicines",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "av_nodal_meds",
+    "text": "Medicines that slow the heart or conduction",
+    "found": false,
+    "items": [],
+    "group": "Medicines that slow the heart or conduction: beta blockers, diltiazem, verapamil, digoxin, amiodarone"
+   },
+   {
+    "id": "qt_meds",
+    "text": "QT-prolonging medicines",
+    "found": false,
+    "items": [],
+    "group": "QT-prolonging medicines (e.g. citalopram, ondansetron, azithromycin, fluoroquinolones, haloperidol, methadone, sotalol, amiodarone)"
+   },
+   {
+    "id": "amlodipine",
+    "text": "On amlodipine or nifedipine (can cause ankle swelling)",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "hf_worsening_meds",
+    "text": "Medicines that can worsen heart failure",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "bp_raising_meds",
+    "text": "Medicines that raise BP",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "np_lowering_meds",
+    "text": "Heart medicines that can lower NT-proBNP",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "prior_ecg",
+    "text": "Earlier ECGs",
+    "found": false,
+    "items": [],
+    "group": "Earlier ECGs"
+   },
+   {
+    "id": "prior_cardiac_testing",
+    "text": "Earlier stress test or coronary angiogram",
+    "found": true,
+    "items": [
+     {
+      "value": "Angiography of coronary artery (procedure)",
+      "unit": null,
+      "date": "2023-05-11",
+      "days_ago": 1155,
+      "ref": "Procedure/2ec284ae-4816-6122-4f7b-9d33bb1a72e3",
+      "display": null,
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "accompanying_symptoms",
+    "text": "Accompanying symptoms (nausea, fatigue, breathlessness, jaw/arm/back pain)",
+    "found": false,
+    "items": [
+     {
+      "value": "see referral note",
+      "unit": null,
+      "date": null,
+      "days_ago": null,
+      "ref": "ServiceRequest/referral-c030",
+      "display": null,
+      "from_note": true
+     }
+    ],
+    "group": null
+   }
+  ],
+  "chart_groups": [
+   {
+    "group": "Earlier ECGs",
+    "why": "The first question is whether the finding is new or old",
+    "facts": [
+     "prior_ecg"
+    ]
+   },
+   {
+    "group": "Prior heart attack or coronary disease",
+    "why": "Old heart attacks leave lasting ECG changes",
+    "facts": [
+     "prior_mi_cad"
+    ]
+   },
+   {
+    "group": "Medicines that slow the heart or conduction: beta blockers, diltiazem, verapamil, digoxin, amiodarone",
+    "why": "A reversible cause of slow rhythms and blocks",
+    "facts": [
+     "av_nodal_meds"
+    ]
+   },
+   {
+    "group": "QT-prolonging medicines (e.g. citalopram, ondansetron, azithromycin, fluoroquinolones, haloperidol, methadone, sotalol, amiodarone)",
+    "why": "Common, fixable cause of long QT",
+    "facts": [
+     "qt_meds"
+    ]
+   },
+   {
+    "group": "Potassium, magnesium, calcium, thyroid",
+    "why": "Low potassium/magnesium/calcium prolong QT; thyroid and potassium affect slow rhythms",
+    "facts": [
+     "potassium",
+     "magnesium",
+     "calcium",
+     "tsh"
+    ]
+   },
+   {
+    "group": "Sleep apnea",
+    "why": "Can cause slow heart rates and pauses at night",
+    "facts": [
+     "sleep_apnea"
+    ]
+   },
+   {
+    "group": "Current heart rate",
+    "why": "A slow rate points to a conduction problem or a medicine effect",
+    "facts": [
+     "heart_rate"
+    ]
+   }
+  ],
+  "cited_facts": [
+   {
+    "fact": "age",
+    "ref": "Patient/2ec284ae-4816-6122-8e9e-048fa3dddf0e",
+    "statement": "Age: 78 years.",
+    "quote": ""
+   },
+   {
+    "fact": "sex",
+    "ref": "Patient/2ec284ae-4816-6122-8e9e-048fa3dddf0e",
+    "statement": "Sex: female.",
+    "quote": ""
+   },
+   {
+    "fact": "accompanying_symptoms",
+    "ref": "ServiceRequest/referral-c030",
+    "statement": "Asymptomatic per referral note.",
+    "quote": "Asymptomatic."
+   },
+   {
+    "fact": "av_nodal_meds",
+    "ref": "ServiceRequest/referral-c030",
+    "statement": "No rate-slowing medicines reported.",
+    "quote": "Not on any rate-slowing meds."
+   },
+   {
+    "fact": "valve_disease",
+    "ref": "Condition/2ec284ae-4816-6122-1cc3-7e263570a0ec",
+    "statement": "Pulmonic valve stenosis (disorder), chart date 1951-12-31; severity not supplied.",
+    "quote": ""
+   },
+   {
+    "fact": "prior_mi_cad",
+    "ref": "Condition/2ec284ae-4816-6122-4a9b-8a416799de14",
+    "statement": "Ischemic heart disease (disorder), recorded 2023-04-06 (1190 days before referral); prior infarction is not established by this entry.",
+    "quote": ""
+   },
+   {
+    "fact": "prior_cardiac_testing",
+    "ref": "Procedure/2ec284ae-4816-6122-4f7b-9d33bb1a72e3",
+    "statement": "Angiography of coronary artery (procedure) on 2023-05-11; report not supplied.",
+    "quote": ""
+   },
+   {
+    "fact": "systolic_bp",
+    "ref": "Observation/2ec284ae-4816-6122-a766-c8ab9ff4b694",
+    "statement": "Systolic BP 92 mmHg on 2026-06-11 (28 days before referral).",
+    "quote": ""
+   },
+   {
+    "fact": "diastolic_bp",
+    "ref": "Observation/2ec284ae-4816-6122-a766-c8ab9ff4b694",
+    "statement": "Diastolic BP 50 mmHg on 2026-06-11 (28 days before referral).",
+    "quote": ""
+   },
+   {
+    "fact": "heart_rate",
+    "ref": "Observation/2ec284ae-4816-6122-6092-ba199066fa35",
+    "statement": "Heart rate 83/min on 2026-06-11 (28 days before referral); referral-day rate not supplied.",
+    "quote": ""
+   },
+   {
+    "fact": "potassium",
+    "ref": "Observation/2ec284ae-4816-6122-51cd-47ba104e5a87",
+    "statement": "Potassium 5.16 mmol/L on 2026-06-11 (28 days before referral).",
+    "quote": ""
+   },
+   {
+    "fact": "calcium",
+    "ref": "Observation/2ec284ae-4816-6122-6a36-454bf42fa6a6",
+    "statement": "Calcium 9.72 mg/dL on 2026-06-11 (28 days before referral).",
+    "quote": ""
+   }
+  ],
+  "tests": [
+   {
+    "id": "ecg_compare_prior",
+    "name": "Compare with a prior ECG",
+    "status": "not_done",
+    "last": null,
+    "valid_days": null,
+    "redo_if": [],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": true,
+    "why": "Review the referral ECG and compare with an earlier tracing if available to determine whether PR prolongation is new and whether there are other interval or waveform changes.",
+    "depends_on": [
+     "prior_ecg",
+     "prior_mi_cad"
+    ]
+   },
+   {
+    "id": "electrolytes",
+    "name": "Potassium and magnesium",
+    "status": "not_done",
+    "last": {
+     "date": "2026-06-11",
+     "ago": "28 days ago",
+     "days_ago": 28,
+     "value": 5.16,
+     "unit": "mmol/L",
+     "display": "Potassium [Moles/volume] in Blood",
+     "ref": "Observation/2ec284ae-4816-6122-51cd-47ba104e5a87"
+    },
+    "valid_days": 90,
+    "redo_if": [
+     "ACE inhibitor/ARB/ARNI/MRA or diuretic started or dose changed (NICE 1.7.4: recheck 1-2 weeks after; HF 2022 7.3.3: MRA ~1 week, 4 weeks, then every 6 months)",
+     "Vomiting or diarrhoea",
+     "New QT-prolonging medicine"
+    ],
+    "prechecked": true,
+    "missing_parts": [
+     "magnesium: never measured"
+    ],
+    "include": true,
+    "why": "Confirm potassium given the prior result of 5.16 mmol/L. No magnesium result is supplied.",
+    "depends_on": [
+     "potassium",
+     "magnesium",
+     "egfr"
+    ]
+   },
+   {
+    "id": "calcium",
+    "name": "Calcium",
+    "status": "done",
+    "last": {
+     "date": "2026-06-11",
+     "ago": "28 days ago",
+     "days_ago": 28,
+     "value": 9.72,
+     "unit": "mg/dL",
+     "display": "Calcium [Mass/volume] in Blood",
+     "ref": "Observation/2ec284ae-4816-6122-6a36-454bf42fa6a6"
+    },
+    "valid_days": 90,
+    "redo_if": [
+     "Diuretic started or changed",
+     "Kidney function change"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": false,
+    "why": "Calcium was measured within the pathway window. No diuretic or kidney-function change is documented.",
+    "depends_on": [
+     "calcium",
+     "diuretic",
+     "egfr"
+    ]
+   },
+   {
+    "id": "tsh",
+    "name": "Thyroid (TSH)",
+    "status": "not_done",
+    "last": null,
+    "valid_days": 365,
+    "redo_if": [
+     "New palpitations or AFib",
+     "Amiodarone or other thyroid-affecting medicine started",
+     "Symptoms of thyroid disease"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": true,
+    "why": "Prechecked pathway test with no result on file.",
+    "depends_on": [
+     "tsh",
+     "thyroid_disease",
+     "av_nodal_meds"
+    ]
+   },
+   {
+    "id": "echo",
+    "name": "Echocardiogram",
+    "status": "not_done",
+    "last": null,
+    "valid_days": 365,
+    "redo_if": [
+     "Significant clinical change (new or worse symptoms)",
+     "Treatment started that could change heart function (e.g. heart failure medicines, revascularization, cardiotoxic chemotherapy)",
+     "New murmur"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": true,
+    "why": "Known pulmonic stenosis with no echo report supplied. Check for an outside study before duplicating imaging; the question is valve severity and right ventricular size and function.",
+    "depends_on": [
+     "valve_disease",
+     "prior_cardiac_testing"
+    ]
+   },
+   {
+    "id": "ambulatory_monitor",
+    "name": "Holter / event monitor",
+    "status": "not_done",
+    "last": null,
+    "valid_days": 365,
+    "redo_if": [
+     "New or different palpitations or fainting",
+     "Rhythm medicine started or changed"
+    ],
+    "prechecked": false,
+    "missing_parts": [],
+    "include": false,
+    "why": "No rhythm symptoms reported and no monitor requested. Reconsider if symptom history or tracing review raises concern for intermittent block.",
+    "depends_on": [
+     "accompanying_symptoms",
+     "heart_rate",
+     "prior_ecg"
+    ]
+   }
+  ],
+  "options": [
+   {
+    "id": "review_qt_meds",
+    "text": "Review medicines that can prolong the QT interval",
+    "kind": "med_review",
+    "decision_facts": [
+     {
+      "group": "QT-prolonging medicines",
+      "facts": [
+       "qt_meds"
+      ]
+     },
+     {
+      "group": "Salts that worsen QT",
+      "facts": [
+       "potassium",
+       "magnesium",
+       "calcium"
+      ]
+     }
+    ],
+    "relevant": false,
+    "why": "The reported abnormality is PR prolongation, not QT prolongation. No QT-prolonging medicine is documented.",
+    "depends_on": [
+     "qt_meds",
+     "potassium",
+     "magnesium",
+     "calcium"
+    ]
+   },
+   {
+    "id": "review_av_nodal_meds",
+    "text": "Review medicines that slow the heart (beta blockers, diltiazem, verapamil, digoxin, amiodarone)",
+    "kind": "med_review",
+    "decision_facts": [
+     {
+      "group": "Medicines and current rate",
+      "facts": [
+       "av_nodal_meds",
+       "heart_rate"
+      ]
+     }
+    ],
+    "relevant": false,
+    "why": "No rate-slowing medicine is reported, so there is no identified agent to review for a change. A reconciled list would confirm this.",
+    "depends_on": [
+     "av_nodal_meds",
+     "heart_rate"
+    ]
+   }
+  ],
+  "hints": [],
+  "fit": {
+   "suggested": "general_cardiology",
+   "reason": "General cardiology can review the conduction finding and clarify pulmonic stenosis surveillance. If the ECG confirms an unchanged, isolated finding and valve follow-up is current, an eConsult may suffice.",
+   "choices": {
+    "general_cardiology": "General cardiology",
+    "electrophysiology": "Electrophysiology (heart rhythm)",
+    "econsult_enough": "eConsult answer is enough - no visit needed",
+    "other_specialty": "A different specialty (say which)"
+   },
+   "routing": [
+    {
+     "id": "ecg_prior_mi",
+     "suggest_fit": null,
+     "note": "Prior heart attack or coronary disease - Q waves or ST/T changes may be old; compare with a prior ECG",
+     "why": [
+      "chart: prior_mi_cad (Ischemic heart disease (disorder))"
+     ]
+    }
+   ]
+  },
+  "missing_info": [
+   "Referral-day ECG tracing, including ventricular rate, QRS width and morphology, and QTc; any earlier ECG for comparison.",
+   "Current repeat BP and pulse, and targeted history for presyncope, syncope, or reduced exercise tolerance.",
+   "Current creatinine/eGFR, repeat potassium, and magnesium.",
+   "Reconciled medication and supplement list, including potassium supplements or salt substitutes and other potassium-raising agents.",
+   "Most recent echo report, pulmonic stenosis severity, any prior valve intervention, and current surveillance plan."
+  ],
+  "warnings": [],
+  "problems": [],
+  "specialist": {
+   "selected_tests": [],
+   "selected_options": [],
+   "interim_plan_text": "",
+   "chosen_fit": null,
+   "urgency_confirmed": null,
+   "urgency_note": ""
+  },
+  "provenance": {
+   "run_id": "baseline-v4",
+   "created_at": "2026-11-29T14:42:21.444896",
+   "pathway_version": "0.3-draft",
+   "model": "gpt-6.2-sol-healthcare",
+   "model_version": "gpt-6.2-sol",
+   "request_hash": "defcfdd9f989",
+   "attempts": 1,
+   "tokens": {
+    "input": 8670,
+    "output": 1704,
+    "thinking": 365
+   }
+  }
+ }
+}

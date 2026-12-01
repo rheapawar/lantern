@@ -1,0 +1,1428 @@
+{
+ "card": {
+  "contract_version": "0.6",
+  "case_id": "c039",
+  "specialty": "cardiology",
+  "status": "verified",
+  "reason_id": "hard_to_control_bp_chol",
+  "reason_label": "Hard-to-control blood pressure or cholesterol",
+  "referral_date": "2026-03-04",
+  "age": 60,
+  "sex": "female",
+  "note_ref": "ServiceRequest/referral-c039",
+  "note": "I'm seeing this 60 year old woman today for follow-up, she's doing well, she had her colonoscopy recently and was relieved it was just a polyp, and she's still followed for her breast cancer from years ago with no issues. The thing I wanted to ask about is her blood pressure, in the office it's been running high, diastolic around 90 at her last visit and higher than that before, but she has a home cuff and brought a week of readings that are all in the 120s over 70s. She does get anxious coming to appointments. She is on simvastatin for cholesterol and occasional tramadol for her back. Is this white-coat hypertension, and would you treat it or just monitor?\n",
+  "requested_specialist": null,
+  "summary": "60-year-old woman with office BP 121/90 and home readings in the 120s/70s; asks about white-coat hypertension.",
+  "urgency": {
+   "final": "routine",
+   "floor": "routine",
+   "model": "routine",
+   "set_by": "floor",
+   "reason": "The note reports that she is doing well. The latest documented office BP is 121/90 mmHg, and a week of home readings was reportedly in the 120s over 70s. No severe BP reading or acute warning symptom is documented.",
+   "checklist_flags": [],
+   "model_flags": [],
+   "advise_er": false
+  },
+  "chart": [
+   {
+    "id": "age",
+    "text": "Age",
+    "found": true,
+    "items": [
+     {
+      "value": 60,
+      "unit": "years",
+      "date": null,
+      "days_ago": null,
+      "ref": "Patient/060aa7a8-9653-5ae4-1b0a-29e4d7c175bd",
+      "display": null,
+      "from_note": false
+     }
+    ],
+    "group": "Clues to a secondary cause: low potassium, sleep apnea, kidney disease, young age"
+   },
+   {
+    "id": "sex",
+    "text": "Sex",
+    "found": true,
+    "items": [
+     {
+      "value": "female",
+      "unit": null,
+      "date": null,
+      "days_ago": null,
+      "ref": "Patient/060aa7a8-9653-5ae4-1b0a-29e4d7c175bd",
+      "display": null,
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "smoking",
+    "text": "Smoking status",
+    "found": true,
+    "items": [
+     {
+      "value": "Never smoked tobacco (finding)",
+      "unit": null,
+      "date": "2026-02-18",
+      "days_ago": 14,
+      "ref": "Observation/060aa7a8-9653-5ae4-065f-bd57c1075022",
+      "display": null,
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "family_history",
+    "text": "Family history of early heart disease (from the referral note)",
+    "found": false,
+    "items": [
+     {
+      "value": "see referral note",
+      "unit": null,
+      "date": null,
+      "days_ago": null,
+      "ref": "ServiceRequest/referral-c039",
+      "display": null,
+      "from_note": true
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "hypertension",
+    "text": "High blood pressure",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "diabetes",
+    "text": "Diabetes",
+    "found": false,
+    "items": [],
+    "group": "Existing heart disease, stroke or diabetes"
+   },
+   {
+    "id": "hyperlipidemia",
+    "text": "High cholesterol",
+    "found": true,
+    "items": [
+     {
+      "value": "Hyperlipidemia (disorder)",
+      "unit": null,
+      "date": "2009-12-02",
+      "days_ago": 5936,
+      "ref": "Condition/060aa7a8-9653-5ae4-55c0-b6d94009fa8e",
+      "display": null,
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "heart_failure",
+    "text": "Heart failure",
+    "found": false,
+    "items": [],
+    "group": "Signs of damage from BP: kidney function, urine albumin, prior stroke or heart disease"
+   },
+   {
+    "id": "atrial_fibrillation",
+    "text": "Atrial fibrillation",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "prior_mi_cad",
+    "text": "Prior heart attack, coronary disease, stent or bypass",
+    "found": false,
+    "items": [],
+    "group": "Signs of damage from BP: kidney function, urine albumin, prior stroke or heart disease"
+   },
+   {
+    "id": "valve_disease",
+    "text": "Heart valve disease",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "prior_stroke_tia",
+    "text": "Prior stroke, TIA or blood clot",
+    "found": false,
+    "items": [],
+    "group": "Signs of damage from BP: kidney function, urine albumin, prior stroke or heart disease"
+   },
+   {
+    "id": "vascular_disease",
+    "text": "Vascular disease (prior heart attack, peripheral artery disease)",
+    "found": false,
+    "items": [],
+    "group": "Existing heart disease, stroke or diabetes"
+   },
+   {
+    "id": "ckd",
+    "text": "Chronic kidney disease",
+    "found": false,
+    "items": [],
+    "group": "Clues to a secondary cause: low potassium, sleep apnea, kidney disease, young age"
+   },
+   {
+    "id": "copd",
+    "text": "COPD (chronic lung disease)",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "liver_disease",
+    "text": "Liver disease",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "sleep_apnea",
+    "text": "Sleep apnea",
+    "found": false,
+    "items": [],
+    "group": "Clues to a secondary cause: low potassium, sleep apnea, kidney disease, young age"
+   },
+   {
+    "id": "obesity",
+    "text": "Body mass index (BMI)",
+    "found": true,
+    "items": [
+     {
+      "value": 30.18,
+      "unit": "kg/m2",
+      "date": "2026-02-18",
+      "days_ago": 14,
+      "ref": "Observation/060aa7a8-9653-5ae4-7c98-d98fcd70c768",
+      "display": "Body mass index (BMI) [Ratio]",
+      "from_note": false
+     },
+     {
+      "value": 30.18,
+      "unit": "kg/m2",
+      "date": "2025-02-12",
+      "days_ago": 385,
+      "ref": "Observation/060aa7a8-9653-5ae4-37d7-709339ffb13c",
+      "display": "Body mass index (BMI) [Ratio]",
+      "from_note": false
+     },
+     {
+      "value": 30.08,
+      "unit": "kg/m2",
+      "date": "2024-02-07",
+      "days_ago": 756,
+      "ref": "Observation/060aa7a8-9653-5ae4-c9d0-ef6131a894b8",
+      "display": "Body mass index (BMI) [Ratio]",
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "alcohol_use",
+    "text": "Heavy alcohol use",
+    "found": false,
+    "items": [],
+    "group": "Things that raise BP: NSAIDs, decongestants, stimulants, steroids, some antidepressants and antipsychotics, oral contraceptives, transplant drugs, heavy alcohol"
+   },
+   {
+    "id": "bleeding_history",
+    "text": "Prior bleeding",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "thyroid_disease",
+    "text": "Thyroid disease",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "egfr",
+    "text": "Kidney function (eGFR, creatinine)",
+    "found": true,
+    "items": [
+     {
+      "value": 66.972,
+      "unit": "mL/min",
+      "date": "2026-02-25",
+      "days_ago": 7,
+      "ref": "Observation/060aa7a8-9653-5ae4-2efc-ed16303cfa4a",
+      "display": "Glomerular filtration rate [Volume Rate/Area] in Serum or Plasma by Creatinine-based formula (MDRD)/1.73 sq M",
+      "from_note": false
+     },
+     {
+      "value": 72.544,
+      "unit": "mL/min",
+      "date": "2025-02-13",
+      "days_ago": 384,
+      "ref": "Observation/060aa7a8-9653-5ae4-8bed-a42341bc0219",
+      "display": "Glomerular filtration rate [Volume Rate/Area] in Serum or Plasma by Creatinine-based formula (MDRD)/1.73 sq M",
+      "from_note": false
+     },
+     {
+      "value": 89.856,
+      "unit": "mL/min",
+      "date": "2024-02-14",
+      "days_ago": 749,
+      "ref": "Observation/060aa7a8-9653-5ae4-2ed4-e04e669c9474",
+      "display": "Glomerular filtration rate [Volume Rate/Area] in Serum or Plasma by Creatinine-based formula (MDRD)/1.73 sq M",
+      "from_note": false
+     }
+    ],
+    "group": "Clues to a secondary cause: low potassium, sleep apnea, kidney disease, young age"
+   },
+   {
+    "id": "potassium",
+    "text": "Potassium",
+    "found": true,
+    "items": [
+     {
+      "value": 4.9,
+      "unit": "mmol/L",
+      "date": "2026-02-25",
+      "days_ago": 7,
+      "ref": "Observation/060aa7a8-9653-5ae4-c11d-5ee25402beef",
+      "display": "Potassium [Moles/volume] in Blood",
+      "from_note": false
+     },
+     {
+      "value": 4.08,
+      "unit": "mmol/L",
+      "date": "2025-02-13",
+      "days_ago": 384,
+      "ref": "Observation/060aa7a8-9653-5ae4-d09f-756a036e3c98",
+      "display": "Potassium [Moles/volume] in Blood",
+      "from_note": false
+     },
+     {
+      "value": 4.7,
+      "unit": "mmol/L",
+      "date": "2024-02-14",
+      "days_ago": 749,
+      "ref": "Observation/060aa7a8-9653-5ae4-8427-e57ef8a22163",
+      "display": "Potassium [Moles/volume] in Blood",
+      "from_note": false
+     }
+    ],
+    "group": "Clues to a secondary cause: low potassium, sleep apnea, kidney disease, young age"
+   },
+   {
+    "id": "magnesium",
+    "text": "Magnesium",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "calcium",
+    "text": "Calcium",
+    "found": true,
+    "items": [
+     {
+      "value": 10.02,
+      "unit": "mg/dL",
+      "date": "2026-02-25",
+      "days_ago": 7,
+      "ref": "Observation/060aa7a8-9653-5ae4-66ae-b515fe830527",
+      "display": "Calcium [Mass/volume] in Blood",
+      "from_note": false
+     },
+     {
+      "value": 9.71,
+      "unit": "mg/dL",
+      "date": "2025-02-13",
+      "days_ago": 384,
+      "ref": "Observation/060aa7a8-9653-5ae4-e0ca-794024ef261c",
+      "display": "Calcium [Mass/volume] in Blood",
+      "from_note": false
+     },
+     {
+      "value": 9.58,
+      "unit": "mg/dL",
+      "date": "2024-02-14",
+      "days_ago": 749,
+      "ref": "Observation/060aa7a8-9653-5ae4-72cc-08749813974a",
+      "display": "Calcium [Mass/volume] in Blood",
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "tsh",
+    "text": "Thyroid (TSH)",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "nt_probnp",
+    "text": "NT-proBNP",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "hemoglobin",
+    "text": "Hemoglobin",
+    "found": true,
+    "items": [
+     {
+      "value": 14.464,
+      "unit": "g/dL",
+      "date": "2022-01-26",
+      "days_ago": 1498,
+      "ref": "Observation/060aa7a8-9653-5ae4-efe3-480c31906ea1",
+      "display": "Hemoglobin [Mass/volume] in Blood",
+      "from_note": false
+     },
+     {
+      "value": 13.486,
+      "unit": "g/dL",
+      "date": "2016-12-28",
+      "days_ago": 3353,
+      "ref": "Observation/060aa7a8-9653-5ae4-1ba4-ae761ca352b2",
+      "display": "Hemoglobin [Mass/volume] in Blood",
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "iron",
+    "text": "Iron studies (ferritin, transferrin saturation)",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "albumin",
+    "text": "Serum albumin",
+    "found": true,
+    "items": [
+     {
+      "value": 3.7171,
+      "unit": "g/dL",
+      "date": "2026-02-25",
+      "days_ago": 7,
+      "ref": "Observation/060aa7a8-9653-5ae4-74e1-3f8eae280e56",
+      "display": "Albumin [Mass/volume] in Serum or Plasma",
+      "from_note": false
+     },
+     {
+      "value": 4.8835,
+      "unit": "g/dL",
+      "date": "2025-02-13",
+      "days_ago": 384,
+      "ref": "Observation/060aa7a8-9653-5ae4-f313-231524f58cc4",
+      "display": "Albumin [Mass/volume] in Serum or Plasma",
+      "from_note": false
+     },
+     {
+      "value": 3.8576,
+      "unit": "g/dL",
+      "date": "2024-02-14",
+      "days_ago": 749,
+      "ref": "Observation/060aa7a8-9653-5ae4-1508-805b2158ba32",
+      "display": "Albumin [Mass/volume] in Serum or Plasma",
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "ldl",
+    "text": "LDL / total cholesterol",
+    "found": true,
+    "items": [
+     {
+      "value": 114.29,
+      "unit": "mg/dL",
+      "date": "2026-02-25",
+      "days_ago": 7,
+      "ref": "Observation/060aa7a8-9653-5ae4-0b51-3f55f18f99d1",
+      "display": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by Direct assay",
+      "from_note": false
+     },
+     {
+      "value": 157.19,
+      "unit": "mg/dL",
+      "date": "2026-02-25",
+      "days_ago": 7,
+      "ref": "Observation/060aa7a8-9653-5ae4-bf95-1af45a814329",
+      "display": "Cholesterol [Mass/volume] in Serum or Plasma",
+      "from_note": false
+     },
+     {
+      "value": 143.51,
+      "unit": "mg/dL",
+      "date": "2025-02-13",
+      "days_ago": 384,
+      "ref": "Observation/060aa7a8-9653-5ae4-f453-72ac2441e3d9",
+      "display": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by Direct assay",
+      "from_note": false
+     }
+    ],
+    "group": "LDL trend, statin dose, and any statin intolerance"
+   },
+   {
+    "id": "a1c",
+    "text": "Hemoglobin A1c",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "liver_tests",
+    "text": "Liver tests (ALT, AST)",
+    "found": true,
+    "items": [
+     {
+      "value": 12.51,
+      "unit": "U/L",
+      "date": "2026-02-25",
+      "days_ago": 7,
+      "ref": "Observation/060aa7a8-9653-5ae4-78c7-23f7627c08cc",
+      "display": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "from_note": false
+     },
+     {
+      "value": 21.838,
+      "unit": "U/L",
+      "date": "2026-02-25",
+      "days_ago": 7,
+      "ref": "Observation/060aa7a8-9653-5ae4-0a01-de62694876b0",
+      "display": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "from_note": false
+     },
+     {
+      "value": 11.2,
+      "unit": "U/L",
+      "date": "2025-02-13",
+      "days_ago": 384,
+      "ref": "Observation/060aa7a8-9653-5ae4-a536-a4d2d25f09f6",
+      "display": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "urine_albumin",
+    "text": "Urine albumin/creatinine ratio",
+    "found": false,
+    "items": [],
+    "group": "Signs of damage from BP: kidney function, urine albumin, prior stroke or heart disease"
+   },
+   {
+    "id": "inr",
+    "text": "INR (warfarin level)",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "systolic_bp",
+    "text": "Systolic blood pressure",
+    "found": true,
+    "items": [
+     {
+      "value": 121,
+      "unit": "mm[Hg]",
+      "date": "2026-02-18",
+      "days_ago": 14,
+      "ref": "Observation/060aa7a8-9653-5ae4-e12d-196026e66c39",
+      "display": "Systolic Blood Pressure",
+      "from_note": false
+     },
+     {
+      "value": 118,
+      "unit": "mm[Hg]",
+      "date": "2025-02-12",
+      "days_ago": 385,
+      "ref": "Observation/060aa7a8-9653-5ae4-5790-7ea86cb13cac",
+      "display": "Systolic Blood Pressure",
+      "from_note": false
+     },
+     {
+      "value": 135,
+      "unit": "mm[Hg]",
+      "date": "2024-02-07",
+      "days_ago": 756,
+      "ref": "Observation/060aa7a8-9653-5ae4-4136-14c995dc8e2f",
+      "display": "Systolic Blood Pressure",
+      "from_note": false
+     }
+    ],
+    "group": "Recent BP readings (trend, not one value)"
+   },
+   {
+    "id": "diastolic_bp",
+    "text": "Diastolic blood pressure",
+    "found": true,
+    "items": [
+     {
+      "value": 90,
+      "unit": "mm[Hg]",
+      "date": "2026-02-18",
+      "days_ago": 14,
+      "ref": "Observation/060aa7a8-9653-5ae4-e12d-196026e66c39",
+      "display": "Diastolic Blood Pressure",
+      "from_note": false
+     },
+     {
+      "value": 78,
+      "unit": "mm[Hg]",
+      "date": "2025-02-12",
+      "days_ago": 385,
+      "ref": "Observation/060aa7a8-9653-5ae4-5790-7ea86cb13cac",
+      "display": "Diastolic Blood Pressure",
+      "from_note": false
+     },
+     {
+      "value": 76,
+      "unit": "mm[Hg]",
+      "date": "2024-02-07",
+      "days_ago": 756,
+      "ref": "Observation/060aa7a8-9653-5ae4-4136-14c995dc8e2f",
+      "display": "Diastolic Blood Pressure",
+      "from_note": false
+     }
+    ],
+    "group": "Recent BP readings (trend, not one value)"
+   },
+   {
+    "id": "heart_rate",
+    "text": "Recent heart rate",
+    "found": true,
+    "items": [
+     {
+      "value": 90,
+      "unit": "/min",
+      "date": "2026-02-18",
+      "days_ago": 14,
+      "ref": "Observation/060aa7a8-9653-5ae4-3c85-0582499b751b",
+      "display": "Heart rate",
+      "from_note": false
+     },
+     {
+      "value": 81,
+      "unit": "/min",
+      "date": "2025-02-12",
+      "days_ago": 385,
+      "ref": "Observation/060aa7a8-9653-5ae4-c7bc-b72dee9dee2a",
+      "display": "Heart rate",
+      "from_note": false
+     },
+     {
+      "value": 95,
+      "unit": "/min",
+      "date": "2024-02-07",
+      "days_ago": 756,
+      "ref": "Observation/060aa7a8-9653-5ae4-f058-ec3cefe7960d",
+      "display": "Heart rate",
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "weight",
+    "text": "Weight trend",
+    "found": true,
+    "items": [
+     {
+      "value": 92,
+      "unit": "kg",
+      "date": "2026-02-18",
+      "days_ago": 14,
+      "ref": "Observation/060aa7a8-9653-5ae4-4ced-d1fa9cce17ac",
+      "display": "Body Weight",
+      "from_note": false
+     },
+     {
+      "value": 92,
+      "unit": "kg",
+      "date": "2025-02-12",
+      "days_ago": 385,
+      "ref": "Observation/060aa7a8-9653-5ae4-1468-4cad4d236c60",
+      "display": "Body Weight",
+      "from_note": false
+     },
+     {
+      "value": 91.7,
+      "unit": "kg",
+      "date": "2024-02-07",
+      "days_ago": 756,
+      "ref": "Observation/060aa7a8-9653-5ae4-e047-0f4e9e26a0cc",
+      "display": "Body Weight",
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "current_anticoagulant",
+    "text": "On a blood thinner",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "current_antiplatelet",
+    "text": "On aspirin or clopidogrel",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "nsaid",
+    "text": "Regular NSAID (ibuprofen, naproxen)",
+    "found": false,
+    "items": [],
+    "group": "Things that raise BP: NSAIDs, decongestants, stimulants, steroids, some antidepressants and antipsychotics, oral contraceptives, transplant drugs, heavy alcohol"
+   },
+   {
+    "id": "bp_meds",
+    "text": "Blood pressure medicines (number and classes)",
+    "found": false,
+    "items": [],
+    "group": "Number and classes of BP medicines, including whether one is a diuretic"
+   },
+   {
+    "id": "diuretic",
+    "text": "On a diuretic (water pill)",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "statin",
+    "text": "Statin or ezetimibe",
+    "found": true,
+    "items": [
+     {
+      "value": "Simvastatin 10 MG Oral Tablet",
+      "unit": null,
+      "date": "2026-02-25",
+      "days_ago": 7,
+      "ref": "MedicationRequest/060aa7a8-9653-5ae4-ea88-33f4960c7c29",
+      "display": null,
+      "from_note": false
+     }
+    ],
+    "group": "LDL trend, statin dose, and any statin intolerance"
+   },
+   {
+    "id": "rate_control_meds",
+    "text": "Heart-rate medicines",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "av_nodal_meds",
+    "text": "Medicines that slow the heart or conduction",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "qt_meds",
+    "text": "QT-prolonging medicines",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "amlodipine",
+    "text": "On amlodipine or nifedipine (can cause ankle swelling)",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "hf_worsening_meds",
+    "text": "Medicines that can worsen heart failure",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "bp_raising_meds",
+    "text": "Medicines that raise BP",
+    "found": false,
+    "items": [],
+    "group": "Things that raise BP: NSAIDs, decongestants, stimulants, steroids, some antidepressants and antipsychotics, oral contraceptives, transplant drugs, heavy alcohol"
+   },
+   {
+    "id": "np_lowering_meds",
+    "text": "Heart medicines that can lower NT-proBNP",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "prior_ecg",
+    "text": "Earlier ECGs",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "prior_cardiac_testing",
+    "text": "Earlier stress test or coronary angiogram",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "accompanying_symptoms",
+    "text": "Accompanying symptoms (nausea, fatigue, breathlessness, jaw/arm/back pain)",
+    "found": false,
+    "items": [
+     {
+      "value": "see referral note",
+      "unit": null,
+      "date": null,
+      "days_ago": null,
+      "ref": "ServiceRequest/referral-c039",
+      "display": null,
+      "from_note": true
+     }
+    ],
+    "group": null
+   }
+  ],
+  "chart_groups": [
+   {
+    "group": "Recent BP readings (trend, not one value)",
+    "why": "Confirms BP is truly uncontrolled. Guideline goal is under 130/80 for all adults; judge on an average of readings from 2+ visits, not one value",
+    "facts": [
+     "systolic_bp",
+     "diastolic_bp"
+    ]
+   },
+   {
+    "group": "Number and classes of BP medicines, including whether one is a diuretic",
+    "why": "Resistant hypertension = above goal on 3 medicines (one a diuretic) at good doses, or needing 4+",
+    "facts": [
+     "bp_meds"
+    ]
+   },
+   {
+    "group": "Things that raise BP: NSAIDs, decongestants, stimulants, steroids, some antidepressants and antipsychotics, oral contraceptives, transplant drugs, heavy alcohol",
+    "why": "A common, fixable cause of 'resistant' BP",
+    "facts": [
+     "nsaid",
+     "bp_raising_meds",
+     "alcohol_use"
+    ]
+   },
+   {
+    "group": "Clues to a secondary cause: low potassium, sleep apnea, kidney disease, young age",
+    "why": "2025 guideline: screen for primary aldosteronism with resistant hypertension (whatever the potassium), low potassium, sleep apnea, an adrenal mass, or a family history of early hypertension or stroke under 40",
+    "facts": [
+     "potassium",
+     "sleep_apnea",
+     "ckd",
+     "egfr",
+     "age"
+    ]
+   },
+   {
+    "group": "Signs of damage from BP: kidney function, urine albumin, prior stroke or heart disease",
+    "why": "Raises urgency and the strength of treatment",
+    "facts": [
+     "egfr",
+     "ckd",
+     "urine_albumin",
+     "prior_stroke_tia",
+     "heart_failure",
+     "prior_mi_cad"
+    ]
+   },
+   {
+    "group": "LDL trend, statin dose, and any statin intolerance",
+    "why": "LDL 190+ suggests inherited high cholesterol; on-statin LDL above goal may need added therapy",
+    "facts": [
+     "ldl",
+     "statin"
+    ]
+   },
+   {
+    "group": "Existing heart disease, stroke or diabetes",
+    "why": "Sets how low LDL and BP should go",
+    "facts": [
+     "prior_mi_cad",
+     "prior_stroke_tia",
+     "diabetes",
+     "vascular_disease"
+    ]
+   }
+  ],
+  "cited_facts": [
+   {
+    "fact": "age",
+    "ref": "Patient/060aa7a8-9653-5ae4-1b0a-29e4d7c175bd",
+    "statement": "Age 60 years.",
+    "quote": ""
+   },
+   {
+    "fact": "sex",
+    "ref": "Patient/060aa7a8-9653-5ae4-1b0a-29e4d7c175bd",
+    "statement": "Sex recorded as female.",
+    "quote": ""
+   },
+   {
+    "fact": "systolic_bp",
+    "ref": "Observation/060aa7a8-9653-5ae4-e12d-196026e66c39",
+    "statement": "Office systolic BP 121 mm[Hg] on 2026-02-18.",
+    "quote": ""
+   },
+   {
+    "fact": "diastolic_bp",
+    "ref": "Observation/060aa7a8-9653-5ae4-e12d-196026e66c39",
+    "statement": "Office diastolic BP 90 mm[Hg] on 2026-02-18.",
+    "quote": ""
+   },
+   {
+    "fact": "systolic_bp",
+    "ref": "Observation/060aa7a8-9653-5ae4-5790-7ea86cb13cac",
+    "statement": "Office systolic BP 118 mm[Hg] on 2025-02-12, about a year before referral.",
+    "quote": ""
+   },
+   {
+    "fact": "diastolic_bp",
+    "ref": "Observation/060aa7a8-9653-5ae4-5790-7ea86cb13cac",
+    "statement": "Office diastolic BP 78 mm[Hg] on 2025-02-12, about a year before referral.",
+    "quote": ""
+   },
+   {
+    "fact": "systolic_bp",
+    "ref": "Observation/060aa7a8-9653-5ae4-4136-14c995dc8e2f",
+    "statement": "Office systolic BP 135 mm[Hg] on 2024-02-07, about two years before referral.",
+    "quote": ""
+   },
+   {
+    "fact": "diastolic_bp",
+    "ref": "Observation/060aa7a8-9653-5ae4-4136-14c995dc8e2f",
+    "statement": "Office diastolic BP 76 mm[Hg] on 2024-02-07, about two years before referral.",
+    "quote": ""
+   },
+   {
+    "fact": "diastolic_bp",
+    "ref": "ServiceRequest/referral-c039",
+    "statement": "The note reports office diastolic BP around 90 at the last visit and higher before, without specific earlier values or dates.",
+    "quote": "diastolic around 90 at her last visit and higher than that before"
+   },
+   {
+    "fact": "systolic_bp",
+    "ref": "ServiceRequest/referral-c039",
+    "statement": "Reported home systolic readings were in the 120s over a week.",
+    "quote": "she has a home cuff and brought a week of readings that are all in the 120s over 70s"
+   },
+   {
+    "fact": "diastolic_bp",
+    "ref": "ServiceRequest/referral-c039",
+    "statement": "Reported home diastolic readings were in the 70s over a week.",
+    "quote": "she has a home cuff and brought a week of readings that are all in the 120s over 70s"
+   },
+   {
+    "fact": "accompanying_symptoms",
+    "ref": "ServiceRequest/referral-c039",
+    "statement": "The clinician reports anxiety at appointments.",
+    "quote": "She does get anxious coming to appointments."
+   },
+   {
+    "fact": "accompanying_symptoms",
+    "ref": "ServiceRequest/referral-c039",
+    "statement": "Back pain is noted in the context of occasional tramadol use.",
+    "quote": "occasional tramadol for her back"
+   },
+   {
+    "fact": "egfr",
+    "ref": "Observation/060aa7a8-9653-5ae4-2efc-ed16303cfa4a",
+    "statement": "eGFR 66.972 mL/min on 2026-02-25.",
+    "quote": ""
+   },
+   {
+    "fact": "egfr",
+    "ref": "Observation/060aa7a8-9653-5ae4-8bed-a42341bc0219",
+    "statement": "eGFR 72.544 mL/min on 2025-02-13, about a year before referral.",
+    "quote": ""
+   },
+   {
+    "fact": "egfr",
+    "ref": "Observation/060aa7a8-9653-5ae4-2ed4-e04e669c9474",
+    "statement": "eGFR 89.856 mL/min on 2024-02-14, about two years before referral.",
+    "quote": ""
+   },
+   {
+    "fact": "potassium",
+    "ref": "Observation/060aa7a8-9653-5ae4-c11d-5ee25402beef",
+    "statement": "Potassium 4.9 mmol/L on 2026-02-25.",
+    "quote": ""
+   },
+   {
+    "fact": "potassium",
+    "ref": "Observation/060aa7a8-9653-5ae4-d09f-756a036e3c98",
+    "statement": "Potassium 4.08 mmol/L on 2025-02-13, about a year before referral.",
+    "quote": ""
+   },
+   {
+    "fact": "potassium",
+    "ref": "Observation/060aa7a8-9653-5ae4-8427-e57ef8a22163",
+    "statement": "Potassium 4.7 mmol/L on 2024-02-14, about two years before referral.",
+    "quote": ""
+   },
+   {
+    "fact": "hyperlipidemia",
+    "ref": "Condition/060aa7a8-9653-5ae4-55c0-b6d94009fa8e",
+    "statement": "Hyperlipidemia (disorder), recorded on 2009-12-02.",
+    "quote": ""
+   },
+   {
+    "fact": "ldl",
+    "ref": "Observation/060aa7a8-9653-5ae4-0b51-3f55f18f99d1",
+    "statement": "114.29 mg/dL on 2026-02-25 under the combined LDL / total cholesterol heading; analyte not specified.",
+    "quote": ""
+   },
+   {
+    "fact": "ldl",
+    "ref": "Observation/060aa7a8-9653-5ae4-bf95-1af45a814329",
+    "statement": "157.19 mg/dL on 2026-02-25 under the combined LDL / total cholesterol heading; analyte not specified.",
+    "quote": ""
+   },
+   {
+    "fact": "ldl",
+    "ref": "Observation/060aa7a8-9653-5ae4-f453-72ac2441e3d9",
+    "statement": "143.51 mg/dL on 2025-02-13, about a year before referral, under the combined LDL / total cholesterol heading; analyte not specified.",
+    "quote": ""
+   },
+   {
+    "fact": "statin",
+    "ref": "MedicationRequest/060aa7a8-9653-5ae4-ea88-33f4960c7c29",
+    "statement": "Simvastatin 10 MG Oral Tablet is listed on 2026-02-25.",
+    "quote": ""
+   },
+   {
+    "fact": "obesity",
+    "ref": "Observation/060aa7a8-9653-5ae4-7c98-d98fcd70c768",
+    "statement": "BMI 30.18 kg/m2 on 2026-02-18.",
+    "quote": ""
+   },
+   {
+    "fact": "smoking",
+    "ref": "Observation/060aa7a8-9653-5ae4-065f-bd57c1075022",
+    "statement": "Never smoked tobacco (finding), recorded on 2026-02-18.",
+    "quote": ""
+   }
+  ],
+  "tests": [
+   {
+    "id": "kidney_panel",
+    "name": "Kidney panel (creatinine, eGFR, BUN, sodium)",
+    "status": "done",
+    "last": {
+     "date": "2026-02-25",
+     "ago": "7 days ago",
+     "days_ago": 7,
+     "value": 9.91,
+     "unit": "mg/dL",
+     "display": "Urea nitrogen [Mass/volume] in Blood",
+     "ref": "Observation/060aa7a8-9653-5ae4-ae70-f26a39d44377"
+    },
+    "valid_days": 90,
+    "redo_if": [
+     "ACE inhibitor/ARB/ARNI/MRA or diuretic started or dose changed (NICE 1.7.4: recheck 1-2 weeks after; HF 2022 7.3.3: MRA ~1 week, 4 weeks, then every 6 months)",
+     "Change in clinical condition (HF 2022 4.1.1)",
+     "Vomiting, diarrhoea or acute illness"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": false,
+    "why": "Completed 2026-02-25 within the pathway window; no medication change or acute illness triggering a repeat is documented.",
+    "depends_on": [
+     "egfr",
+     "bp_meds"
+    ]
+   },
+   {
+    "id": "electrolytes",
+    "name": "Potassium and magnesium",
+    "status": "not_done",
+    "last": {
+     "date": "2026-02-25",
+     "ago": "7 days ago",
+     "days_ago": 7,
+     "value": 4.9,
+     "unit": "mmol/L",
+     "display": "Potassium [Moles/volume] in Blood",
+     "ref": "Observation/060aa7a8-9653-5ae4-c11d-5ee25402beef"
+    },
+    "valid_days": 90,
+    "redo_if": [
+     "ACE inhibitor/ARB/ARNI/MRA or diuretic started or dose changed (NICE 1.7.4: recheck 1-2 weeks after; HF 2022 7.3.3: MRA ~1 week, 4 weeks, then every 6 months)",
+     "Vomiting or diarrhoea",
+     "New QT-prolonging medicine"
+    ],
+    "prechecked": true,
+    "missing_parts": [
+     "magnesium: never measured"
+    ],
+    "include": false,
+    "why": "Potassium was measured 2026-02-25. Magnesium is missing, but the referral does not raise a rhythm or QT concern or document a medication change requiring repeat electrolytes.",
+    "depends_on": [
+     "potassium",
+     "magnesium",
+     "bp_meds",
+     "qt_meds"
+    ]
+   },
+   {
+    "id": "calcium",
+    "name": "Calcium",
+    "status": "done",
+    "last": {
+     "date": "2026-02-25",
+     "ago": "7 days ago",
+     "days_ago": 7,
+     "value": 10.02,
+     "unit": "mg/dL",
+     "display": "Calcium [Mass/volume] in Blood",
+     "ref": "Observation/060aa7a8-9653-5ae4-66ae-b515fe830527"
+    },
+    "valid_days": 90,
+    "redo_if": [
+     "Diuretic started or changed",
+     "Kidney function change"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": false,
+    "why": "Completed 2026-02-25 within the pathway window; no new trigger for a repeat is documented.",
+    "depends_on": [
+     "calcium",
+     "egfr",
+     "diuretic"
+    ]
+   },
+   {
+    "id": "glucose",
+    "name": "Glucose",
+    "status": "done",
+    "last": {
+     "date": "2026-02-25",
+     "ago": "7 days ago",
+     "days_ago": 7,
+     "value": 64.73,
+     "unit": "mg/dL",
+     "display": "Glucose [Mass/volume] in Blood",
+     "ref": "Observation/060aa7a8-9653-5ae4-45df-805f0d3681f7"
+    },
+    "valid_days": 90,
+    "redo_if": [
+     "Diabetes treatment changed"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": false,
+    "why": "Completed 2026-02-25 within the pathway window. The value and fasting status are not supplied; the existing result can be reviewed without a redraw.",
+    "depends_on": [
+     "diabetes"
+    ]
+   },
+   {
+    "id": "a1c",
+    "name": "Hemoglobin A1c",
+    "status": "not_done",
+    "last": null,
+    "valid_days": 180,
+    "redo_if": [
+     "Diabetes treatment changed",
+     "Not at glycemic goal (ADA: every 3 months)"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": true,
+    "why": "No A1c is documented. Age and BMI make diabetes screening relevant; the recent glucose result and fasting status may clarify whether screening is already complete. This need not delay the BP eConsult.",
+    "depends_on": [
+     "a1c",
+     "age",
+     "obesity",
+     "diabetes"
+    ]
+   },
+   {
+    "id": "lipids",
+    "name": "Lipid panel",
+    "status": "done",
+    "last": {
+     "date": "2026-02-25",
+     "ago": "7 days ago",
+     "days_ago": 7,
+     "value": 157.19,
+     "unit": "mg/dL",
+     "display": "Cholesterol [Mass/volume] in Serum or Plasma",
+     "ref": "Observation/060aa7a8-9653-5ae4-bf95-1af45a814329"
+    },
+    "valid_days": 365,
+    "redo_if": [
+     "Statin or other cholesterol medicine started or dose changed (re-test 4-12 weeks after, per 2018 AHA/ACC cholesterol guideline summary)"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": false,
+    "why": "Completed 2026-02-25 within the pathway window. The original panel is needed to distinguish LDL from total cholesterol; no statin start or dose change is confirmed.",
+    "depends_on": [
+     "ldl",
+     "statin"
+    ]
+   },
+   {
+    "id": "cbc",
+    "name": "Complete blood count",
+    "status": "out_of_date",
+    "last": {
+     "date": "2022-01-26",
+     "ago": "4 years ago",
+     "days_ago": 1498,
+     "value": 5.9994,
+     "unit": "10*3/uL",
+     "display": "Leukocytes [#/volume] in Blood by Automated count",
+     "ref": "Observation/060aa7a8-9653-5ae4-0541-b55662dac466"
+    },
+    "valid_days": 90,
+    "redo_if": [
+     "Bleeding",
+     "Blood thinner or antiplatelet started"
+    ],
+    "prechecked": true,
+    "missing_parts": [
+     "hemoglobin: last 4 years ago",
+     "white cells: last 4 years ago",
+     "platelets: last 4 years ago"
+    ],
+    "include": false,
+    "why": "The last CBC was in 2022, but the current question is an office\u2013home BP discrepancy, with no reported bleeding or anemia concern that would make a CBC necessary before eConsult.",
+    "depends_on": [
+     "hemoglobin",
+     "accompanying_symptoms",
+     "bleeding_history"
+    ]
+   },
+   {
+    "id": "tsh",
+    "name": "Thyroid (TSH)",
+    "status": "not_done",
+    "last": null,
+    "valid_days": 365,
+    "redo_if": [
+     "New palpitations or AFib",
+     "Amiodarone or other thyroid-affecting medicine started",
+     "Symptoms of thyroid disease"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": false,
+    "why": "No thyroid symptoms or arrhythmia concern are reported. TSH is not needed to interpret the office\u2013home discrepancy before BP status is confirmed.",
+    "depends_on": [
+     "tsh",
+     "thyroid_disease",
+     "accompanying_symptoms",
+     "systolic_bp",
+     "diastolic_bp"
+    ]
+   },
+   {
+    "id": "urinalysis",
+    "name": "Urinalysis",
+    "status": "not_done",
+    "last": null,
+    "valid_days": 365,
+    "redo_if": [
+     "Kidney function change",
+     "Blood in urine"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": true,
+    "why": "No urinalysis is documented, and the recorded eGFR has declined across the available measurements. Urine findings can inform kidney assessment but are not required before the BP eConsult.",
+    "depends_on": [
+     "egfr",
+     "ckd",
+     "urine_albumin"
+    ]
+   },
+   {
+    "id": "ecg",
+    "name": "12-lead ECG",
+    "status": "not_done",
+    "last": null,
+    "valid_days": 90,
+    "redo_if": [
+     "New or changed symptoms (chest pain, palpitations, fainting, breathlessness)",
+     "Suspected arrhythmia, ischemia or conduction change",
+     "Heart-rate, rhythm or QT-affecting medicine started or changed"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": false,
+    "why": "No ECG is on file, but the referral does not describe a rhythm or ischemia concern. An ECG is not needed to resolve the office\u2013home BP discrepancy.",
+    "depends_on": [
+     "prior_ecg",
+     "accompanying_symptoms",
+     "systolic_bp",
+     "diastolic_bp"
+    ]
+   },
+   {
+    "id": "out_of_office_bp",
+    "name": "Home or ambulatory BP monitoring to confirm readings",
+    "status": "not_recorded_in_source",
+    "last": null,
+    "valid_days": 90,
+    "redo_if": [
+     "BP medicine started or changed"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": true,
+    "why": "A week of home readings is reported, but the raw log, cuff validation, and technique are not supplied. Review the existing log before duplicating monitoring; ambulatory monitoring can clarify persistent disagreement.",
+    "depends_on": [
+     "systolic_bp",
+     "diastolic_bp",
+     "bp_meds"
+    ]
+   }
+  ],
+  "options": [
+   {
+    "id": "home_bp_log",
+    "text": "Keep a home blood pressure log",
+    "kind": "advice",
+    "decision_facts": [
+     {
+      "group": "Recent BP",
+      "facts": [
+       "systolic_bp",
+       "diastolic_bp"
+      ]
+     }
+    ],
+    "relevant": true,
+    "why": "The reported week of home readings differs from the latest office diastolic reading. Reviewing the existing log and how it was collected is central to the referral question.",
+    "depends_on": [
+     "systolic_bp",
+     "diastolic_bp"
+    ]
+   },
+   {
+    "id": "adherence_check",
+    "text": "Check whether medicines are being taken as prescribed",
+    "kind": "advice",
+    "decision_facts": [
+     {
+      "group": "Medicines to check",
+      "facts": [
+       "bp_meds",
+       "statin"
+      ]
+     }
+    ],
+    "relevant": true,
+    "why": "Simvastatin is listed; actual use matters for interpreting the lipid panel. Confirm whether any BP medication is prescribed before assessing BP medication adherence.",
+    "depends_on": [
+     "statin",
+     "bp_meds"
+    ]
+   },
+   {
+    "id": "review_interfering_meds",
+    "text": "Review things that raise BP (NSAIDs, decongestants, stimulants, steroids, some antidepressants and antipsychotics, oral contraceptives, transplant drugs, alcohol, caffeine, licorice)",
+    "kind": "med_review",
+    "decision_facts": [
+     {
+      "group": "Things that raise BP",
+      "facts": [
+       "nsaid",
+       "bp_raising_meds",
+       "alcohol_use"
+      ]
+     }
+    ],
+    "relevant": true,
+    "why": "Back pain makes over-the-counter NSAID use worth clarifying. The note names occasional tramadol but does not establish NSAID, other BP-raising medication, or alcohol exposure.",
+    "depends_on": [
+     "accompanying_symptoms",
+     "nsaid",
+     "bp_raising_meds",
+     "alcohol_use"
+    ]
+   }
+  ],
+  "hints": [],
+  "fit": {
+   "suggested": "econsult_enough",
+   "reason": "A routine eConsult can address the possible white-coat pattern. The reported home readings favor confirming the discrepancy rather than treating the office value alone. If reliable out-of-office BP is not elevated, monitoring is the option to consider rather than adding treatment. Confirm whether she takes BP medication: the distinction is white-coat hypertension if untreated versus a white-coat effect if treated.",
+   "choices": {
+    "hypertension_preventive": "Hypertension / preventive cardiology",
+    "general_cardiology": "General cardiology",
+    "econsult_enough": "eConsult answer is enough - no visit needed",
+    "other_specialty": "A different specialty (say which)"
+   },
+   "routing": []
+  },
+  "missing_info": [
+   "Raw home BP log with dates and times, cuff model and size, and measurement technique; any ambulatory BP results.",
+   "Standardized repeat office BP and the dates and values of the earlier higher diastolic readings mentioned in the note. The two older supplied chart values were 78 and 76 mmHg.",
+   "Complete prescription and over-the-counter medication list, including any BP agents or diuretic, doses, adherence, NSAIDs, decongestants, stimulants, and alcohol intake.",
+   "Original lipid panel with analyte labels and HDL, pretreatment LDL if available, and simvastatin start date, adherence, and tolerance.",
+   "Recent glucose value and fasting status; any history of diabetes, coronary or other vascular disease, stroke/TIA, heart failure, CKD, sleep apnea, or premature cardiovascular disease in the family.",
+   "Urine albumin-to-creatinine ratio, if previously measured."
+  ],
+  "warnings": [
+   "test 'electrolytes' is not done but left unticked",
+   "test 'cbc' is out of date but left unticked",
+   "test 'tsh' is not done but left unticked",
+   "test 'ecg' is not done but left unticked"
+  ],
+  "problems": [],
+  "specialist": {
+   "selected_tests": [],
+   "selected_options": [],
+   "interim_plan_text": "",
+   "chosen_fit": null,
+   "urgency_confirmed": null,
+   "urgency_note": ""
+  },
+  "provenance": {
+   "run_id": "baseline-v4",
+   "created_at": "2026-11-29T14:44:28.845864",
+   "pathway_version": "0.3-draft",
+   "model": "gpt-6.2-sol-healthcare",
+   "model_version": "gpt-6.2-sol",
+   "request_hash": "2a98ffc4f0c2",
+   "attempts": 1,
+   "tokens": {
+    "input": 10342,
+    "output": 3428,
+    "thinking": 362
+   }
+  }
+ }
+}

@@ -1,0 +1,1730 @@
+{
+ "card": {
+  "contract_version": "0.6",
+  "case_id": "c018",
+  "specialty": "cardiology",
+  "status": "verified",
+  "reason_id": "heart_failure_symptoms",
+  "reason_label": "Heart failure symptoms",
+  "referral_date": "2025-11-27",
+  "age": 80,
+  "sex": "male",
+  "note_ref": "ServiceRequest/referral-c018",
+  "note": "80M, STEMI Jan '25, remote CABG, HTN, emphysema. Wt up ~3 kg in 1 wk, leg swelling worse, more SOB on exertion. On metoprolol, lisinopril, atorvastatin. Last echo Jan '25. ?new HF - pls see, and advise re diuretic in meantime?\n",
+  "requested_specialist": "dr-haddad",
+  "summary": "80-year-old with January STEMI and prior CABG, now with rapid weight gain, worsening edema, and exertional dyspnea.",
+  "urgency": {
+   "final": "urgent",
+   "floor": "urgent",
+   "model": "urgent",
+   "set_by": "floor",
+   "reason": "Weight rose about 3 kg in 1 week, with worsening leg swelling and exertional breathlessness after a January STEMI. The rapid change raises concern for new heart failure with congestion. Rest symptoms and current vital signs are not documented.",
+   "checklist_flags": [
+    {
+     "id": "hf_rapid_weight_gain",
+     "tier": "urgent",
+     "text": "Fast weight gain or worsening swelling",
+     "why": [
+      "note: 'kg in'"
+     ]
+    }
+   ],
+   "model_flags": [
+    "hf_rapid_weight_gain"
+   ],
+   "advise_er": false
+  },
+  "chart": [
+   {
+    "id": "age",
+    "text": "Age",
+    "found": true,
+    "items": [
+     {
+      "value": 80,
+      "unit": "years",
+      "date": null,
+      "days_ago": null,
+      "ref": "Patient/f63b103e-71ae-b6d7-2e29-ec15a2244fdb",
+      "display": null,
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "sex",
+    "text": "Sex",
+    "found": true,
+    "items": [
+     {
+      "value": "male",
+      "unit": null,
+      "date": null,
+      "days_ago": null,
+      "ref": "Patient/f63b103e-71ae-b6d7-2e29-ec15a2244fdb",
+      "display": null,
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "smoking",
+    "text": "Smoking status",
+    "found": true,
+    "items": [
+     {
+      "value": "Ex-smoker (finding)",
+      "unit": null,
+      "date": "2025-11-13",
+      "days_ago": 14,
+      "ref": "Observation/f63b103e-71ae-b6d7-beb3-1b19f38ef11d",
+      "display": null,
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "family_history",
+    "text": "Family history of early heart disease (from the referral note)",
+    "found": false,
+    "items": [
+     {
+      "value": "see referral note",
+      "unit": null,
+      "date": null,
+      "days_ago": null,
+      "ref": "ServiceRequest/referral-c018",
+      "display": null,
+      "from_note": true
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "hypertension",
+    "text": "High blood pressure",
+    "found": true,
+    "items": [
+     {
+      "value": "Essential hypertension (disorder)",
+      "unit": null,
+      "date": "1993-05-13",
+      "days_ago": 11886,
+      "ref": "Condition/f63b103e-71ae-b6d7-fc12-114232262fd3",
+      "display": null,
+      "from_note": false
+     }
+    ],
+    "group": "Prior heart attack, coronary disease, valve disease, high BP, AFib"
+   },
+   {
+    "id": "diabetes",
+    "text": "Diabetes",
+    "found": false,
+    "items": [],
+    "group": "Things that push NT-proBNP up: lung disease (incl. COPD), kidney disease, liver disease or cirrhosis, diabetes, sepsis"
+   },
+   {
+    "id": "hyperlipidemia",
+    "text": "High cholesterol",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "heart_failure",
+    "text": "Heart failure",
+    "found": false,
+    "items": [],
+    "group": "Current status: weight, BP, potassium, diuretic, known heart failure"
+   },
+   {
+    "id": "atrial_fibrillation",
+    "text": "Atrial fibrillation",
+    "found": false,
+    "items": [],
+    "group": "Prior heart attack, coronary disease, valve disease, high BP, AFib"
+   },
+   {
+    "id": "prior_mi_cad",
+    "text": "Prior heart attack, coronary disease, stent or bypass",
+    "found": true,
+    "items": [
+     {
+      "value": "Ischemic heart disease (disorder)",
+      "unit": null,
+      "date": "2013-09-05",
+      "days_ago": 4466,
+      "ref": "Condition/f63b103e-71ae-b6d7-e873-fb3e4879e3fe",
+      "display": null,
+      "from_note": false
+     },
+     {
+      "value": "History of coronary artery bypass grafting (situation)",
+      "unit": null,
+      "date": "2013-09-26",
+      "days_ago": 4445,
+      "ref": "Condition/f63b103e-71ae-b6d7-143f-7498012e1540",
+      "display": null,
+      "from_note": false
+     },
+     {
+      "value": "Acute ST segment elevation myocardial infarction (disorder)",
+      "unit": null,
+      "date": "2025-01-19",
+      "days_ago": 312,
+      "ref": "Condition/f63b103e-71ae-b6d7-80c6-7e4e9cab8b40",
+      "display": null,
+      "from_note": false
+     },
+     {
+      "value": "History of myocardial infarction (situation)",
+      "unit": null,
+      "date": "2025-01-19",
+      "days_ago": 312,
+      "ref": "Condition/f63b103e-71ae-b6d7-5e2c-374ddcfc1333",
+      "display": null,
+      "from_note": false
+     }
+    ],
+    "group": "Prior heart attack, coronary disease, valve disease, high BP, AFib"
+   },
+   {
+    "id": "valve_disease",
+    "text": "Heart valve disease",
+    "found": false,
+    "items": [],
+    "group": "Prior heart attack, coronary disease, valve disease, high BP, AFib"
+   },
+   {
+    "id": "prior_stroke_tia",
+    "text": "Prior stroke, TIA or blood clot",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "vascular_disease",
+    "text": "Vascular disease (prior heart attack, peripheral artery disease)",
+    "found": true,
+    "items": [
+     {
+      "value": "Acute ST segment elevation myocardial infarction (disorder)",
+      "unit": null,
+      "date": "2025-01-19",
+      "days_ago": 312,
+      "ref": "Condition/f63b103e-71ae-b6d7-80c6-7e4e9cab8b40",
+      "display": null,
+      "from_note": false
+     },
+     {
+      "value": "History of myocardial infarction (situation)",
+      "unit": null,
+      "date": "2025-01-19",
+      "days_ago": 312,
+      "ref": "Condition/f63b103e-71ae-b6d7-5e2c-374ddcfc1333",
+      "display": null,
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "ckd",
+    "text": "Chronic kidney disease",
+    "found": false,
+    "items": [],
+    "group": "Things that push NT-proBNP up: lung disease (incl. COPD), kidney disease, liver disease or cirrhosis, diabetes, sepsis"
+   },
+   {
+    "id": "copd",
+    "text": "COPD (chronic lung disease)",
+    "found": false,
+    "items": [],
+    "group": "Things that push NT-proBNP up: lung disease (incl. COPD), kidney disease, liver disease or cirrhosis, diabetes, sepsis"
+   },
+   {
+    "id": "liver_disease",
+    "text": "Liver disease",
+    "found": false,
+    "items": [],
+    "group": "Things that push NT-proBNP up: lung disease (incl. COPD), kidney disease, liver disease or cirrhosis, diabetes, sepsis"
+   },
+   {
+    "id": "sleep_apnea",
+    "text": "Sleep apnea",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "obesity",
+    "text": "Body mass index (BMI)",
+    "found": true,
+    "items": [
+     {
+      "value": 27.4,
+      "unit": "kg/m2",
+      "date": "2025-11-13",
+      "days_ago": 14,
+      "ref": "Observation/f63b103e-71ae-b6d7-b033-9f0e84c1ace0",
+      "display": "Body mass index (BMI) [Ratio]",
+      "from_note": false
+     },
+     {
+      "value": 27.4,
+      "unit": "kg/m2",
+      "date": "2024-11-07",
+      "days_ago": 385,
+      "ref": "Observation/f63b103e-71ae-b6d7-48aa-48c403c7f828",
+      "display": "Body mass index (BMI) [Ratio]",
+      "from_note": false
+     },
+     {
+      "value": 27.4,
+      "unit": "kg/m2",
+      "date": "2023-11-02",
+      "days_ago": 756,
+      "ref": "Observation/f63b103e-71ae-b6d7-e6c0-c825155dbf50",
+      "display": "Body mass index (BMI) [Ratio]",
+      "from_note": false
+     }
+    ],
+    "group": "Things that push NT-proBNP down: obesity, already on a diuretic / ACE inhibitor / ARNI / ARB / beta blocker / MRA"
+   },
+   {
+    "id": "alcohol_use",
+    "text": "Heavy alcohol use",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "bleeding_history",
+    "text": "Prior bleeding",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "thyroid_disease",
+    "text": "Thyroid disease",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "egfr",
+    "text": "Kidney function (eGFR, creatinine)",
+    "found": true,
+    "items": [
+     {
+      "value": 155.75,
+      "unit": "mL/min/{1.73_m2}",
+      "date": "2025-11-13",
+      "days_ago": 14,
+      "ref": "Observation/f63b103e-71ae-b6d7-6c9e-f6617af99589",
+      "display": "Glomerular filtration rate [Volume Rate/Area] in Serum or Plasma by Creatinine-based formula (MDRD)/1.73 sq M",
+      "from_note": false
+     },
+     {
+      "value": 8.1735,
+      "unit": "mL/min",
+      "date": "2025-01-19",
+      "days_ago": 312,
+      "ref": "Observation/f63b103e-71ae-b6d7-28d9-196963ede749",
+      "display": "Glomerular filtration rate [Volume Rate/Area] in Serum or Plasma by Creatinine-based formula (MDRD)/1.73 sq M",
+      "from_note": false
+     },
+     {
+      "value": 148.69,
+      "unit": "mL/min/{1.73_m2}",
+      "date": "2024-11-07",
+      "days_ago": 385,
+      "ref": "Observation/f63b103e-71ae-b6d7-aeb1-3775de21f398",
+      "display": "Glomerular filtration rate [Volume Rate/Area] in Serum or Plasma by Creatinine-based formula (MDRD)/1.73 sq M",
+      "from_note": false
+     }
+    ],
+    "group": "Things that push NT-proBNP up: lung disease (incl. COPD), kidney disease, liver disease or cirrhosis, diabetes, sepsis"
+   },
+   {
+    "id": "potassium",
+    "text": "Potassium",
+    "found": true,
+    "items": [
+     {
+      "value": 4.89,
+      "unit": "mmol/L",
+      "date": "2025-01-19",
+      "days_ago": 312,
+      "ref": "Observation/f63b103e-71ae-b6d7-c5fc-bdbce23640ba",
+      "display": "Potassium [Moles/volume] in Serum or Plasma",
+      "from_note": false
+     }
+    ],
+    "group": "Current status: weight, BP, potassium, diuretic, known heart failure"
+   },
+   {
+    "id": "magnesium",
+    "text": "Magnesium",
+    "found": true,
+    "items": [
+     {
+      "value": 1.8827,
+      "unit": "mg/dL",
+      "date": "2025-01-19",
+      "days_ago": 312,
+      "ref": "Observation/f63b103e-71ae-b6d7-f1ea-e0cf8f3a8e51",
+      "display": "Magnesium [Mass/volume] in Blood",
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "calcium",
+    "text": "Calcium",
+    "found": true,
+    "items": [
+     {
+      "value": 8.53,
+      "unit": "mg/dL",
+      "date": "2025-01-19",
+      "days_ago": 312,
+      "ref": "Observation/f63b103e-71ae-b6d7-795b-573585203892",
+      "display": "Calcium [Mass/volume] in Serum or Plasma",
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "tsh",
+    "text": "Thyroid (TSH)",
+    "found": false,
+    "items": [],
+    "group": "Hemoglobin, iron studies, thyroid"
+   },
+   {
+    "id": "nt_probnp",
+    "text": "NT-proBNP",
+    "found": false,
+    "items": [],
+    "group": "NT-proBNP value and date"
+   },
+   {
+    "id": "hemoglobin",
+    "text": "Hemoglobin",
+    "found": true,
+    "items": [
+     {
+      "value": 11.722,
+      "unit": "g/dL",
+      "date": "2025-01-19",
+      "days_ago": 312,
+      "ref": "Observation/f63b103e-71ae-b6d7-a34f-70e5cc684181",
+      "display": "Hemoglobin [Mass/volume] in Blood",
+      "from_note": false
+     },
+     {
+      "value": 14.756,
+      "unit": "g/dL",
+      "date": "2021-10-21",
+      "days_ago": 1498,
+      "ref": "Observation/f63b103e-71ae-b6d7-3e07-e3afadf7cb95",
+      "display": "Hemoglobin [Mass/volume] in Blood",
+      "from_note": false
+     }
+    ],
+    "group": "Hemoglobin, iron studies, thyroid"
+   },
+   {
+    "id": "iron",
+    "text": "Iron studies (ferritin, transferrin saturation)",
+    "found": false,
+    "items": [],
+    "group": "Hemoglobin, iron studies, thyroid"
+   },
+   {
+    "id": "albumin",
+    "text": "Serum albumin",
+    "found": true,
+    "items": [
+     {
+      "value": 5.4977,
+      "unit": "g/dL",
+      "date": "2025-01-19",
+      "days_ago": 312,
+      "ref": "Observation/f63b103e-71ae-b6d7-0343-ed53696b3a54",
+      "display": "Albumin [Mass/volume] in Serum or Plasma",
+      "from_note": false
+     }
+    ],
+    "group": "Other causes of swelling: kidney disease, amlodipine, liver disease, low albumin"
+   },
+   {
+    "id": "ldl",
+    "text": "LDL / total cholesterol",
+    "found": true,
+    "items": [
+     {
+      "value": 178.69,
+      "unit": "mg/dL",
+      "date": "2025-01-19",
+      "days_ago": 312,
+      "ref": "Observation/f63b103e-71ae-b6d7-9a7f-a0f4fdfb4af4",
+      "display": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by Direct assay",
+      "from_note": false
+     },
+     {
+      "value": 234.93,
+      "unit": "mg/dL",
+      "date": "2025-01-19",
+      "days_ago": 312,
+      "ref": "Observation/f63b103e-71ae-b6d7-9d61-a095ad737d45",
+      "display": "Cholesterol [Mass/volume] in Serum or Plasma",
+      "from_note": false
+     },
+     {
+      "value": 136.25,
+      "unit": "mg/dL",
+      "date": "2024-11-07",
+      "days_ago": 385,
+      "ref": "Observation/f63b103e-71ae-b6d7-df99-28786207ab9d",
+      "display": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by Direct assay",
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "a1c",
+    "text": "Hemoglobin A1c",
+    "found": true,
+    "items": [
+     {
+      "value": 5.19,
+      "unit": "%",
+      "date": "2025-01-19",
+      "days_ago": 312,
+      "ref": "Observation/f63b103e-71ae-b6d7-62be-fc6962ee4f11",
+      "display": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "liver_tests",
+    "text": "Liver tests (ALT, AST)",
+    "found": true,
+    "items": [
+     {
+      "value": 20.117,
+      "unit": "U/L",
+      "date": "2025-01-19",
+      "days_ago": 312,
+      "ref": "Observation/f63b103e-71ae-b6d7-b416-bede2488b93b",
+      "display": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "from_note": false
+     },
+     {
+      "value": 18.118,
+      "unit": "U/L",
+      "date": "2025-01-19",
+      "days_ago": 312,
+      "ref": "Observation/f63b103e-71ae-b6d7-a926-7936d1fc32ad",
+      "display": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "urine_albumin",
+    "text": "Urine albumin/creatinine ratio",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "inr",
+    "text": "INR (warfarin level)",
+    "found": true,
+    "items": [
+     {
+      "value": 1.0502,
+      "unit": "{INR}",
+      "date": "2025-01-19",
+      "days_ago": 312,
+      "ref": "Observation/f63b103e-71ae-b6d7-807a-9c2a3ea06a85",
+      "display": "INR in Platelet poor plasma by Coagulation assay",
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "systolic_bp",
+    "text": "Systolic blood pressure",
+    "found": true,
+    "items": [
+     {
+      "value": 129,
+      "unit": "mm[Hg]",
+      "date": "2025-11-13",
+      "days_ago": 14,
+      "ref": "Observation/f63b103e-71ae-b6d7-6523-b47aa0f6452a",
+      "display": "Systolic Blood Pressure",
+      "from_note": false
+     },
+     {
+      "value": 125,
+      "unit": "mm[Hg]",
+      "date": "2024-11-07",
+      "days_ago": 385,
+      "ref": "Observation/f63b103e-71ae-b6d7-904a-21c37aa70d88",
+      "display": "Systolic Blood Pressure",
+      "from_note": false
+     },
+     {
+      "value": 128,
+      "unit": "mm[Hg]",
+      "date": "2023-11-02",
+      "days_ago": 756,
+      "ref": "Observation/f63b103e-71ae-b6d7-a001-5dc840496059",
+      "display": "Systolic Blood Pressure",
+      "from_note": false
+     }
+    ],
+    "group": "Current status: weight, BP, potassium, diuretic, known heart failure"
+   },
+   {
+    "id": "diastolic_bp",
+    "text": "Diastolic blood pressure",
+    "found": true,
+    "items": [
+     {
+      "value": 96,
+      "unit": "mm[Hg]",
+      "date": "2025-11-13",
+      "days_ago": 14,
+      "ref": "Observation/f63b103e-71ae-b6d7-6523-b47aa0f6452a",
+      "display": "Diastolic Blood Pressure",
+      "from_note": false
+     },
+     {
+      "value": 93,
+      "unit": "mm[Hg]",
+      "date": "2024-11-07",
+      "days_ago": 385,
+      "ref": "Observation/f63b103e-71ae-b6d7-904a-21c37aa70d88",
+      "display": "Diastolic Blood Pressure",
+      "from_note": false
+     },
+     {
+      "value": 97,
+      "unit": "mm[Hg]",
+      "date": "2023-11-02",
+      "days_ago": 756,
+      "ref": "Observation/f63b103e-71ae-b6d7-a001-5dc840496059",
+      "display": "Diastolic Blood Pressure",
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "heart_rate",
+    "text": "Recent heart rate",
+    "found": true,
+    "items": [
+     {
+      "value": 94,
+      "unit": "/min",
+      "date": "2025-11-13",
+      "days_ago": 14,
+      "ref": "Observation/f63b103e-71ae-b6d7-9fe2-50af14b41480",
+      "display": "Heart rate",
+      "from_note": false
+     },
+     {
+      "value": 89,
+      "unit": "/min",
+      "date": "2024-11-07",
+      "days_ago": 385,
+      "ref": "Observation/f63b103e-71ae-b6d7-2f50-370861fb3414",
+      "display": "Heart rate",
+      "from_note": false
+     },
+     {
+      "value": 72,
+      "unit": "/min",
+      "date": "2023-11-02",
+      "days_ago": 756,
+      "ref": "Observation/f63b103e-71ae-b6d7-5365-83832c168515",
+      "display": "Heart rate",
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "weight",
+    "text": "Weight trend",
+    "found": true,
+    "items": [
+     {
+      "value": 87.1,
+      "unit": "kg",
+      "date": "2025-11-13",
+      "days_ago": 14,
+      "ref": "Observation/f63b103e-71ae-b6d7-cfea-12b94fabf8cd",
+      "display": "Body Weight",
+      "from_note": false
+     },
+     {
+      "value": 87.1,
+      "unit": "kg",
+      "date": "2024-11-07",
+      "days_ago": 385,
+      "ref": "Observation/f63b103e-71ae-b6d7-7c87-fcf2cafae590",
+      "display": "Body Weight",
+      "from_note": false
+     },
+     {
+      "value": 87.1,
+      "unit": "kg",
+      "date": "2023-11-02",
+      "days_ago": 756,
+      "ref": "Observation/f63b103e-71ae-b6d7-ca3f-ed4b642f0f86",
+      "display": "Body Weight",
+      "from_note": false
+     }
+    ],
+    "group": "Current status: weight, BP, potassium, diuretic, known heart failure"
+   },
+   {
+    "id": "current_anticoagulant",
+    "text": "On a blood thinner",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "current_antiplatelet",
+    "text": "On aspirin or clopidogrel",
+    "found": true,
+    "items": [
+     {
+      "value": "aspirin 81 MG Oral Tablet",
+      "unit": null,
+      "date": "2025-01-19",
+      "days_ago": 312,
+      "ref": "MedicationRequest/f63b103e-71ae-b6d7-56ae-d510bf5f55c2",
+      "display": null,
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "nsaid",
+    "text": "Regular NSAID (ibuprofen, naproxen)",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "bp_meds",
+    "text": "Blood pressure medicines (number and classes)",
+    "found": true,
+    "items": [
+     {
+      "value": "24 HR metoprolol succinate 50 MG Extended Release Oral Tablet",
+      "unit": null,
+      "date": "2025-01-19",
+      "days_ago": 312,
+      "ref": "MedicationRequest/f63b103e-71ae-b6d7-de8d-52d2830c9c9d",
+      "display": null,
+      "from_note": false
+     },
+     {
+      "value": "lisinopril 10 MG Oral Tablet",
+      "unit": null,
+      "date": "2025-11-13",
+      "days_ago": 14,
+      "ref": "MedicationRequest/f63b103e-71ae-b6d7-9c47-735e4ace982c",
+      "display": null,
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "diuretic",
+    "text": "On a diuretic (water pill)",
+    "found": false,
+    "items": [],
+    "group": "Current status: weight, BP, potassium, diuretic, known heart failure"
+   },
+   {
+    "id": "statin",
+    "text": "Statin or ezetimibe",
+    "found": true,
+    "items": [
+     {
+      "value": "atorvastatin 20 MG Oral Tablet",
+      "unit": null,
+      "date": "2025-01-19",
+      "days_ago": 312,
+      "ref": "MedicationRequest/f63b103e-71ae-b6d7-8d8b-ca5f2e35c84e",
+      "display": null,
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "rate_control_meds",
+    "text": "Heart-rate medicines",
+    "found": true,
+    "items": [
+     {
+      "value": "24 HR metoprolol succinate 50 MG Extended Release Oral Tablet",
+      "unit": null,
+      "date": "2025-01-19",
+      "days_ago": 312,
+      "ref": "MedicationRequest/f63b103e-71ae-b6d7-de8d-52d2830c9c9d",
+      "display": null,
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "av_nodal_meds",
+    "text": "Medicines that slow the heart or conduction",
+    "found": true,
+    "items": [
+     {
+      "value": "24 HR metoprolol succinate 50 MG Extended Release Oral Tablet",
+      "unit": null,
+      "date": "2025-01-19",
+      "days_ago": 312,
+      "ref": "MedicationRequest/f63b103e-71ae-b6d7-de8d-52d2830c9c9d",
+      "display": null,
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "qt_meds",
+    "text": "QT-prolonging medicines",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "amlodipine",
+    "text": "On amlodipine or nifedipine (can cause ankle swelling)",
+    "found": false,
+    "items": [],
+    "group": "Other causes of swelling: kidney disease, amlodipine, liver disease, low albumin"
+   },
+   {
+    "id": "hf_worsening_meds",
+    "text": "Medicines that can worsen heart failure",
+    "found": false,
+    "items": [],
+    "group": "Medicines that can worsen heart failure: NSAIDs, pioglitazone, diltiazem, verapamil"
+   },
+   {
+    "id": "bp_raising_meds",
+    "text": "Medicines that raise BP",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "np_lowering_meds",
+    "text": "Heart medicines that can lower NT-proBNP",
+    "found": true,
+    "items": [
+     {
+      "value": "24 HR metoprolol succinate 50 MG Extended Release Oral Tablet",
+      "unit": null,
+      "date": "2025-01-19",
+      "days_ago": 312,
+      "ref": "MedicationRequest/f63b103e-71ae-b6d7-de8d-52d2830c9c9d",
+      "display": null,
+      "from_note": false
+     },
+     {
+      "value": "lisinopril 10 MG Oral Tablet",
+      "unit": null,
+      "date": "2025-11-13",
+      "days_ago": 14,
+      "ref": "MedicationRequest/f63b103e-71ae-b6d7-9c47-735e4ace982c",
+      "display": null,
+      "from_note": false
+     }
+    ],
+    "group": "Things that push NT-proBNP down: obesity, already on a diuretic / ACE inhibitor / ARNI / ARB / beta blocker / MRA"
+   },
+   {
+    "id": "prior_ecg",
+    "text": "Earlier ECGs",
+    "found": true,
+    "items": [
+     {
+      "value": "Electrocardiographic procedure (procedure)",
+      "unit": null,
+      "date": "2025-01-19",
+      "days_ago": 312,
+      "ref": "Procedure/f63b103e-71ae-b6d7-6c21-755648c31686",
+      "display": null,
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "prior_cardiac_testing",
+    "text": "Earlier stress test or coronary angiogram",
+    "found": true,
+    "items": [
+     {
+      "value": "Transthoracic echocardiography (procedure)",
+      "unit": null,
+      "date": "2025-01-19",
+      "days_ago": 312,
+      "ref": "Procedure/f63b103e-71ae-b6d7-d4d2-5539f3a67d5b",
+      "display": null,
+      "from_note": false
+     },
+     {
+      "value": "Angiography of coronary artery (procedure)",
+      "unit": null,
+      "date": "2025-01-19",
+      "days_ago": 312,
+      "ref": "Procedure/f63b103e-71ae-b6d7-587d-5612f33b5c8e",
+      "display": null,
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "accompanying_symptoms",
+    "text": "Accompanying symptoms (nausea, fatigue, breathlessness, jaw/arm/back pain)",
+    "found": false,
+    "items": [
+     {
+      "value": "see referral note",
+      "unit": null,
+      "date": null,
+      "days_ago": null,
+      "ref": "ServiceRequest/referral-c018",
+      "display": null,
+      "from_note": true
+     }
+    ],
+    "group": null
+   }
+  ],
+  "chart_groups": [
+   {
+    "group": "NT-proBNP value and date",
+    "why": "NICE uses it to set urgency: over 2,000 ng/L, specialist + echo within 2 weeks; 400-2,000, within 6 weeks. Under 400 in an untreated person makes heart failure less likely - review other causes, and discuss with a heart failure specialist if still concerned",
+    "facts": [
+     "nt_probnp"
+    ]
+   },
+   {
+    "group": "Things that push NT-proBNP up: lung disease (incl. COPD), kidney disease, liver disease or cirrhosis, diabetes, sepsis",
+    "why": "A high value may partly reflect these rather than heart failure (NICE lists pulmonary, renal, liver and systemic causes)",
+    "facts": [
+     "ckd",
+     "egfr",
+     "copd",
+     "diabetes",
+     "liver_disease"
+    ]
+   },
+   {
+    "group": "Things that push NT-proBNP down: obesity, already on a diuretic / ACE inhibitor / ARNI / ARB / beta blocker / MRA",
+    "why": "A 'normal' value can be falsely reassuring in these patients. NICE (1.2.7) also notes levels run lower on average in people of African or African-Caribbean background, so a low value is less reassuring; the cause is not established. Context for the specialist only - Lantern never uses race as an input.",
+    "facts": [
+     "obesity",
+     "np_lowering_meds"
+    ]
+   },
+   {
+    "group": "Prior heart attack, coronary disease, valve disease, high BP, AFib",
+    "why": "The common causes of heart failure",
+    "facts": [
+     "prior_mi_cad",
+     "valve_disease",
+     "hypertension",
+     "atrial_fibrillation"
+    ]
+   },
+   {
+    "group": "Other causes of swelling: kidney disease, amlodipine, liver disease, low albumin",
+    "why": "Ankle swelling may not be the heart at all",
+    "facts": [
+     "ckd",
+     "egfr",
+     "amlodipine",
+     "liver_disease",
+     "albumin"
+    ]
+   },
+   {
+    "group": "Medicines that can worsen heart failure: NSAIDs, pioglitazone, diltiazem, verapamil",
+    "why": "Stopping them may help while waiting - specialist decides",
+    "facts": [
+     "hf_worsening_meds"
+    ]
+   },
+   {
+    "group": "Hemoglobin, iron studies, thyroid",
+    "why": "Anemia, iron deficiency and thyroid disease cause or worsen breathlessness",
+    "facts": [
+     "hemoglobin",
+     "iron",
+     "tsh"
+    ]
+   },
+   {
+    "group": "Current status: weight, BP, potassium, diuretic, known heart failure",
+    "why": "Baseline for daily weights and for any diuretic change",
+    "facts": [
+     "weight",
+     "systolic_bp",
+     "potassium",
+     "diuretic",
+     "heart_failure"
+    ]
+   }
+  ],
+  "cited_facts": [
+   {
+    "fact": "age",
+    "ref": "Patient/f63b103e-71ae-b6d7-2e29-ec15a2244fdb",
+    "statement": "Age 80 years.",
+    "quote": ""
+   },
+   {
+    "fact": "sex",
+    "ref": "Patient/f63b103e-71ae-b6d7-2e29-ec15a2244fdb",
+    "statement": "Male.",
+    "quote": ""
+   },
+   {
+    "fact": "weight",
+    "ref": "ServiceRequest/referral-c018",
+    "statement": "Reported weight gain of about 3 kg in 1 week.",
+    "quote": "Wt up ~3 kg in 1 wk"
+   },
+   {
+    "fact": "accompanying_symptoms",
+    "ref": "ServiceRequest/referral-c018",
+    "statement": "Worsening leg swelling and shortness of breath on exertion.",
+    "quote": "leg swelling worse, more SOB on exertion."
+   },
+   {
+    "fact": "heart_failure",
+    "ref": "ServiceRequest/referral-c018",
+    "statement": "New heart failure is suspected, not confirmed.",
+    "quote": "?new HF"
+   },
+   {
+    "fact": "copd",
+    "ref": "ServiceRequest/referral-c018",
+    "statement": "Emphysema reported in the referral note.",
+    "quote": "emphysema"
+   },
+   {
+    "fact": "smoking",
+    "ref": "Observation/f63b103e-71ae-b6d7-beb3-1b19f38ef11d",
+    "statement": "Former smoker, documented 2025-11-13.",
+    "quote": ""
+   },
+   {
+    "fact": "prior_mi_cad",
+    "ref": "Condition/f63b103e-71ae-b6d7-e873-fb3e4879e3fe",
+    "statement": "Ischemic heart disease documented 2013-09-05.",
+    "quote": ""
+   },
+   {
+    "fact": "prior_mi_cad",
+    "ref": "Condition/f63b103e-71ae-b6d7-143f-7498012e1540",
+    "statement": "History of CABG documented 2013-09-26.",
+    "quote": ""
+   },
+   {
+    "fact": "prior_mi_cad",
+    "ref": "Condition/f63b103e-71ae-b6d7-80c6-7e4e9cab8b40",
+    "statement": "STEMI on 2025-01-19, about 10 months before referral.",
+    "quote": ""
+   },
+   {
+    "fact": "hypertension",
+    "ref": "Condition/f63b103e-71ae-b6d7-fc12-114232262fd3",
+    "statement": "Essential hypertension documented 1993-05-13.",
+    "quote": ""
+   },
+   {
+    "fact": "weight",
+    "ref": "Observation/f63b103e-71ae-b6d7-cfea-12b94fabf8cd",
+    "statement": "Last charted weight 87.1 kg on 2025-11-13, 14 days before referral.",
+    "quote": ""
+   },
+   {
+    "fact": "systolic_bp",
+    "ref": "Observation/f63b103e-71ae-b6d7-6523-b47aa0f6452a",
+    "statement": "Systolic BP 129 mmHg on 2025-11-13, 14 days before referral.",
+    "quote": ""
+   },
+   {
+    "fact": "diastolic_bp",
+    "ref": "Observation/f63b103e-71ae-b6d7-6523-b47aa0f6452a",
+    "statement": "Diastolic BP 96 mmHg on 2025-11-13, 14 days before referral.",
+    "quote": ""
+   },
+   {
+    "fact": "heart_rate",
+    "ref": "Observation/f63b103e-71ae-b6d7-9fe2-50af14b41480",
+    "statement": "Heart rate 94/min on 2025-11-13, 14 days before referral.",
+    "quote": ""
+   },
+   {
+    "fact": "obesity",
+    "ref": "Observation/f63b103e-71ae-b6d7-b033-9f0e84c1ace0",
+    "statement": "Most recent recorded BMI 27.4 kg/m\u00b2 on 2025-11-13.",
+    "quote": ""
+   },
+   {
+    "fact": "egfr",
+    "ref": "Observation/f63b103e-71ae-b6d7-6c9e-f6617af99589",
+    "statement": "Kidney-function result filed as eGFR: 155.75 mL/min/1.73 m\u00b2 on 2025-11-13, 14 days before referral; verify the source result and units.",
+    "quote": ""
+   },
+   {
+    "fact": "egfr",
+    "ref": "Observation/f63b103e-71ae-b6d7-28d9-196963ede749",
+    "statement": "Kidney-function result filed under eGFR: 8.1735 mL/min on 2025-01-19, about 10 months before referral; the recorded unit is not indexed to body surface area.",
+    "quote": ""
+   },
+   {
+    "fact": "egfr",
+    "ref": "Observation/f63b103e-71ae-b6d7-aeb1-3775de21f398",
+    "statement": "Kidney-function result filed as eGFR: 148.69 mL/min/1.73 m\u00b2 on 2024-11-07, more than a year before referral.",
+    "quote": ""
+   },
+   {
+    "fact": "potassium",
+    "ref": "Observation/f63b103e-71ae-b6d7-c5fc-bdbce23640ba",
+    "statement": "Potassium 4.89 mmol/L on 2025-01-19, about 10 months before referral.",
+    "quote": ""
+   },
+   {
+    "fact": "magnesium",
+    "ref": "Observation/f63b103e-71ae-b6d7-f1ea-e0cf8f3a8e51",
+    "statement": "Magnesium 1.8827 mg/dL on 2025-01-19, about 10 months before referral.",
+    "quote": ""
+   },
+   {
+    "fact": "calcium",
+    "ref": "Observation/f63b103e-71ae-b6d7-795b-573585203892",
+    "statement": "Calcium 8.53 mg/dL on 2025-01-19, about 10 months before referral.",
+    "quote": ""
+   },
+   {
+    "fact": "hemoglobin",
+    "ref": "Observation/f63b103e-71ae-b6d7-a34f-70e5cc684181",
+    "statement": "Hemoglobin 11.722 g/dL on 2025-01-19, about 10 months before referral.",
+    "quote": ""
+   },
+   {
+    "fact": "albumin",
+    "ref": "Observation/f63b103e-71ae-b6d7-0343-ed53696b3a54",
+    "statement": "Albumin 5.4977 g/dL on 2025-01-19, about 10 months before referral.",
+    "quote": ""
+   },
+   {
+    "fact": "a1c",
+    "ref": "Observation/f63b103e-71ae-b6d7-62be-fc6962ee4f11",
+    "statement": "A1c 5.19% on 2025-01-19, about 10 months before referral.",
+    "quote": ""
+   },
+   {
+    "fact": "np_lowering_meds",
+    "ref": "MedicationRequest/f63b103e-71ae-b6d7-de8d-52d2830c9c9d",
+    "statement": "Metoprolol succinate 50 mg extended-release oral tablet, order dated 2025-01-19.",
+    "quote": ""
+   },
+   {
+    "fact": "np_lowering_meds",
+    "ref": "MedicationRequest/f63b103e-71ae-b6d7-9c47-735e4ace982c",
+    "statement": "Lisinopril 10 mg oral tablet, order dated 2025-11-13.",
+    "quote": ""
+   },
+   {
+    "fact": "statin",
+    "ref": "MedicationRequest/f63b103e-71ae-b6d7-8d8b-ca5f2e35c84e",
+    "statement": "Atorvastatin 20 mg oral tablet, order dated 2025-01-19.",
+    "quote": ""
+   },
+   {
+    "fact": "current_antiplatelet",
+    "ref": "MedicationRequest/f63b103e-71ae-b6d7-56ae-d510bf5f55c2",
+    "statement": "Aspirin 81 mg oral tablet, order dated 2025-01-19; current use not confirmed.",
+    "quote": ""
+   },
+   {
+    "fact": "prior_ecg",
+    "ref": "Procedure/f63b103e-71ae-b6d7-6c21-755648c31686",
+    "statement": "ECG performed 2025-01-19, about 10 months before referral; interpretation not supplied.",
+    "quote": ""
+   },
+   {
+    "fact": "prior_cardiac_testing",
+    "ref": "Procedure/f63b103e-71ae-b6d7-d4d2-5539f3a67d5b",
+    "statement": "Transthoracic echo performed 2025-01-19, about 10 months before referral; report not supplied.",
+    "quote": ""
+   },
+   {
+    "fact": "prior_cardiac_testing",
+    "ref": "Procedure/f63b103e-71ae-b6d7-587d-5612f33b5c8e",
+    "statement": "Coronary angiography performed 2025-01-19, about 10 months before referral; findings not supplied.",
+    "quote": ""
+   }
+  ],
+  "tests": [
+   {
+    "id": "nt_probnp",
+    "name": "NT-proBNP / BNP",
+    "status": "not_done",
+    "last": null,
+    "valid_days": 90,
+    "redo_if": [
+     "Heart failure medicines started or changed (they lower NT-proBNP, NICE 1.2.7)",
+     "Worse breathlessness or swelling",
+     "New AF, kidney decline or acute illness (raise NT-proBNP, HF 2022 Table 6)"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": true,
+    "why": "No result on file. Helps assess suspected heart failure and refine referral timing. Interpret alongside symptoms, renal function, emphysema, and reported metoprolol and lisinopril use.",
+    "depends_on": [
+     "accompanying_symptoms",
+     "weight",
+     "egfr",
+     "copd",
+     "np_lowering_meds"
+    ]
+   },
+   {
+    "id": "ecg",
+    "name": "12-lead ECG",
+    "status": "out_of_date",
+    "last": {
+     "date": "2025-01-19",
+     "ago": "10 months ago",
+     "days_ago": 312,
+     "value": null,
+     "unit": null,
+     "display": "Electrocardiographic procedure (procedure)",
+     "ref": "Procedure/f63b103e-71ae-b6d7-6c21-755648c31686"
+    },
+    "valid_days": 90,
+    "redo_if": [
+     "New or changed symptoms (chest pain, palpitations, fainting, breathlessness)",
+     "Suspected arrhythmia, ischemia or conduction change",
+     "Heart-rate, rhythm or QT-affecting medicine started or changed"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": true,
+    "why": "Breathlessness has worsened since the last ECG. Obtain a current tracing to assess rhythm and ischemic changes.",
+    "depends_on": [
+     "accompanying_symptoms",
+     "prior_ecg",
+     "prior_mi_cad"
+    ]
+   },
+   {
+    "id": "echo",
+    "name": "Echocardiogram",
+    "status": "done",
+    "last": {
+     "date": "2025-01-19",
+     "ago": "10 months ago",
+     "days_ago": 312,
+     "value": null,
+     "unit": null,
+     "display": "Transthoracic echocardiography (procedure)",
+     "ref": "Procedure/f63b103e-71ae-b6d7-d4d2-5539f3a67d5b"
+    },
+    "valid_days": 365,
+    "redo_if": [
+     "Significant clinical change (new or worse symptoms)",
+     "Treatment started that could change heart function (e.g. heart failure medicines, revascularization, cardiotoxic chemotherapy)",
+     "New murmur"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": true,
+    "why": "New symptoms are a significant clinical change despite the January echo being within the pathway window. Retrieve that report and repeat imaging to assess ventricular and valve function.",
+    "depends_on": [
+     "accompanying_symptoms",
+     "weight",
+     "prior_cardiac_testing",
+     "prior_mi_cad"
+    ]
+   },
+   {
+    "id": "kidney_panel",
+    "name": "Kidney panel (creatinine, eGFR, BUN, sodium)",
+    "status": "done",
+    "last": {
+     "date": "2025-11-13",
+     "ago": "14 days ago",
+     "days_ago": 14,
+     "value": 155.75,
+     "unit": "mL/min/{1.73_m2}",
+     "display": "Glomerular filtration rate [Volume Rate/Area] in Serum or Plasma by Creatinine-based formula (MDRD)/1.73 sq M",
+     "ref": "Observation/f63b103e-71ae-b6d7-6c9e-f6617af99589"
+    },
+    "valid_days": 90,
+    "redo_if": [
+     "ACE inhibitor/ARB/ARNI/MRA or diuretic started or dose changed (NICE 1.7.4: recheck 1-2 weeks after; HF 2022 7.3.3: MRA ~1 week, 4 weeks, then every 6 months)",
+     "Change in clinical condition (HF 2022 4.1.1)",
+     "Vomiting, diarrhoea or acute illness"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": true,
+    "why": "Symptoms have changed, and the recorded kidney-function results are markedly discordant and use different units. Verify current creatinine, BUN, sodium and reported eGFR before an outpatient diuretic decision.",
+    "depends_on": [
+     "egfr",
+     "weight",
+     "accompanying_symptoms",
+     "diuretic"
+    ]
+   },
+   {
+    "id": "electrolytes",
+    "name": "Potassium and magnesium",
+    "status": "out_of_date",
+    "last": {
+     "date": "2025-01-19",
+     "ago": "10 months ago",
+     "days_ago": 312,
+     "value": 4.89,
+     "unit": "mmol/L",
+     "display": "Potassium [Moles/volume] in Serum or Plasma",
+     "ref": "Observation/f63b103e-71ae-b6d7-c5fc-bdbce23640ba"
+    },
+    "valid_days": 90,
+    "redo_if": [
+     "ACE inhibitor/ARB/ARNI/MRA or diuretic started or dose changed (NICE 1.7.4: recheck 1-2 weeks after; HF 2022 7.3.3: MRA ~1 week, 4 weeks, then every 6 months)",
+     "Vomiting or diarrhoea",
+     "New QT-prolonging medicine"
+    ],
+    "prechecked": true,
+    "missing_parts": [
+     "potassium: last 10 months ago",
+     "magnesium: last 10 months ago"
+    ],
+    "include": true,
+    "why": "Potassium and magnesium results are about 10 months old. Update them for the diuretic decision and review alongside current renal function and lisinopril use.",
+    "depends_on": [
+     "potassium",
+     "magnesium",
+     "egfr",
+     "diuretic",
+     "np_lowering_meds"
+    ]
+   },
+   {
+    "id": "calcium",
+    "name": "Calcium",
+    "status": "out_of_date",
+    "last": {
+     "date": "2025-01-19",
+     "ago": "10 months ago",
+     "days_ago": 312,
+     "value": 8.53,
+     "unit": "mg/dL",
+     "display": "Calcium [Mass/volume] in Serum or Plasma",
+     "ref": "Observation/f63b103e-71ae-b6d7-795b-573585203892"
+    },
+    "valid_days": 90,
+    "redo_if": [
+     "Diuretic started or changed",
+     "Kidney function change"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": true,
+    "why": "The available result is about 10 months old. Include with repeat chemistry.",
+    "depends_on": [
+     "calcium",
+     "egfr"
+    ]
+   },
+   {
+    "id": "cbc",
+    "name": "Complete blood count",
+    "status": "out_of_date",
+    "last": {
+     "date": "2025-01-19",
+     "ago": "10 months ago",
+     "days_ago": 312,
+     "value": 3.5117,
+     "unit": "10*3/uL",
+     "display": "Leukocytes [#/volume] in Blood by Automated count",
+     "ref": "Observation/f63b103e-71ae-b6d7-2f2a-f7430bbe9033"
+    },
+    "valid_days": 90,
+    "redo_if": [
+     "Bleeding",
+     "Blood thinner or antiplatelet started"
+    ],
+    "prechecked": true,
+    "missing_parts": [
+     "hemoglobin: last 10 months ago",
+     "white cells: last 10 months ago",
+     "platelets: last 10 months ago"
+    ],
+    "include": true,
+    "why": "The prior hemoglobin was 11.722 g/dL. Recheck for anemia as a contributor to worsening breathlessness.",
+    "depends_on": [
+     "hemoglobin",
+     "accompanying_symptoms"
+    ]
+   },
+   {
+    "id": "tsh",
+    "name": "Thyroid (TSH)",
+    "status": "not_done",
+    "last": null,
+    "valid_days": 365,
+    "redo_if": [
+     "New palpitations or AFib",
+     "Amiodarone or other thyroid-affecting medicine started",
+     "Symptoms of thyroid disease"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": true,
+    "why": "No result on file. Include in the initial workup for a possible thyroid contribution.",
+    "depends_on": [
+     "accompanying_symptoms",
+     "thyroid_disease"
+    ]
+   },
+   {
+    "id": "liver_panel",
+    "name": "Liver tests (ALT, AST, bilirubin)",
+    "status": "out_of_date",
+    "last": {
+     "date": "2025-01-19",
+     "ago": "10 months ago",
+     "days_ago": 312,
+     "value": 11.686,
+     "unit": "mg/dL",
+     "display": "Bilirubin.total [Mass/volume] in Serum or Plasma",
+     "ref": "Observation/f63b103e-71ae-b6d7-76c8-fc76bd93f15b"
+    },
+    "valid_days": 180,
+    "redo_if": [
+     "Liver-affecting medicine started (e.g. amiodarone)",
+     "Blood-thinner decision pending"
+    ],
+    "prechecked": true,
+    "missing_parts": [
+     "ALT: last 10 months ago",
+     "AST: last 10 months ago"
+    ],
+    "include": true,
+    "why": "Prior testing is out of date. Recheck liver tests and albumin in the evaluation of edema.",
+    "depends_on": [
+     "liver_tests",
+     "albumin",
+     "accompanying_symptoms"
+    ]
+   },
+   {
+    "id": "iron_studies",
+    "name": "Iron studies (ferritin, transferrin saturation)",
+    "status": "not_done",
+    "last": null,
+    "valid_days": 180,
+    "redo_if": [
+     "New anemia or bleeding",
+     "IV iron given"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": true,
+    "why": "No ferritin or transferrin saturation on file. Check with the CBC given the prior low hemoglobin.",
+    "depends_on": [
+     "hemoglobin",
+     "iron"
+    ]
+   },
+   {
+    "id": "lipids",
+    "name": "Lipid panel",
+    "status": "done",
+    "last": {
+     "date": "2025-01-19",
+     "ago": "10 months ago",
+     "days_ago": 312,
+     "value": 234.93,
+     "unit": "mg/dL",
+     "display": "Cholesterol [Mass/volume] in Serum or Plasma",
+     "ref": "Observation/f63b103e-71ae-b6d7-9d61-a095ad737d45"
+    },
+    "valid_days": 365,
+    "redo_if": [
+     "Statin or other cholesterol medicine started or dose changed (re-test 4-12 weeks after, per 2018 AHA/ACC cholesterol guideline summary)"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": false,
+    "why": "The prior result is within the pathway window, and no statin change is documented. Lipid follow-up is separate from the immediate breathlessness and edema assessment.",
+    "depends_on": [
+     "ldl",
+     "statin",
+     "prior_mi_cad"
+    ]
+   },
+   {
+    "id": "a1c",
+    "name": "Hemoglobin A1c",
+    "status": "out_of_date",
+    "last": {
+     "date": "2025-01-19",
+     "ago": "10 months ago",
+     "days_ago": 312,
+     "value": 5.19,
+     "unit": "%",
+     "display": "Hemoglobin A1c/Hemoglobin.total in Blood",
+     "ref": "Observation/f63b103e-71ae-b6d7-62be-fc6962ee4f11"
+    },
+    "valid_days": 180,
+    "redo_if": [
+     "Diabetes treatment changed",
+     "Not at glycemic goal (ADA: every 3 months)"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": true,
+    "why": "The prior result is outside the pathway window. This is a nonurgent baseline test and should not delay assessment.",
+    "depends_on": [
+     "a1c"
+    ]
+   },
+   {
+    "id": "urinalysis",
+    "name": "Urinalysis",
+    "status": "not_done",
+    "last": null,
+    "valid_days": 365,
+    "redo_if": [
+     "Kidney function change",
+     "Blood in urine"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": true,
+    "why": "No result on file. Check for protein or blood given the edema and uncertain renal status.",
+    "depends_on": [
+     "egfr",
+     "accompanying_symptoms",
+     "urine_albumin"
+    ]
+   },
+   {
+    "id": "chest_xray",
+    "name": "Chest X-ray",
+    "status": "out_of_date",
+    "last": {
+     "date": "2025-01-19",
+     "ago": "10 months ago",
+     "days_ago": 312,
+     "value": null,
+     "unit": null,
+     "display": "Plain X-ray of chest (procedure)",
+     "ref": "Procedure/f63b103e-71ae-b6d7-5494-a90b6cfda23a"
+    },
+    "valid_days": 180,
+    "redo_if": [
+     "New breathing symptoms or heart failure signs (suspected or new-onset HF)"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": true,
+    "why": "Breathlessness has worsened since prior imaging. Assess for pulmonary congestion, pleural effusion, or another lung cause.",
+    "depends_on": [
+     "accompanying_symptoms",
+     "copd",
+     "heart_failure"
+    ]
+   }
+  ],
+  "options": [
+   {
+    "id": "daily_weights",
+    "text": "Weigh daily and report fast gain",
+    "kind": "advice",
+    "decision_facts": [
+     {
+      "group": "Baseline",
+      "facts": [
+       "weight",
+       "heart_failure"
+      ]
+     }
+    ],
+    "relevant": true,
+    "why": "The reported 3 kg gain in 1 week makes serial weights useful. The last charted weight predates this change, and tracking does not replace assessment.",
+    "depends_on": [
+     "weight",
+     "heart_failure"
+    ]
+   },
+   {
+    "id": "limit_salt",
+    "text": "Ask about salt and fluid intake; advise cutting down only if intake is high; avoid potassium-based salt substitutes",
+    "kind": "advice",
+    "decision_facts": [
+     {
+      "group": "BP and kidneys",
+      "facts": [
+       "systolic_bp",
+       "ckd"
+      ]
+     }
+    ],
+    "relevant": false,
+    "why": "High salt intake is not documented. Clarify salt and fluid intake before selecting restriction. Lisinopril use and uncertain renal function matter when reviewing potassium-based salt substitutes.",
+    "depends_on": [
+     "egfr",
+     "potassium",
+     "np_lowering_meds"
+    ]
+   },
+   {
+    "id": "diuretic_by_specialist",
+    "text": "Any water-pill (diuretic) change - by the specialist only",
+    "kind": "specialist_decision",
+    "decision_facts": [
+     {
+      "group": "Current diuretic",
+      "facts": [
+       "diuretic"
+      ]
+     },
+     {
+      "group": "What a change would affect",
+      "facts": [
+       "egfr",
+       "potassium",
+       "systolic_bp"
+      ]
+     }
+    ],
+    "relevant": true,
+    "why": "The referrer asks about a diuretic, but current use, congestion on exam, BP, renal function, and electrolytes are not established. Any outpatient change requires clinician review and a plan to recheck renal function, electrolytes, and response.",
+    "depends_on": [
+     "diuretic",
+     "egfr",
+     "potassium",
+     "systolic_bp",
+     "weight",
+     "accompanying_symptoms"
+    ]
+   },
+   {
+    "id": "review_hf_worsening_meds",
+    "text": "Review medicines that can worsen heart failure or cause swelling (NSAIDs, pioglitazone, diltiazem/verapamil, amlodipine)",
+    "kind": "med_review",
+    "decision_facts": [
+     {
+      "group": "Medicines to review",
+      "facts": [
+       "hf_worsening_meds",
+       "amlodipine"
+      ]
+     }
+    ],
+    "relevant": true,
+    "why": "Worsening edema makes medication reconciliation relevant. Check for OTC NSAIDs and any pioglitazone, diltiazem, verapamil, or amlodipine; use of these agents is not documented.",
+    "depends_on": [
+     "accompanying_symptoms",
+     "hf_worsening_meds",
+     "nsaid",
+     "amlodipine"
+    ]
+   }
+  ],
+  "hints": [],
+  "fit": {
+   "suggested": "heart_failure",
+   "reason": "Heart failure clinic fits the question of new congestion after MI, repeat echo, and diuretic guidance. The referring clinician should arrange same-day in-person assessment rather than wait for the clinic or test results. Breathlessness at rest, ongoing chest pain, syncope, or new hypoxemia would require immediate emergency assessment.",
+   "choices": {
+    "heart_failure": "Heart failure clinic",
+    "general_cardiology": "General cardiology",
+    "econsult_enough": "eConsult answer is enough - no visit needed",
+    "other_specialty": "A different specialty (say which)"
+   },
+   "routing": []
+  },
+  "missing_info": [
+   "Current BP, pulse and rhythm, respiratory rate, oxygen saturation compared with baseline, and measured weight.",
+   "Breathlessness at rest, orthopnea, waking breathless, chest pain or pressure, syncope, and pace of deterioration.",
+   "Exam for volume status and perfusion: jugular venous pressure, lung findings, edema extent and symmetry, and signs of poor perfusion.",
+   "Current creatinine, BUN, sodium, potassium and magnesium; verify the original kidney-function analytes and units before interpreting a trend.",
+   "NT-proBNP value and collection date.",
+   "January echo report including ejection fraction, wall motion, right ventricular function, and valve findings; coronary angiography findings and whether revascularization occurred.",
+   "Current medication doses and use, including any diuretic, aspirin or other antiplatelet, OTC NSAIDs, and other drugs that may contribute to edema. Salt and fluid intake are not documented.",
+   "Any prior heart failure, atrial fibrillation, valve disease, kidney disease, liver disease, or diabetes not captured in the available chart."
+  ],
+  "warnings": [],
+  "problems": [],
+  "specialist": {
+   "selected_tests": [],
+   "selected_options": [],
+   "interim_plan_text": "",
+   "chosen_fit": null,
+   "urgency_confirmed": null,
+   "urgency_note": ""
+  },
+  "provenance": {
+   "run_id": "baseline-v4",
+   "created_at": "2026-11-29T14:40:44.067637",
+   "pathway_version": "0.3-draft",
+   "model": "gpt-6.2-sol-healthcare",
+   "model_version": "gpt-6.2-sol",
+   "request_hash": "0a738b04c163",
+   "attempts": 1,
+   "tokens": {
+    "input": 12520,
+    "output": 3482,
+    "thinking": 479
+   }
+  }
+ }
+}

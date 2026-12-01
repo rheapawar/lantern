@@ -50,6 +50,19 @@ class DemoData(unittest.TestCase):
                 self.assertEqual(list(rec), ["card"], f)
                 self.assertIn(rec["card"]["case_id"], self.ids)
 
+    def test_nothing_in_demo_data_is_gitignored(self):
+        """The host builds from GitHub, not this disk: an ignored file is missing from the deploy (this broke the
+        first Railway build - an unanchored 'runs/' rule hid demo_data/runs/)."""
+        import subprocess
+        files = [os.path.relpath(f, ROOT) for f in glob.glob(os.path.join(DEMO, "**", "*"), recursive=True)
+                 if os.path.isfile(f)]
+        try:
+            r = subprocess.run(["git", "check-ignore", "--no-index", "--stdin"], cwd=ROOT, input="\n".join(files),
+                               capture_output=True, text=True)
+        except FileNotFoundError:
+            self.skipTest("git not installed")
+        self.assertEqual(r.stdout.split(), [], "ignored by .gitignore, so missing on the host")
+
     def test_matches_the_cases_it_was_exported_from(self):
         for cid in self.ids:
             for name in ("meta.json", "bundle.json", "referral.txt"):

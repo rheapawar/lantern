@@ -1,0 +1,1181 @@
+{
+ "card": {
+  "contract_version": "0.6",
+  "case_id": "c012",
+  "specialty": "cardiology",
+  "status": "verified",
+  "reason_id": "palpitations_afib",
+  "reason_label": "Palpitations / suspected atrial fibrillation",
+  "referral_date": "2026-01-07",
+  "age": 80,
+  "sex": "male",
+  "note_ref": "ServiceRequest/referral-c012",
+  "note": "Patient: 80 year old man.\nBackground: Asthma on fluticasone and albuterol, no known heart problems. Three weeks of palpitations, and over the last week new swelling in both ankles and he gets breathless going up stairs, which he managed fine before.\nQuestion: Could he be evaluated for an arrhythmia and possible heart failure, and what would you like done before the visit?\nDone so far: BP 124/85, HR 77 at today's visit. ECG and bloodwork ordered today.\n",
+  "requested_specialist": null,
+  "summary": "80-year-old man with three weeks of palpitations and new bilateral ankle swelling and exertional breathlessness; ECG pending.",
+  "urgency": {
+   "final": "urgent",
+   "floor": "urgent",
+   "model": "urgent",
+   "set_by": "floor",
+   "reason": "Three weeks of palpitations with new bilateral ankle swelling and breathlessness on stairs over the past week raise concern for heart failure or a clinically significant arrhythmia. BP was 124/85 and pulse 77 at the visit; neither rules out these conditions. The referral does not document a clear emergency feature, but oxygenation and symptoms at rest are not recorded.",
+   "checklist_flags": [
+    {
+     "id": "palp_heart_failure_signs",
+     "tier": "urgent",
+     "text": "Palpitations with new swelling or breathlessness",
+     "why": [
+      "note: 'palpitations'",
+      "note: 'swelling'"
+     ]
+    }
+   ],
+   "model_flags": [
+    "palp_heart_failure_signs"
+   ],
+   "advise_er": false
+  },
+  "chart": [
+   {
+    "id": "age",
+    "text": "Age",
+    "found": true,
+    "items": [
+     {
+      "value": 80,
+      "unit": "years",
+      "date": null,
+      "days_ago": null,
+      "ref": "Patient/88cc3d2e-7dad-565f-835f-59f85430a38e",
+      "display": null,
+      "from_note": false
+     }
+    ],
+    "group": "Stroke-risk factors (CHA2DS2-VASc parts): heart failure, high BP, age 65-74 / 75+, diabetes, prior stroke/TIA/clot, vascular disease (prior heart attack, PAD), female sex"
+   },
+   {
+    "id": "sex",
+    "text": "Sex",
+    "found": true,
+    "items": [
+     {
+      "value": "male",
+      "unit": null,
+      "date": null,
+      "days_ago": null,
+      "ref": "Patient/88cc3d2e-7dad-565f-835f-59f85430a38e",
+      "display": null,
+      "from_note": false
+     }
+    ],
+    "group": "Stroke-risk factors (CHA2DS2-VASc parts): heart failure, high BP, age 65-74 / 75+, diabetes, prior stroke/TIA/clot, vascular disease (prior heart attack, PAD), female sex"
+   },
+   {
+    "id": "smoking",
+    "text": "Smoking status",
+    "found": true,
+    "items": [
+     {
+      "value": "Ex-smoker (finding)",
+      "unit": null,
+      "date": "2026-01-07",
+      "days_ago": 0,
+      "ref": "Observation/88cc3d2e-7dad-565f-4612-3d4e419586be",
+      "display": null,
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "family_history",
+    "text": "Family history of early heart disease (from the referral note)",
+    "found": false,
+    "items": [
+     {
+      "value": "see referral note",
+      "unit": null,
+      "date": null,
+      "days_ago": null,
+      "ref": "ServiceRequest/referral-c012",
+      "display": null,
+      "from_note": true
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "hypertension",
+    "text": "High blood pressure",
+    "found": false,
+    "items": [],
+    "group": "Stroke-risk factors (CHA2DS2-VASc parts): heart failure, high BP, age 65-74 / 75+, diabetes, prior stroke/TIA/clot, vascular disease (prior heart attack, PAD), female sex"
+   },
+   {
+    "id": "diabetes",
+    "text": "Diabetes",
+    "found": false,
+    "items": [],
+    "group": "Stroke-risk factors (CHA2DS2-VASc parts): heart failure, high BP, age 65-74 / 75+, diabetes, prior stroke/TIA/clot, vascular disease (prior heart attack, PAD), female sex"
+   },
+   {
+    "id": "hyperlipidemia",
+    "text": "High cholesterol",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "heart_failure",
+    "text": "Heart failure",
+    "found": false,
+    "items": [],
+    "group": "Stroke-risk factors (CHA2DS2-VASc parts): heart failure, high BP, age 65-74 / 75+, diabetes, prior stroke/TIA/clot, vascular disease (prior heart attack, PAD), female sex"
+   },
+   {
+    "id": "atrial_fibrillation",
+    "text": "Atrial fibrillation",
+    "found": false,
+    "items": [],
+    "group": "Known AFib and rate-control considerations: heart rate, BP, lung disease"
+   },
+   {
+    "id": "prior_mi_cad",
+    "text": "Prior heart attack, coronary disease, stent or bypass",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "valve_disease",
+    "text": "Heart valve disease",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "prior_stroke_tia",
+    "text": "Prior stroke, TIA or blood clot",
+    "found": false,
+    "items": [],
+    "group": "Stroke-risk factors (CHA2DS2-VASc parts): heart failure, high BP, age 65-74 / 75+, diabetes, prior stroke/TIA/clot, vascular disease (prior heart attack, PAD), female sex"
+   },
+   {
+    "id": "vascular_disease",
+    "text": "Vascular disease (prior heart attack, peripheral artery disease)",
+    "found": false,
+    "items": [],
+    "group": "Stroke-risk factors (CHA2DS2-VASc parts): heart failure, high BP, age 65-74 / 75+, diabetes, prior stroke/TIA/clot, vascular disease (prior heart attack, PAD), female sex"
+   },
+   {
+    "id": "ckd",
+    "text": "Chronic kidney disease",
+    "found": false,
+    "items": [],
+    "group": "Bleeding-risk factors: prior bleeding, heavy alcohol, NSAID or antiplatelet use, kidney or liver disease, anemia"
+   },
+   {
+    "id": "copd",
+    "text": "COPD (chronic lung disease)",
+    "found": false,
+    "items": [],
+    "group": "Known AFib and rate-control considerations: heart rate, BP, lung disease"
+   },
+   {
+    "id": "liver_disease",
+    "text": "Liver disease",
+    "found": false,
+    "items": [],
+    "group": "Bleeding-risk factors: prior bleeding, heavy alcohol, NSAID or antiplatelet use, kidney or liver disease, anemia"
+   },
+   {
+    "id": "sleep_apnea",
+    "text": "Sleep apnea",
+    "found": false,
+    "items": [],
+    "group": "AFib drivers: obesity, sleep apnea, alcohol, high BP"
+   },
+   {
+    "id": "obesity",
+    "text": "Body mass index (BMI)",
+    "found": true,
+    "items": [
+     {
+      "value": 28.02,
+      "unit": "kg/m2",
+      "date": "2026-01-07",
+      "days_ago": 0,
+      "ref": "Observation/88cc3d2e-7dad-565f-cc56-a8fbb8351631",
+      "display": "Body mass index (BMI) [Ratio]",
+      "from_note": false
+     },
+     {
+      "value": 28.02,
+      "unit": "kg/m2",
+      "date": "2025-01-01",
+      "days_ago": 371,
+      "ref": "Observation/88cc3d2e-7dad-565f-caf2-cd88a161bf4d",
+      "display": "Body mass index (BMI) [Ratio]",
+      "from_note": false
+     },
+     {
+      "value": 28.02,
+      "unit": "kg/m2",
+      "date": "2024-01-03",
+      "days_ago": 735,
+      "ref": "Observation/88cc3d2e-7dad-565f-3e8d-4ae0cf3041b0",
+      "display": "Body mass index (BMI) [Ratio]",
+      "from_note": false
+     }
+    ],
+    "group": "AFib drivers: obesity, sleep apnea, alcohol, high BP"
+   },
+   {
+    "id": "alcohol_use",
+    "text": "Heavy alcohol use",
+    "found": false,
+    "items": [],
+    "group": "Bleeding-risk factors: prior bleeding, heavy alcohol, NSAID or antiplatelet use, kidney or liver disease, anemia"
+   },
+   {
+    "id": "bleeding_history",
+    "text": "Prior bleeding",
+    "found": false,
+    "items": [],
+    "group": "Bleeding-risk factors: prior bleeding, heavy alcohol, NSAID or antiplatelet use, kidney or liver disease, anemia"
+   },
+   {
+    "id": "thyroid_disease",
+    "text": "Thyroid disease",
+    "found": false,
+    "items": [],
+    "group": "Thyroid (TSH)"
+   },
+   {
+    "id": "egfr",
+    "text": "Kidney function (eGFR, creatinine)",
+    "found": false,
+    "items": [],
+    "group": "Kidney and liver function"
+   },
+   {
+    "id": "potassium",
+    "text": "Potassium",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "magnesium",
+    "text": "Magnesium",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "calcium",
+    "text": "Calcium",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "tsh",
+    "text": "Thyroid (TSH)",
+    "found": false,
+    "items": [],
+    "group": "Thyroid (TSH)"
+   },
+   {
+    "id": "nt_probnp",
+    "text": "NT-proBNP",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "hemoglobin",
+    "text": "Hemoglobin",
+    "found": true,
+    "items": [
+     {
+      "value": 17.321,
+      "unit": "g/dL",
+      "date": "2022-12-21",
+      "days_ago": 1113,
+      "ref": "Observation/88cc3d2e-7dad-565f-c745-95e7a91f51b1",
+      "display": "Hemoglobin [Mass/volume] in Blood",
+      "from_note": false
+     },
+     {
+      "value": 14.424,
+      "unit": "g/dL",
+      "date": "2017-11-22",
+      "days_ago": 2968,
+      "ref": "Observation/88cc3d2e-7dad-565f-ed59-327b8e6087ed",
+      "display": "Hemoglobin [Mass/volume] in Blood",
+      "from_note": false
+     }
+    ],
+    "group": "Bleeding-risk factors: prior bleeding, heavy alcohol, NSAID or antiplatelet use, kidney or liver disease, anemia"
+   },
+   {
+    "id": "iron",
+    "text": "Iron studies (ferritin, transferrin saturation)",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "albumin",
+    "text": "Serum albumin",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "ldl",
+    "text": "LDL / total cholesterol",
+    "found": true,
+    "items": [
+     {
+      "value": 44.88,
+      "unit": "mg/dL",
+      "date": "2025-01-01",
+      "days_ago": 371,
+      "ref": "Observation/88cc3d2e-7dad-565f-49ae-87c02b933438",
+      "display": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by Direct assay",
+      "from_note": false
+     },
+     {
+      "value": 105.85,
+      "unit": "mg/dL",
+      "date": "2025-01-01",
+      "days_ago": 371,
+      "ref": "Observation/88cc3d2e-7dad-565f-889c-0a8925d2dc19",
+      "display": "Cholesterol [Mass/volume] in Serum or Plasma",
+      "from_note": false
+     },
+     {
+      "value": 112.25,
+      "unit": "mg/dL",
+      "date": "2021-12-15",
+      "days_ago": 1484,
+      "ref": "Observation/88cc3d2e-7dad-565f-f743-8321056d9062",
+      "display": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by Direct assay",
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "a1c",
+    "text": "Hemoglobin A1c",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "liver_tests",
+    "text": "Liver tests (ALT, AST)",
+    "found": false,
+    "items": [],
+    "group": "Bleeding-risk factors: prior bleeding, heavy alcohol, NSAID or antiplatelet use, kidney or liver disease, anemia"
+   },
+   {
+    "id": "urine_albumin",
+    "text": "Urine albumin/creatinine ratio",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "inr",
+    "text": "INR (warfarin level)",
+    "found": false,
+    "items": [],
+    "group": "Already on a blood thinner? (warfarin INR if so)"
+   },
+   {
+    "id": "systolic_bp",
+    "text": "Systolic blood pressure",
+    "found": true,
+    "items": [
+     {
+      "value": 124,
+      "unit": "mm[Hg]",
+      "date": "2026-01-07",
+      "days_ago": 0,
+      "ref": "Observation/88cc3d2e-7dad-565f-98dd-23bc16cd3e71",
+      "display": "Systolic Blood Pressure",
+      "from_note": false
+     },
+     {
+      "value": 117,
+      "unit": "mm[Hg]",
+      "date": "2025-01-01",
+      "days_ago": 371,
+      "ref": "Observation/88cc3d2e-7dad-565f-2c82-4b5e5f220812",
+      "display": "Systolic Blood Pressure",
+      "from_note": false
+     },
+     {
+      "value": 119,
+      "unit": "mm[Hg]",
+      "date": "2024-01-03",
+      "days_ago": 735,
+      "ref": "Observation/88cc3d2e-7dad-565f-4304-cabbbc1a0ba2",
+      "display": "Systolic Blood Pressure",
+      "from_note": false
+     }
+    ],
+    "group": "Known AFib and rate-control considerations: heart rate, BP, lung disease"
+   },
+   {
+    "id": "diastolic_bp",
+    "text": "Diastolic blood pressure",
+    "found": true,
+    "items": [
+     {
+      "value": 85,
+      "unit": "mm[Hg]",
+      "date": "2026-01-07",
+      "days_ago": 0,
+      "ref": "Observation/88cc3d2e-7dad-565f-98dd-23bc16cd3e71",
+      "display": "Diastolic Blood Pressure",
+      "from_note": false
+     },
+     {
+      "value": 84,
+      "unit": "mm[Hg]",
+      "date": "2025-01-01",
+      "days_ago": 371,
+      "ref": "Observation/88cc3d2e-7dad-565f-2c82-4b5e5f220812",
+      "display": "Diastolic Blood Pressure",
+      "from_note": false
+     },
+     {
+      "value": 80,
+      "unit": "mm[Hg]",
+      "date": "2024-01-03",
+      "days_ago": 735,
+      "ref": "Observation/88cc3d2e-7dad-565f-4304-cabbbc1a0ba2",
+      "display": "Diastolic Blood Pressure",
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "heart_rate",
+    "text": "Recent heart rate",
+    "found": true,
+    "items": [
+     {
+      "value": 77,
+      "unit": "/min",
+      "date": "2026-01-07",
+      "days_ago": 0,
+      "ref": "Observation/88cc3d2e-7dad-565f-5179-67d51388eb97",
+      "display": "Heart rate",
+      "from_note": false
+     },
+     {
+      "value": 78,
+      "unit": "/min",
+      "date": "2025-01-01",
+      "days_ago": 371,
+      "ref": "Observation/88cc3d2e-7dad-565f-9f5f-038565ae9de8",
+      "display": "Heart rate",
+      "from_note": false
+     },
+     {
+      "value": 86,
+      "unit": "/min",
+      "date": "2024-01-03",
+      "days_ago": 735,
+      "ref": "Observation/88cc3d2e-7dad-565f-a065-ec957908fd15",
+      "display": "Heart rate",
+      "from_note": false
+     }
+    ],
+    "group": "Known AFib and rate-control considerations: heart rate, BP, lung disease"
+   },
+   {
+    "id": "weight",
+    "text": "Weight trend",
+    "found": true,
+    "items": [
+     {
+      "value": 87.5,
+      "unit": "kg",
+      "date": "2026-01-07",
+      "days_ago": 0,
+      "ref": "Observation/88cc3d2e-7dad-565f-ad78-d562a1190416",
+      "display": "Body Weight",
+      "from_note": false
+     },
+     {
+      "value": 87.5,
+      "unit": "kg",
+      "date": "2025-01-01",
+      "days_ago": 371,
+      "ref": "Observation/88cc3d2e-7dad-565f-23f1-9a7511bcd2be",
+      "display": "Body Weight",
+      "from_note": false
+     },
+     {
+      "value": 87.5,
+      "unit": "kg",
+      "date": "2024-01-03",
+      "days_ago": 735,
+      "ref": "Observation/88cc3d2e-7dad-565f-afc8-4fcf9fbc4b89",
+      "display": "Body Weight",
+      "from_note": false
+     }
+    ],
+    "group": null
+   },
+   {
+    "id": "current_anticoagulant",
+    "text": "On a blood thinner",
+    "found": false,
+    "items": [],
+    "group": "Already on a blood thinner? (warfarin INR if so)"
+   },
+   {
+    "id": "current_antiplatelet",
+    "text": "On aspirin or clopidogrel",
+    "found": false,
+    "items": [],
+    "group": "Bleeding-risk factors: prior bleeding, heavy alcohol, NSAID or antiplatelet use, kidney or liver disease, anemia"
+   },
+   {
+    "id": "nsaid",
+    "text": "Regular NSAID (ibuprofen, naproxen)",
+    "found": false,
+    "items": [],
+    "group": "Bleeding-risk factors: prior bleeding, heavy alcohol, NSAID or antiplatelet use, kidney or liver disease, anemia"
+   },
+   {
+    "id": "bp_meds",
+    "text": "Blood pressure medicines (number and classes)",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "diuretic",
+    "text": "On a diuretic (water pill)",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "statin",
+    "text": "Statin or ezetimibe",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "rate_control_meds",
+    "text": "Heart-rate medicines",
+    "found": false,
+    "items": [],
+    "group": "Current heart-rate medicines (beta blocker, diltiazem, verapamil, digoxin)"
+   },
+   {
+    "id": "av_nodal_meds",
+    "text": "Medicines that slow the heart or conduction",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "qt_meds",
+    "text": "QT-prolonging medicines",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "amlodipine",
+    "text": "On amlodipine or nifedipine (can cause ankle swelling)",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "hf_worsening_meds",
+    "text": "Medicines that can worsen heart failure",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "bp_raising_meds",
+    "text": "Medicines that raise BP",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "np_lowering_meds",
+    "text": "Heart medicines that can lower NT-proBNP",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "prior_ecg",
+    "text": "Earlier ECGs",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "prior_cardiac_testing",
+    "text": "Earlier stress test or coronary angiogram",
+    "found": false,
+    "items": [],
+    "group": null
+   },
+   {
+    "id": "accompanying_symptoms",
+    "text": "Accompanying symptoms (nausea, fatigue, breathlessness, jaw/arm/back pain)",
+    "found": false,
+    "items": [
+     {
+      "value": "see referral note",
+      "unit": null,
+      "date": null,
+      "days_ago": null,
+      "ref": "ServiceRequest/referral-c012",
+      "display": null,
+      "from_note": true
+     }
+    ],
+    "group": null
+   }
+  ],
+  "chart_groups": [
+   {
+    "group": "Stroke-risk factors (CHA2DS2-VASc parts): heart failure, high BP, age 65-74 / 75+, diabetes, prior stroke/TIA/clot, vascular disease (prior heart attack, PAD), female sex",
+    "why": "Drives the blood-thinner decision. Guideline recommends a blood thinner when yearly stroke risk is about 2%+ (roughly score 2+ in men, 3+ in women) - verify. Lantern shows the parts; the specialist decides.",
+    "facts": [
+     "heart_failure",
+     "hypertension",
+     "age",
+     "diabetes",
+     "prior_stroke_tia",
+     "vascular_disease",
+     "sex"
+    ]
+   },
+   {
+    "group": "Bleeding-risk factors: prior bleeding, heavy alcohol, NSAID or antiplatelet use, kidney or liver disease, anemia",
+    "why": "Weighed against stroke risk; modifiable ones should be fixed rather than used as a reason to withhold a blood thinner",
+    "facts": [
+     "bleeding_history",
+     "alcohol_use",
+     "nsaid",
+     "current_antiplatelet",
+     "ckd",
+     "liver_disease",
+     "hemoglobin",
+     "liver_tests"
+    ]
+   },
+   {
+    "group": "Already on a blood thinner? (warfarin INR if so)",
+    "why": "Changes the decision from 'whether' to 'is it working'",
+    "facts": [
+     "current_anticoagulant",
+     "inr"
+    ]
+   },
+   {
+    "group": "Thyroid (TSH)",
+    "why": "Overactive thyroid causes AFib and should be treated first",
+    "facts": [
+     "tsh",
+     "thyroid_disease"
+    ]
+   },
+   {
+    "group": "Kidney and liver function",
+    "why": "Needed to choose and dose blood thinners",
+    "facts": [
+     "egfr",
+     "liver_tests"
+    ]
+   },
+   {
+    "group": "AFib drivers: obesity, sleep apnea, alcohol, high BP",
+    "why": "2023 guideline makes risk-factor treatment a core part of AFib care",
+    "facts": [
+     "obesity",
+     "sleep_apnea",
+     "alcohol_use",
+     "hypertension"
+    ]
+   },
+   {
+    "group": "Current heart-rate medicines (beta blocker, diltiazem, verapamil, digoxin)",
+    "why": "Shows whether rate control has been tried",
+    "facts": [
+     "rate_control_meds"
+    ]
+   },
+   {
+    "group": "Known AFib and rate-control considerations: heart rate, BP, lung disease",
+    "why": "Tells a new diagnosis from known AFib; low BP or lung disease limits which rate medicines are safe (clinician to confirm: beta-blocker caution is mainly about asthma)",
+    "facts": [
+     "atrial_fibrillation",
+     "heart_rate",
+     "systolic_bp",
+     "copd"
+    ]
+   }
+  ],
+  "cited_facts": [
+   {
+    "fact": "accompanying_symptoms",
+    "ref": "ServiceRequest/referral-c012",
+    "statement": "Three weeks of palpitations; new bilateral ankle swelling and breathlessness on stairs over the past week.",
+    "quote": "Three weeks of palpitations, and over the last week new swelling in both ankles and he gets breathless going up stairs, which he managed fine before."
+   },
+   {
+    "fact": "age",
+    "ref": "Patient/88cc3d2e-7dad-565f-835f-59f85430a38e",
+    "statement": "80 years.",
+    "quote": ""
+   },
+   {
+    "fact": "sex",
+    "ref": "Patient/88cc3d2e-7dad-565f-835f-59f85430a38e",
+    "statement": "Male.",
+    "quote": ""
+   },
+   {
+    "fact": "systolic_bp",
+    "ref": "Observation/88cc3d2e-7dad-565f-98dd-23bc16cd3e71",
+    "statement": "124 mm[Hg] on 2026-01-07.",
+    "quote": ""
+   },
+   {
+    "fact": "diastolic_bp",
+    "ref": "Observation/88cc3d2e-7dad-565f-98dd-23bc16cd3e71",
+    "statement": "85 mm[Hg] on 2026-01-07.",
+    "quote": ""
+   },
+   {
+    "fact": "heart_rate",
+    "ref": "Observation/88cc3d2e-7dad-565f-5179-67d51388eb97",
+    "statement": "77/min on 2026-01-07.",
+    "quote": ""
+   },
+   {
+    "fact": "weight",
+    "ref": "Observation/88cc3d2e-7dad-565f-ad78-d562a1190416",
+    "statement": "87.5 kg on 2026-01-07.",
+    "quote": ""
+   },
+   {
+    "fact": "obesity",
+    "ref": "Observation/88cc3d2e-7dad-565f-cc56-a8fbb8351631",
+    "statement": "BMI 28.02 kg/m2 on 2026-01-07; overweight, not obesity.",
+    "quote": ""
+   },
+   {
+    "fact": "hemoglobin",
+    "ref": "Observation/88cc3d2e-7dad-565f-c745-95e7a91f51b1",
+    "statement": "17.321 g/dL on 2022-12-21, about three years before referral.",
+    "quote": ""
+   },
+   {
+    "fact": "smoking",
+    "ref": "Observation/88cc3d2e-7dad-565f-4612-3d4e419586be",
+    "statement": "Ex-smoker (finding), recorded 2026-01-07.",
+    "quote": ""
+   }
+  ],
+  "tests": [
+   {
+    "id": "ecg",
+    "name": "12-lead ECG",
+    "status": "not_done",
+    "last": null,
+    "valid_days": 90,
+    "redo_if": [
+     "New or changed symptoms (chest pain, palpitations, fainting, breathlessness)",
+     "Suspected arrhythmia, ischemia or conduction change",
+     "Heart-rate, rhythm or QT-affecting medicine started or changed"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": true,
+    "why": "Already ordered; complete and review promptly for rhythm, rate, and other abnormalities. No tracing or interpretation is available.",
+    "depends_on": [
+     "accompanying_symptoms",
+     "heart_rate",
+     "prior_ecg"
+    ]
+   },
+   {
+    "id": "tsh",
+    "name": "Thyroid (TSH)",
+    "status": "not_done",
+    "last": null,
+    "valid_days": 365,
+    "redo_if": [
+     "New palpitations or AFib",
+     "Amiodarone or other thyroid-affecting medicine started",
+     "Symptoms of thyroid disease"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": true,
+    "why": "Check for thyroid dysfunction as a contributor. Confirm whether TSH is in the bloodwork already ordered.",
+    "depends_on": [
+     "accompanying_symptoms",
+     "tsh",
+     "thyroid_disease"
+    ]
+   },
+   {
+    "id": "electrolytes",
+    "name": "Potassium and magnesium",
+    "status": "not_done",
+    "last": null,
+    "valid_days": 90,
+    "redo_if": [
+     "ACE inhibitor/ARB/ARNI/MRA or diuretic started or dose changed (NICE 1.7.4: recheck 1-2 weeks after; HF 2022 7.3.3: MRA ~1 week, 4 weeks, then every 6 months)",
+     "Vomiting or diarrhoea",
+     "New QT-prolonging medicine"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": true,
+    "why": "Check potassium and magnesium for abnormalities that may contribute to arrhythmia. Neither result is available.",
+    "depends_on": [
+     "accompanying_symptoms",
+     "potassium",
+     "magnesium",
+     "diuretic"
+    ]
+   },
+   {
+    "id": "kidney_panel",
+    "name": "Kidney panel (creatinine, eGFR, BUN, sodium)",
+    "status": "not_done",
+    "last": null,
+    "valid_days": 90,
+    "redo_if": [
+     "ACE inhibitor/ARB/ARNI/MRA or diuretic started or dose changed (NICE 1.7.4: recheck 1-2 weeks after; HF 2022 7.3.3: MRA ~1 week, 4 weeks, then every 6 months)",
+     "Change in clinical condition (HF 2022 4.1.1)",
+     "Vomiting, diarrhoea or acute illness"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": true,
+    "why": "Assess renal function and sodium in the setting of new edema and establish a baseline for medication decisions.",
+    "depends_on": [
+     "accompanying_symptoms",
+     "egfr",
+     "ckd"
+    ]
+   },
+   {
+    "id": "liver_panel",
+    "name": "Liver tests (ALT, AST, bilirubin)",
+    "status": "not_done",
+    "last": null,
+    "valid_days": 180,
+    "redo_if": [
+     "Liver-affecting medicine started (e.g. amiodarone)",
+     "Blood-thinner decision pending"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": true,
+    "why": "Assess for liver abnormalities that may contribute to edema or affect medication selection if AF is confirmed.",
+    "depends_on": [
+     "accompanying_symptoms",
+     "liver_tests",
+     "liver_disease",
+     "atrial_fibrillation"
+    ]
+   },
+   {
+    "id": "cbc",
+    "name": "Complete blood count",
+    "status": "out_of_date",
+    "last": {
+     "date": "2022-12-21",
+     "ago": "3 years ago",
+     "days_ago": 1113,
+     "value": 5.724,
+     "unit": "10*3/uL",
+     "display": "Leukocytes [#/volume] in Blood by Automated count",
+     "ref": "Observation/88cc3d2e-7dad-565f-534f-9005186a5d82"
+    },
+    "valid_days": 90,
+    "redo_if": [
+     "Bleeding",
+     "Blood thinner or antiplatelet started"
+    ],
+    "prechecked": true,
+    "missing_parts": [
+     "hemoglobin: last 3 years ago",
+     "white cells: last 3 years ago",
+     "platelets: last 3 years ago"
+    ],
+    "include": true,
+    "why": "The last CBC is about three years old. Recheck for anemia as a contributor to breathlessness and obtain a current platelet count if anticoagulation is considered.",
+    "depends_on": [
+     "accompanying_symptoms",
+     "hemoglobin",
+     "bleeding_history"
+    ]
+   },
+   {
+    "id": "ambulatory_monitor",
+    "name": "Holter / event monitor",
+    "status": "not_done",
+    "last": null,
+    "valid_days": 365,
+    "redo_if": [
+     "New or different palpitations or fainting",
+     "Rhythm medicine started or changed"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": true,
+    "why": "Use if the initial ECG does not explain ongoing palpitations. Symptom frequency should guide monitor duration.",
+    "depends_on": [
+     "accompanying_symptoms",
+     "prior_ecg",
+     "atrial_fibrillation"
+    ]
+   },
+   {
+    "id": "echo",
+    "name": "Echocardiogram",
+    "status": "not_done",
+    "last": null,
+    "valid_days": 365,
+    "redo_if": [
+     "Significant clinical change (new or worse symptoms)",
+     "Treatment started that could change heart function (e.g. heart failure medicines, revascularization, cardiotoxic chemotherapy)",
+     "New murmur"
+    ],
+    "prechecked": true,
+    "missing_parts": [],
+    "include": true,
+    "why": "New edema and exertional breathlessness warrant assessment of ventricular function and valves, even if the ECG does not show AF.",
+    "depends_on": [
+     "accompanying_symptoms",
+     "heart_failure",
+     "valve_disease",
+     "prior_cardiac_testing"
+    ]
+   }
+  ],
+  "options": [
+   {
+    "id": "cut_caffeine_alcohol",
+    "text": "Cut back caffeine and alcohol",
+    "kind": "advice",
+    "decision_facts": [
+     {
+      "group": "Alcohol use",
+      "facts": [
+       "alcohol_use"
+      ]
+     }
+    ],
+    "relevant": false,
+    "why": "Alcohol and caffeine intake and any link to symptoms are not documented. Palpitations alone do not establish caffeine as a trigger.",
+    "depends_on": [
+     "alcohol_use",
+     "accompanying_symptoms"
+    ]
+   },
+   {
+    "id": "risk_factor_modification",
+    "text": "Address weight, alcohol, sleep apnea and activity (AFib risk factors)",
+    "kind": "advice",
+    "decision_facts": [
+     {
+      "group": "AFib drivers",
+      "facts": [
+       "obesity",
+       "sleep_apnea",
+       "alcohol_use",
+       "hypertension"
+      ]
+     }
+    ],
+    "relevant": true,
+    "why": "BMI 28.02 provides a reason to discuss weight as part of longer-term risk reduction. New breathlessness takes priority over increasing activity.",
+    "depends_on": [
+     "obesity",
+     "accompanying_symptoms",
+     "alcohol_use",
+     "sleep_apnea",
+     "hypertension"
+    ]
+   },
+   {
+    "id": "anticoag_decision",
+    "text": "Blood-thinner (stroke prevention) decision - for the specialist",
+    "kind": "specialist_decision",
+    "decision_facts": [
+     {
+      "group": "Is AFib confirmed?",
+      "facts": [
+       "atrial_fibrillation"
+      ]
+     },
+     {
+      "group": "Stroke risk (CHA2DS2-VASc parts)",
+      "facts": [
+       "age",
+       "sex",
+       "heart_failure",
+       "hypertension",
+       "diabetes",
+       "prior_stroke_tia",
+       "vascular_disease"
+      ]
+     },
+     {
+      "group": "Bleeding risk",
+      "facts": [
+       "bleeding_history",
+       "alcohol_use",
+       "nsaid",
+       "current_antiplatelet",
+       "hemoglobin"
+      ]
+     },
+     {
+      "group": "Dosing (kidney and liver)",
+      "facts": [
+       "egfr",
+       "liver_tests"
+      ]
+     },
+     {
+      "group": "Current treatment",
+      "facts": [
+       "current_anticoagulant",
+       "inr"
+      ]
+     }
+    ],
+    "relevant": true,
+    "why": "Relevant if AF is confirmed: age 80 is a major stroke-risk factor. The decision requires confirmation of rhythm, review of additional stroke and bleeding risks, medication reconciliation, and current renal and liver function. INR is relevant if he takes warfarin.",
+    "depends_on": [
+     "atrial_fibrillation",
+     "age",
+     "sex",
+     "heart_failure",
+     "hypertension",
+     "diabetes",
+     "prior_stroke_tia",
+     "vascular_disease",
+     "bleeding_history",
+     "alcohol_use",
+     "nsaid",
+     "current_antiplatelet",
+     "hemoglobin",
+     "egfr",
+     "liver_tests",
+     "valve_disease",
+     "current_anticoagulant",
+     "inr"
+    ]
+   },
+   {
+    "id": "rate_control_decision",
+    "text": "Heart-rate control medicine decision - for the specialist",
+    "kind": "specialist_decision",
+    "decision_facts": [
+     {
+      "group": "Current rate and treatment",
+      "facts": [
+       "heart_rate",
+       "rate_control_meds"
+      ]
+     },
+     {
+      "group": "Limits on rate medicines",
+      "facts": [
+       "heart_failure",
+       "systolic_bp",
+       "copd"
+      ]
+     }
+    ],
+    "relevant": false,
+    "why": "No tachyarrhythmia is documented and the clinic pulse was 77/min. Revisit if the ECG or monitoring shows a rate-control indication. Asthma on fluticasone and albuterol, BP, and ventricular function would affect drug choice.",
+    "depends_on": [
+     "atrial_fibrillation",
+     "heart_rate",
+     "rate_control_meds",
+     "av_nodal_meds",
+     "systolic_bp",
+     "heart_failure"
+    ]
+   }
+  ],
+  "hints": [],
+  "fit": {
+   "suggested": "general_cardiology",
+   "reason": "An in-person assessment is appropriate because both structural heart disease and arrhythmia are in question. The referring team should review current symptoms, oxygenation, examination, and the ECG promptly rather than waiting for the specialist visit. Breathlessness at rest, new chest pain, syncope, or hypoxemia would warrant emergency assessment.",
+   "choices": {
+    "electrophysiology": "Electrophysiology (heart rhythm)",
+    "general_cardiology": "General cardiology",
+    "econsult_enough": "eConsult answer is enough - no visit needed",
+    "other_specialty": "A different specialty (say which)"
+   },
+   "routing": []
+  },
+  "missing_info": [
+   "Current symptom trajectory, oxygen saturation, respiratory rate, pulse regularity, and examination for congestion: jugular venous pressure, lung crackles, and extent of edema.",
+   "Whether there is breathlessness at rest, orthopnea, waking breathless, recent rapid weight gain, chest discomfort, presyncope, or syncope.",
+   "Palpitation frequency, episode duration, and whether episodes coincide with breathlessness, exertion, or albuterol use.",
+   "Ordered 12-lead ECG result, exact bloodwork ordered and results, whether NT-proBNP was included, and any prior ECG or echocardiogram for comparison.",
+   "History of AF, heart failure, hypertension, diabetes, stroke/TIA or systemic embolism, coronary or peripheral vascular disease, mitral stenosis, mechanical valve, kidney or liver disease, and prior bleeding.",
+   "Full medication list, including albuterol frequency, anticoagulants (and INR if on warfarin), antiplatelets, NSAIDs, diuretics, rate-slowing drugs, and drugs that can cause edema.",
+   "Alcohol and caffeine intake, sleep apnea history, and family history of arrhythmia or premature heart disease."
+  ],
+  "warnings": [],
+  "problems": [],
+  "specialist": {
+   "selected_tests": [],
+   "selected_options": [],
+   "interim_plan_text": "",
+   "chosen_fit": null,
+   "urgency_confirmed": null,
+   "urgency_note": ""
+  },
+  "provenance": {
+   "run_id": "baseline-v4",
+   "created_at": "2026-11-29T14:39:09.181444",
+   "pathway_version": "0.3-draft",
+   "model": "gpt-6.2-sol-healthcare",
+   "model_version": "gpt-6.2-sol",
+   "request_hash": "3c65c1aa6105",
+   "attempts": 1,
+   "tokens": {
+    "input": 8550,
+    "output": 2183,
+    "thinking": 424
+   }
+  }
+ }
+}
