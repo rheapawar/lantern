@@ -32,7 +32,7 @@ export function Tests({ view, verified, draft, editable, update }: EditProps) {
   return (
     <section className="panel" aria-labelledby="tests-h">
       <h2 id="tests-h" className="panel-h">Tests before the visit</h2>
-      {editable && <p className="panel-hint">Pathway pre-ticks start ticked. Untick anything you don’t want.</p>}
+      {editable && <p className="panel-hint">Pathway pre-ticks – untick anything you deem unnecessary</p>}
       <ul className="checklist">
         {card.tests.map((t) => (
           <li key={t.id} className="check-row">
@@ -84,7 +84,7 @@ export function Options({ view, verified, draft, editable, update, facts }: Edit
   return (
     <section className="panel" aria-labelledby="opts-h">
       <h2 id="opts-h" className="panel-h">Interim options</h2>
-      <p className="panel-hint">Recommended interim choices</p>
+      <p className="panel-hint">Preliminary options to consider</p>
       <ul className="checklist">
         {card.options.map((o) => {
           const relevant = verified && o.relevant === true
