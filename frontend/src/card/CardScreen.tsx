@@ -175,11 +175,19 @@ function LoadedCard({ meId, step, view, setView, onLocked, lockedNotice }: Loade
     ro.observe(el)
     return () => ro.disconnect()
   }, [topVisible])
-  // a new step starts at its top, not wherever the last one was scrolled to
+  // Changing step: if you're above the steps (note + urgency in view), nothing moves. If you'd scrolled down
+  // into a step, glide to the start of the new one, just under the slim bar - never back to the page top.
+  const stepsArea = useRef<HTMLDivElement>(null)
   const firstStep = useRef(true)
   useEffect(() => {
     if (firstStep.current) { firstStep.current = false; return }
-    window.scrollTo({ top: 0 })
+    const el = stepsArea.current
+    if (!el) return
+    const barH = parseFloat(getComputedStyle(screen.current ?? el).getPropertyValue('--pinned-h')) || 64
+    const target = el.getBoundingClientRect().top + window.scrollY - barH - 12
+    if (window.scrollY <= target) return
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' })
   }, [step])
 
   return (
@@ -269,17 +277,14 @@ function LoadedCard({ meId, step, view, setView, onLocked, lockedNotice }: Loade
         </div>
       )}
 
-      <div className="steps-layout">
+      <div ref={stepsArea} className="steps-layout">
         <nav className="step-nav" aria-label="Card steps">
           <ol>
             {STEPS.map((s, i) => (
               <li key={s.id}>
                 <a href={stepHref(card.case_id, s.id)} aria-current={step === s.id ? 'step' : undefined}>
                   <span className="step-n">{i + 1}</span>
-                  <span className="step-text">
-                    <span className="step-label">{s.label}</span>
-                    <span className="step-hint">{s.hint}</span>
-                  </span>
+                  <span className="step-label">{s.label}</span>
                 </a>
               </li>
             ))}
