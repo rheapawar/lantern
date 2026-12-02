@@ -1,10 +1,10 @@
 // The card is worked through in four steps (sidebar). Each step has its own address, #/cards/<id>/<step>,
 // so refresh keeps your place and the browser's back button returns to the step you were on before.
 export const STEPS = [
-  { id: 'chart', label: 'Chart context', hint: 'Who the patient is and what the chart says' },
-  { id: 'tests', label: 'Suggested tests', hint: 'What to do before the visit' },
-  { id: 'plan', label: 'Interim plan', hint: 'Options and your plan' },
-  { id: 'send', label: 'Who else & send', hint: 'Fit, missing info, team, send' },
+  { id: 'chart', label: 'Chart Context' },
+  { id: 'tests', label: 'Suggested Tests' },
+  { id: 'plan', label: 'Interim Plan' },
+  { id: 'send', label: 'Routing & Send' },
 ] as const
 
 export type StepId = (typeof STEPS)[number]['id']
