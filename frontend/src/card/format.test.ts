@@ -105,3 +105,20 @@ describe('labelledLines', () => {
     expect(labelledLines('Seen today.\nBP at 10:30 was 150/90.')).toBeNull()
   })
 })
+
+describe('warningText', () => {
+  it('rewords a skipped usual test with its name', async () => {
+    const { warningText } = await import('./format')
+    const tests = [{ id: 'ambulatory_monitor', name: 'Holter / event monitor' }, { id: 'cbc', name: 'Complete blood count' }]
+    expect(warningText("test 'ambulatory_monitor' is not done but left unticked", tests))
+      .toBe('Model suggested skipping: Holter / event monitor. Usually performed first and still undone.')
+    expect(warningText("test 'cbc' is out of date but left unticked", tests))
+      .toBe('Model suggested skipping: Complete blood count. Usually performed first and last result out of date.')
+  })
+
+  it('shows anything else as written', async () => {
+    const { warningText } = await import('./format')
+    const w = "checklist flag 'x' fired but is not in urgency_flags (the card shows it anyway)"
+    expect(warningText(w, [])).toBe(w)
+  })
+})

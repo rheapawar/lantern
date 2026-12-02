@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react'
 import type { CardView, ChartFact, SpecialistInput } from '../api/schema'
 import { Source } from './Source'
-import { TEST_STATUS_LABEL, formatValue, missingPart, partName } from './format'
+import { TEST_STATUS_LABEL, formatValue, missingPart, partName, warningText } from './format'
 
 function Suggest({ children }: { children: ReactNode }) {
   return <span className="suggest"><span className="suggest-k">Model</span> {children}</span>
@@ -205,7 +205,7 @@ export function Notes({ view, verified }: { view: CardView; verified: boolean })
       {warnings.length > 0 && (
         <div className="warnings">
           <h3 className="sub-h">Verifier warnings</h3>
-          <ul>{warnings.map((w, i) => <li key={i}><span aria-hidden="true">!</span> {w}</li>)}</ul>
+          <ul>{warnings.map((w, i) => <li key={i}><span aria-hidden="true">!</span> {warningText(w, card.tests)}</li>)}</ul>
         </div>
       )}
       {hints.length > 0 && (

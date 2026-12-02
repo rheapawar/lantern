@@ -132,3 +132,14 @@ export function labelledLines(note: string): [string, string][] | null {
   const parts = lines.map((l) => LABELLED.exec(l))
   return parts.every(Boolean) ? parts.map((m) => [m![1], m![2]] as [string, string]) : null
 }
+
+// Verifier warnings are machine-worded (kept stable for the scorecard and tests); the screen rewords the ones
+// a specialist acts on, using the test's own name from the card. Anything unrecognised shows as written.
+const SKIPPED_TEST = /^test '([^']+)' is (not done|out of date) but left unticked$/
+export function warningText(w: string, tests: { id: string; name: string }[]): string {
+  const m = SKIPPED_TEST.exec(w)
+  if (!m) return w
+  const name = tests.find((t) => t.id === m[1])?.name ?? m[1]
+  const why = m[2] === 'not done' ? 'still undone' : 'last result out of date'
+  return `Model suggested skipping: ${name}. Usually performed first and ${why}.`
+}
