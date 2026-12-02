@@ -251,6 +251,14 @@
               }
             ]
           },
+          "profile_facts": {
+            "description": "chart fact ids to show as the patient's general profile, in order (config/fhir_map.yaml profile_facts); display only",
+            "items": {
+              "type": "string"
+            },
+            "title": "Profile Facts",
+            "type": "array"
+          },
           "received_at": {
             "format": "date-time",
             "title": "Received At",

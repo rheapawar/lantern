@@ -174,6 +174,12 @@ class PathwayFile(unittest.TestCase):
                 self.assertEqual(set(self.p[section]) - set(FHIR_MAP[section]), set(), "missing from fhir_map")
                 self.assertEqual(set(FHIR_MAP[section]) - set(self.p[section]), set(), "in fhir_map but unused")
 
+    def test_profile_facts_are_known_facts(self):
+        prof = FHIR_MAP.get("profile_facts", [])
+        self.assertTrue(prof)
+        self.assertEqual([f for f in prof if f not in FHIR_MAP["facts"]], [])
+        self.assertEqual(len(prof), len(set(prof)))
+
     def test_fhir_map_lookup_kinds(self):
         for section in ("tests", "facts"):
             for k, v in FHIR_MAP[section].items():

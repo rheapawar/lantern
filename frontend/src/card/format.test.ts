@@ -86,3 +86,22 @@ describe('multi-part tests', () => {
     expect(partName(null)).toBeNull()
   })
 })
+
+describe('labelledLines', () => {
+  it('splits a labelled note into label + text', async () => {
+    const { labelledLines } = await import('./format')
+    const note = 'Patient: 80 year old man.\nBackground: Asthma on fluticasone.\nQuestion: Arrhythmia?\nDone so far: BP 124/85, HR 77.'
+    expect(labelledLines(note)).toEqual([
+      ['Patient', '80 year old man.'], ['Background', 'Asthma on fluticasone.'],
+      ['Question', 'Arrhythmia?'], ['Done so far', 'BP 124/85, HR 77.'],
+    ])
+  })
+
+  it('leaves ordinary paragraphs alone', async () => {
+    const { labelledLines } = await import('./format')
+    expect(labelledLines('60 year old woman with hyperlipidemia. Two weeks of breathlessness.')).toBeNull()
+    expect(labelledLines('Patient: one line only')).toBeNull()
+    // a time like "BP at 10:30" on an unlabelled line keeps it a paragraph
+    expect(labelledLines('Seen today.\nBP at 10:30 was 150/90.')).toBeNull()
+  })
+})

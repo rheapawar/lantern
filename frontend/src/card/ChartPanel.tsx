@@ -53,13 +53,35 @@ interface Props {
   chart: ChartFact[]
   chartGroups: Card['chart_groups']
   citedIds: Set<string>
+  profileIds?: string[]
 }
 
-export function ChartPanel({ caseId, chart, chartGroups, citedIds }: Props) {
-  const pathway = pathwayGroups(chart, chartGroups)
+// Left: the patient's general profile (config/fhir_map.yaml profile_facts, in that order).
+function Profile({ caseId, facts, citedIds }: { caseId: string; facts: ChartFact[]; citedIds: Set<string> }) {
+  const found = facts.filter((f) => f.found)
+  const missing = facts.filter((f) => !f.found)
   return (
+    <section className="panel profile-panel" aria-labelledby="profile-h">
+      <h2 id="profile-h" className="panel-h">Patient profile</h2>
+      <FactList caseId={caseId} facts={found} citedIds={citedIds} />
+      {missing.length > 0 && (
+        <p className="group-missing"><span className="qlabel">Not in the chart</span> {missing.map(missingLabel).join('; ')}</p>
+      )}
+    </section>
+  )
+}
+
+export function ChartPanel({ caseId, chart, chartGroups, citedIds, profileIds = [] }: Props) {
+  const byId = new Map(chart.map((f) => [f.id, f]))
+  const profile = profileIds.map((id) => byId.get(id)).filter((f): f is ChartFact => f !== undefined)
+  const inProfile = new Set(profile.map((f) => f.id))
+  // pathway groups keep every fact they name (age matters to stroke risk); only "other" drops profile facts
+  const grouped = new Set((chartGroups ?? []).map((g) => g.group))
+  const rest = chart.filter((f) => !inProfile.has(f.id) || (f.group != null && grouped.has(f.group)))
+  const pathway = pathwayGroups(rest, chartGroups)
+  const facts = (
     <section className="panel" aria-labelledby="chart-h">
-      <h2 id="chart-h" className="panel-h">Chart facts</h2>
+      <h2 id="chart-h" className="panel-h">{profile.length > 0 ? 'For this referral' : 'Chart facts'}</h2>
       <p className="panel-hint">Hover or tab to a value to see its source. Newest first.</p>
 
       {pathway ? (
@@ -89,6 +111,13 @@ export function ChartPanel({ caseId, chart, chartGroups, citedIds }: Props) {
         <LegacyGroups caseId={caseId} chart={chart} citedIds={citedIds} />
       )}
     </section>
+  )
+  if (profile.length === 0) return facts
+  return (
+    <div className="chart-split">
+      <Profile caseId={caseId} facts={profile} citedIds={citedIds} />
+      {facts}
+    </div>
   )
 }
 

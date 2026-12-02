@@ -158,6 +158,8 @@ class CardView(_M):
     owner: Optional[UserRef] = None
     requested_specialist: Optional[UserRef] = None
     referred_by: Optional[UserRef] = Field(None, description="the PCP who submitted it (None for imported cases)")
+    profile_facts: list[str] = Field(default_factory=list, description="chart fact ids to show as the patient's "
+                                     "general profile, in order (config/fhir_map.yaml profile_facts); display only")
     tags: list[Tag] = Field(default_factory=list)
     tag_suggestions: list[TagSuggestion] = Field(default_factory=list)
     specialist: SpecialistInput

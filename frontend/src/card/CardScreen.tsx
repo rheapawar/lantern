@@ -1,12 +1,13 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { api, ApiError } from '../api/client'
 import type { CardView, SpecialistInput } from '../api/schema'
 import { track } from '../events'
 import { STATE_LABEL, ageSex, daysLabel, statusLabel } from '../queue/format'
 import { StatusChip } from '../ui/badges'
-import { CardTop } from './CardTop'
+import { CardTop, MiniBar } from './CardTop'
 import { ChartPanel } from './ChartPanel'
-import { PlanPanel } from './PlanPanel'
+import { Fit, Notes, Options, PlanBox, Tests } from './PlanPanel'
+import { STEPS, stepHref, type StepId } from './steps'
 import { Collab } from './Collab'
 import { SendPanel } from './SendPanel'
 import { diffInput, isEmptyPatch } from './suggest'
@@ -22,7 +23,7 @@ const OUTCOME_LABEL = {
   request_info: 'Asked the PCP for information',
 } as const
 
-export function CardScreen({ id, meId }: { id: string; meId: string }) {
+export function CardScreen({ id, meId, step }: { id: string; meId: string; step: StepId }) {
   const [load, setLoad] = useState<Load>({ kind: 'loading' })
 
   useEffect(() => {
@@ -76,6 +77,7 @@ export function CardScreen({ id, meId }: { id: string; meId: string }) {
     <LoadedCard
       key={load.view.state === 'sent' ? 'sent' : 'open'}
       meId={meId}
+      step={step}
       view={load.view}
       setView={setView}
       onLocked={onLocked}
@@ -104,6 +106,7 @@ function SaveBar({ save, retry }: { save: SaveState; retry: () => void }) {
 
 interface LoadedProps {
   meId: string
+  step: StepId
   view: CardView
   setView: (v: CardView) => void
   onLocked: () => void
@@ -137,7 +140,7 @@ function useSuggestMode(view: CardView, setView: (v: CardView) => void) {
   return { on, copy, update, note, setNote, error, busy, start, cancel, submit, changed: !isEmptyPatch(patch) }
 }
 
-function LoadedCard({ meId, view, setView, onLocked, lockedNotice }: LoadedProps) {
+function LoadedCard({ meId, step, view, setView, onLocked, lockedNotice }: LoadedProps) {
   const { card } = view
   const verified = card.status === 'verified'
   const cited = new Set(verified ? (card.cited_facts ?? []).map((f) => f.fact) : [])
@@ -148,9 +151,39 @@ function LoadedCard({ meId, view, setView, onLocked, lockedNotice }: LoadedProps
     ? { view, verified, draft: sug.copy, editable: true, update: sug.update }
     : { view, verified, draft, editable: view.can_edit, update }
   const pending = (view.suggestions ?? []).filter((x) => x.status === 'pending').length
+  const facts = new Map(card.chart.map((f) => [f.id, f]))
+
+  // The note + urgency panels sit at the top of every step. Once they scroll out of view, a slim bar sticks
+  // to the top instead; the sidebar sticks just below whatever is pinned.
+  const screen = useRef<HTMLElement>(null)
+  const top = useRef<HTMLDivElement>(null)
+  const bar = useRef<HTMLDivElement>(null)
+  const [topVisible, setTopVisible] = useState(true)
+  useEffect(() => {
+    const el = top.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    const io = new IntersectionObserver(([e]) => setTopVisible(e.isIntersecting), { threshold: 0 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  useLayoutEffect(() => {
+    const el = bar.current
+    const set = (h: number) => screen.current?.style.setProperty('--pinned-h', `${h}px`)
+    if (!el || topVisible) { set(0); return }
+    if (typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(() => set(el.offsetHeight))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [topVisible])
+  // a new step starts at its top, not wherever the last one was scrolled to
+  const firstStep = useRef(true)
+  useEffect(() => {
+    if (firstStep.current) { firstStep.current = false; return }
+    window.scrollTo({ top: 0 })
+  }, [step])
 
   return (
-    <article className={`card-screen${sug.on ? ' is-suggesting' : ''}`}>
+    <article ref={screen} className={`card-screen${sug.on ? ' is-suggesting' : ''}`}>
       <p className="crumb"><a href="#/">← Queue</a></p>
       <header className="card-head">
         <div>
@@ -191,12 +224,25 @@ function LoadedCard({ meId, view, setView, onLocked, lockedNotice }: LoadedProps
       {view.can_edit && pending > 0 && (
         <p className="banner banner-info">
           {pending === 1 ? 'A colleague suggested changes.' : `${pending} suggestions from colleagues.`}{' '}
-          <a href={`#/cards/${encodeURIComponent(card.case_id)}`} onClick={(e) => {
-            e.preventDefault()
-            document.getElementById(`suggestions-${card.case_id}`)?.scrollIntoView({ behavior: 'smooth' })
-          }}>Review below</a>
+          <a href={stepHref(card.case_id, 'send')} onClick={() => {
+            // suggestions live in the last step: go there, then bring them into view
+            window.setTimeout(() => document.getElementById(`suggestions-${card.case_id}`)
+              ?.scrollIntoView({ behavior: 'smooth' }), 50)
+          }}>Review them</a>
         </p>
       )}
+
+      <div ref={top}>
+        <CardTop {...edit} />
+      </div>
+      {/* zero-height sticky anchor: the bar floats over the content, so showing it never shifts the page */}
+      <div className="pinned" aria-hidden={topVisible}>
+        {!topVisible && (
+          <div ref={bar} className="pinned-bar">
+            <MiniBar view={view} draft={edit.draft} onTop={() => window.scrollTo({ top: 0, behavior: 'smooth' })} />
+          </div>
+        )}
+      </div>
 
       {!verified && (
         <div className="banner banner-warn" role="status">
@@ -223,22 +269,52 @@ function LoadedCard({ meId, view, setView, onLocked, lockedNotice }: LoadedProps
         </div>
       )}
 
-      <CardTop {...edit} />
+      <div className="steps-layout">
+        <nav className="step-nav" aria-label="Card steps">
+          <ol>
+            {STEPS.map((s, i) => (
+              <li key={s.id}>
+                <a href={stepHref(card.case_id, s.id)} aria-current={step === s.id ? 'step' : undefined}>
+                  <span className="step-n">{i + 1}</span>
+                  <span className="step-text">
+                    <span className="step-label">{s.label}</span>
+                    <span className="step-hint">{s.hint}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
 
-      <div className="card-cols">
-        <ChartPanel caseId={card.case_id} chart={card.chart} chartGroups={card.chart_groups} citedIds={cited} />
-        <PlanPanel {...edit} />
+        <div className="step-body" aria-label={STEPS.find((s) => s.id === step)?.label}>
+          {step === 'chart' && (
+            <ChartPanel caseId={card.case_id} chart={card.chart} chartGroups={card.chart_groups} citedIds={cited}
+              profileIds={view.profile_facts ?? []} />
+          )}
+          {step === 'tests' && <Tests {...edit} />}
+          {step === 'plan' && (
+            // options (with the chart facts each depends on) on the left; the plan box stays in view on the right
+            <div className="plan-split">
+              <Options {...edit} facts={facts} />
+              <div className="plan-box-col"><PlanBox {...edit} /></div>
+            </div>
+          )}
+          {step === 'send' && (
+            <>
+              <Fit {...edit} />
+              <Notes view={view} verified={verified} />
+              <Collab
+                meId={meId}
+                view={view}
+                setView={setView}
+                beforeDecide={flush}
+                afterDecide={(v) => replace(v.specialist)}
+              />
+              {view.can_edit && !sug.on && <SendPanel view={view} draft={draft} flush={flush} setView={setView} />}
+            </>
+          )}
+        </div>
       </div>
-
-      {view.can_edit && !sug.on && <SendPanel view={view} draft={draft} flush={flush} setView={setView} />}
-
-      <Collab
-        meId={meId}
-        view={view}
-        setView={setView}
-        beforeDecide={flush}
-        afterDecide={(v) => replace(v.specialist)}
-      />
     </article>
   )
 }

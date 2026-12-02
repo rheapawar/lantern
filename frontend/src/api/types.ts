@@ -468,6 +468,11 @@ export interface components {
             my_relation: "owner" | "tagged" | "none";
             owner?: components["schemas"]["UserRef"] | null;
             /**
+             * Profile Facts
+             * @description chart fact ids to show as the patient's general profile, in order (config/fhir_map.yaml profile_facts); display only
+             */
+            profile_facts?: string[];
+            /**
              * Received At
              * Format: date-time
              */

@@ -1,4 +1,4 @@
-.card-screen { display: grid; gap: 20px; }
+.card-screen { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }   /* long content never widens the page */
 .crumb { margin: 0; font-size: 14px; }
 .crumb a { text-decoration: none; }
 .muted { color: var(--muted); }
@@ -33,12 +33,20 @@
   background: var(--surface-2); border: 1px solid var(--line); color: var(--muted);
 }
 
-/* ---------- top ---------- */
+/* ---------- top of every step: PCP note beside urgency ---------- */
 .card-top { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; align-items: start; }
 .pcp-note {
   margin: 0; font-family: var(--serif); font-size: 21px; line-height: 1.45; color: #2a221d;
   white-space: pre-wrap; border-left: 3px solid var(--accent-soft); padding-left: 16px;
 }
+/* labelled notes ("Patient: ...") : label column, text aligned beside it */
+.pcp-note-labelled { white-space: normal; display: grid; gap: 10px; }
+.pcp-line { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 4px 14px; align-items: baseline; }
+.pcp-line dt {
+  font-family: var(--sans); font-size: 11px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--accent);
+}
+.pcp-line dd { margin: 0; }
 .urgency-panel { border-top: 4px solid var(--line); }
 .tierline-emergent { border-top-color: var(--emergent); }
 .tierline-urgent { border-top-color: var(--urgent); }
@@ -52,6 +60,68 @@
 .urg-final { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
 .urg-final .tier { font-size: 14px; padding: 5px 12px; }
 .urg-setby { font-size: 13px; color: var(--muted); }
+.urg-confirm.is-flash { animation: flash 1.2s ease-out; border-radius: 6px; }
+@keyframes flash { 0% { box-shadow: 0 0 0 3px var(--focus); } 100% { box-shadow: 0 0 0 3px transparent; } }
+
+/* ---------- slim bar once the panels have scrolled away ---------- */
+.pinned { position: sticky; top: 0; z-index: 5; height: 0; margin: -10px 0; min-width: 0; }
+.pinned-bar { position: absolute; top: 0; left: 0; right: 0; }
+.minibar {
+  overflow: hidden;
+  background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--line);
+  border-radius: 8px; padding: 8px 14px; box-shadow: 0 8px 14px -12px rgba(31, 26, 23, 0.45);
+}
+.minibar.tierline-emergent { border-left-color: var(--emergent); }
+.minibar.tierline-urgent { border-left-color: var(--urgent); }
+.minibar.tierline-soon { border-left-color: var(--soon); }
+.minibar.tierline-routine { border-left-color: var(--routine); }
+.minibar-row { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.minibar-row .tier { font-size: 12px; padding: 2px 8px; flex: none; }
+.er-pill {
+  flex: none; padding: 2px 8px; border-radius: 6px; font-weight: 600; font-size: 11px;
+  background: var(--emergent-bg); color: var(--emergent); border: 1px solid var(--emergent);
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+.minibar-confirm { flex: none; font-size: 12px; color: var(--muted); }
+.minibar-note {
+  flex: 1; min-width: 0; font-family: var(--serif); font-size: 16px; color: #2a221d;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.minibar-full { margin-top: 8px; max-height: 40vh; overflow-y: auto; }
+.minibar-full .pcp-note { font-size: 17px; }
+.link-btn {
+  flex: none; border: 0; background: none; padding: 0; font: inherit; font-size: 12px; color: var(--accent);
+  text-decoration: underline; cursor: pointer;
+}
+
+/* ---------- chart context: profile | facts for this referral ---------- */
+.chart-split { display: grid; grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.4fr); gap: 20px; align-items: start; }
+.profile-panel { position: sticky; top: calc(var(--pinned-h, 0px) + 12px); }
+
+.plan-split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, 1fr); gap: 20px; align-items: start; }
+.plan-box-col { position: sticky; top: calc(var(--pinned-h, 0px) + 12px); }
+.plan-box-col .plan-box { min-height: 260px; }
+
+/* ---------- steps: sidebar + the chosen step ---------- */
+.steps-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px; align-items: start; }
+.step-nav { position: sticky; top: calc(var(--pinned-h, 0px) + 12px); }
+.step-nav ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.step-nav a {
+  display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 8px;
+  text-decoration: none; color: var(--fg); border: 1px solid transparent;
+}
+.step-nav a:hover { background: var(--surface); }
+.step-nav a[aria-current='step'] { background: var(--surface); border-color: var(--line); box-shadow: inset 3px 0 0 var(--accent); }
+.step-n {
+  flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 12px; font-weight: 600; background: var(--surface-2); border: 1px solid var(--line); color: var(--muted);
+}
+.step-nav a[aria-current='step'] .step-n { background: var(--accent); border-color: var(--accent); color: #fff; }
+.step-text { display: grid; gap: 1px; }
+.step-label { font-size: 14px; font-weight: 500; }
+.step-hint { font-size: 11px; color: var(--muted); line-height: 1.3; }
+.step-body { display: grid; gap: 20px; min-width: 0; }
+
 .urg-facts { display: grid; grid-template-columns: 130px 1fr; gap: 6px 12px; margin: 0; font-size: 14px; }
 .urg-facts dt { color: var(--muted); font-size: 13px; }
 .urg-facts dd { margin: 0; }
@@ -242,3 +312,16 @@ p.model-why { margin: 10px 0 0; }
 .send-review { border: 1px solid var(--accent); border-radius: 8px; padding: 6px 16px 14px; background: #fffaf3; }
 .send-lock { font-size: 13px; }
 .pre { white-space: pre-wrap; }
+
+@media (max-width: 860px) {
+  .steps-layout { grid-template-columns: minmax(0, 1fr); }
+  .chart-split { grid-template-columns: minmax(0, 1fr); }
+  .profile-panel { position: static; }
+  .plan-split { grid-template-columns: minmax(0, 1fr); }
+  .plan-box-col { position: static; }
+  .step-nav { position: static; }
+  .step-nav ol { grid-auto-flow: column; grid-auto-columns: minmax(120px, 1fr); overflow-x: auto; }
+  .step-hint { display: none; }
+  .minibar-note, .minibar-confirm { display: none; }  /* phones: tier + ER + show note only */
+  .pcp-line { grid-template-columns: 1fr; }
+}

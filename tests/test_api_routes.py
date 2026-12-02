@@ -69,6 +69,10 @@ class Api(StoreMixin, unittest.TestCase):
         for origin in ("https://evil.example.com", "http://localhost.evil.com", "https://localhost:5173"):
             self.assertEqual(preflight(origin), 400, origin)
 
+    def test_card_view_carries_the_profile_list_from_config(self):
+        v = self.c.get("/cards/x2", headers=H("dr-okafor")).json()
+        self.assertEqual(v["profile_facts"][:2], ["age", "sex"])
+
     def test_auth(self):
         self.assertEqual(self.c.get("/me").status_code, 401)
         self.assertEqual(self.c.get("/me", headers=H("nobody")).status_code, 401)

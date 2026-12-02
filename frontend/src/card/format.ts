@@ -122,3 +122,13 @@ export function pathwayGroups(
   const other = split(chart.filter((f) => !f.group || !known.has(f.group)))
   return { groups, other }
 }
+
+// A note written as labelled lines ("Patient: 80 year old man." / "Background: ...") -> [[label, text], ...];
+// null for an ordinary paragraph (or a single line), which is shown as written.
+const LABELLED = /^([A-Z][A-Za-z /&-]{1,30}):\s+(.+)$/
+export function labelledLines(note: string): [string, string][] | null {
+  const lines = note.trim().split(/\n+/).map((l) => l.trim()).filter(Boolean)
+  if (lines.length < 2) return null
+  const parts = lines.map((l) => LABELLED.exec(l))
+  return parts.every(Boolean) ? parts.map((m) => [m![1], m![2]] as [string, string]) : null
+}

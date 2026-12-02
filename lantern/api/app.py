@@ -12,6 +12,7 @@ live here, in one place - the table in lantern/api/README.md is the spec:
   tagged:      read, comment, suggest
   anyone else: queue rows only (no card detail)
 """
+import functools
 import os
 import re
 import uuid
@@ -29,6 +30,7 @@ from lantern.api.models import (API_VERSION, AssignIn, CardView, Comment, Commen
                                 User, UserRef)
 from lantern.api.store import InMemoryStore, now
 from lantern.card import SpecialistInput
+from lantern.cases import ROOT
 
 
 @asynccontextmanager
@@ -201,9 +203,18 @@ def in_state(rec, state):
     return True                                     # 'any'
 
 
+@functools.lru_cache(maxsize=1)
+def profile_facts() -> list[str]:
+    """The 'general profile' fact ids from config/fhir_map.yaml (display only)."""
+    from lantern.chart import load_map
+    m = load_map(os.path.join(ROOT, "config", "fhir_map.yaml"))
+    return [f for f in m.get("profile_facts", []) if f in m["facts"]]
+
+
 def view(rec, user):
     """The CardView the screen gets. Copies and converts only (ids -> UserRefs); no decisions."""
     return CardView(
+        profile_facts=profile_facts(),
         card=rec.card, state=rec.state, received_at=rec.received_at, days_waiting=days_waiting(rec),
         owner=ref(rec.owner), requested_specialist=ref(rec.requested), referred_by=ref(rec.referred_by),
         tags=[Tag(user=ref(t["user"]), by=ref(t["by"]), at=t["at"], note=t.get("note")) for t in rec.tags],

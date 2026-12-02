@@ -1,7 +1,9 @@
+import { useState } from 'react'
 import type { CardView, SpecialistInput, Tier } from '../api/schema'
 import { TierBadge } from '../ui/badges'
 import { TIER_LABEL } from '../queue/format'
 import { Source } from './Source'
+import { labelledLines } from './format'
 
 const TIERS: Tier[] = ['emergent', 'urgent', 'soon', 'routine']
 const rank = (t: Tier) => TIERS.indexOf(t)
@@ -71,7 +73,26 @@ function ConfirmUrgency({ view, draft, editable, update }: Props) {
   )
 }
 
-// PCP note in their own words, then the urgency decision and where it came from.
+// Some notes are written in labelled lines ("Patient: ...", "Background: ..."). Those show as a label column
+// with the text aligned beside it; anything else stays the PCP's own paragraph. Wording is never changed.
+export function NoteText({ note, id }: { note: string; id?: string }) {
+  const parts = labelledLines(note)
+  if (parts) {
+    return (
+      <dl id={id} className="pcp-note pcp-note-labelled">
+        {parts.map(([label, text], i) => (
+          <div key={i} className="pcp-line">
+            <dt>{label}</dt>
+            <dd>{text}</dd>
+          </div>
+        ))}
+      </dl>
+    )
+  }
+  return <blockquote id={id} className="pcp-note">{note.trim()}</blockquote>
+}
+
+// Top of every step: the PCP's note in their own words beside the urgency decision and where it came from.
 export function CardTop(props: Props) {
   const { view, verified } = props
   const { card } = view
@@ -81,7 +102,7 @@ export function CardTop(props: Props) {
     <div className="card-top">
       <section className="panel note-panel" aria-labelledby="note-h">
         <h2 id="note-h" className="panel-h">The PCP’s note</h2>
-        <blockquote className="pcp-note">{card.note.trim()}</blockquote>
+        <NoteText note={card.note} />
         <p className="panel-foot">
           Referred {card.referral_date}
           {view.referred_by && <> by {view.referred_by.name}</>}
@@ -118,7 +139,7 @@ export function CardTop(props: Props) {
           <dt>{verified ? 'Model’s reason' : 'Reason'}</dt>
           <dd>{u.reason}</dd>
           <dt>Specialist</dt>
-          <dd><ConfirmUrgency {...props} /></dd>
+          <dd id={`confirm-${card.case_id}`} className="urg-confirm"><ConfirmUrgency {...props} /></dd>
         </dl>
 
         {u.checklist_flags && u.checklist_flags.length > 0 && (
@@ -135,6 +156,32 @@ export function CardTop(props: Props) {
           </div>
         )}
       </section>
+    </div>
+  )
+}
+
+// Once the panels above scroll away, a slim bar keeps the essentials in view: tier, ER warning, the
+// specialist's confirmed urgency and the start of the note, which opens in full on request.
+export function MiniBar({ view, draft, onTop }: { view: CardView; draft: SpecialistInput; onTop: () => void }) {
+  const { card } = view
+  const u = card.urgency
+  const [open, setOpen] = useState(false)
+  const first = card.note.trim().replace(/\s+/g, ' ')
+  return (
+    <div className={`minibar tierline-${u.final}`} role="region" aria-label="Note and urgency">
+      <div className="minibar-row">
+        <TierBadge tier={u.final} />
+        {u.advise_er && <span className="er-pill"><span aria-hidden="true">⚠</span> Advise ER now</span>}
+        <span className="minibar-confirm">
+          {draft.urgency_confirmed ? <>Confirmed <strong>{TIER_LABEL[draft.urgency_confirmed]}</strong></> : 'Urgency not confirmed'}
+        </span>
+        <span className="minibar-note" title={first}>“{first}”</span>
+        <button type="button" className="link-btn" aria-expanded={open} onClick={() => setOpen(!open)}>
+          {open ? 'Hide note' : 'Show note'}
+        </button>
+        <button type="button" className="link-btn" onClick={onTop}>Top</button>
+      </div>
+      {open && <div className="minibar-full"><NoteText note={card.note} /></div>}
     </div>
   )
 }

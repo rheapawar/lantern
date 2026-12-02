@@ -25,7 +25,7 @@ function toggle(order: string[], selected: string[], id: string): string[] {
   return order.filter((x) => set.has(x))
 }
 
-function Tests({ view, verified, draft, editable, update }: EditProps) {
+export function Tests({ view, verified, draft, editable, update }: EditProps) {
   const { card } = view
   const order = card.tests.map((t) => t.id)
   const selected = draft.selected_tests ?? []
@@ -76,7 +76,7 @@ function Tests({ view, verified, draft, editable, update }: EditProps) {
   )
 }
 
-function Options({ view, verified, draft, editable, update, facts }: EditProps & { facts: Map<string, ChartFact> }) {
+export function Options({ view, verified, draft, editable, update, facts }: EditProps & { facts: Map<string, ChartFact> }) {
   const { card } = view
   const order = card.options.map((o) => o.id)
   const chosen = draft.selected_options ?? []
@@ -134,7 +134,7 @@ function Options({ view, verified, draft, editable, update, facts }: EditProps &
   )
 }
 
-function PlanBox({ draft, editable, update }: EditProps) {
+export function PlanBox({ draft, editable, update }: EditProps) {
   return (
     <section className="panel" aria-labelledby="plan-h">
       <h2 id="plan-h" className="panel-h">Interim plan</h2>
@@ -152,7 +152,7 @@ function PlanBox({ draft, editable, update }: EditProps) {
   )
 }
 
-function Fit({ view, verified, draft, editable, update }: EditProps) {
+export function Fit({ view, verified, draft, editable, update }: EditProps) {
   const { fit } = view.card
   const chosen = draft.chosen_fit
   return (
@@ -194,7 +194,7 @@ function Fit({ view, verified, draft, editable, update }: EditProps) {
   )
 }
 
-function Notes({ view, verified }: { view: CardView; verified: boolean }) {
+export function Notes({ view, verified }: { view: CardView; verified: boolean }) {
   const { card } = view
   const hints = card.hints ?? []
   const missing = verified ? card.missing_info ?? [] : []

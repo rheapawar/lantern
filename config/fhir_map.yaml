@@ -42,6 +42,11 @@ tests:
   stress_test: {procedure_sct: ["76746007"]}
   ccta: {}   # coronary CT angiography - not recorded in Synthea, so never shows as done
 
+# The card's "Chart context" step shows these on the left as the patient's general profile (who they are,
+# vitals, lifestyle), in this order; everything else from the chart goes on the right, grouped by the pathway.
+# Display only - nothing here changes urgency, tests or options. Ids must be in `facts` below.
+profile_facts: [age, sex, smoking, alcohol_use, obesity, weight, systolic_bp, diastolic_bp, heart_rate, family_history]
+
 # Where to find each fact. The pathway uses these ids in decision_facts and in threshold rules (chart_obs).
 facts:
   age: {age: true}
