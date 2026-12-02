@@ -84,7 +84,7 @@ export function Options({ view, verified, draft, editable, update, facts }: Edit
   return (
     <section className="panel" aria-labelledby="opts-h">
       <h2 id="opts-h" className="panel-h">Interim options</h2>
-      <p className="panel-hint">Never pre-ticked. The specialist decides.</p>
+      <p className="panel-hint">Recommended interim choices</p>
       <ul className="checklist">
         {card.options.map((o) => {
           const relevant = verified && o.relevant === true
@@ -138,7 +138,6 @@ export function PlanBox({ draft, editable, update }: EditProps) {
   return (
     <section className="panel" aria-labelledby="plan-h">
       <h2 id="plan-h" className="panel-h">Interim plan</h2>
-      <p className="panel-hint">Written by the specialist. Lantern never drafts this.</p>
       <textarea
         className="plan-box"
         aria-labelledby="plan-h"
