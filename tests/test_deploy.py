@@ -53,6 +53,16 @@ class ModelCallFailureIsVisible(unittest.TestCase):
         self.assertEqual(call_failure([{"n": 1, "check": {"errors": ["bad ref"]}}]), [])
 
 
+class PastedKeyWhitespace(unittest.TestCase):
+    """A key pasted with a trailing newline/space made every call fail as 'APIConnectionError' on Railway."""
+
+    def test_key_is_trimmed(self):
+        from lantern.llm import OpenAIProvider
+        with mock.patch.dict(os.environ, {"OPENAI_API_KEY": "  sk-test-123\n"}):
+            p = OpenAIProvider({"model": "m", "timeout_seconds": 5})
+        self.assertEqual(p.client.api_key, "sk-test-123")
+
+
 class UsersFromSecret(unittest.TestCase):
     def tearDown(self):
         auth.users.cache_clear()

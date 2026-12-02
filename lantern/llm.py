@@ -207,9 +207,11 @@ class OpenAIProvider:
             from dotenv import load_dotenv
             from openai import OpenAI
             load_dotenv(os.path.join(ROOT, ".env"))
-            if not os.environ.get("OPENAI_API_KEY"):
+            key = (os.environ.get("OPENAI_API_KEY") or "").strip()   # a pasted key often ends in a space/newline,
+            if not key:                                              # which the client reports as "Connection error"
                 raise RuntimeError("No OPENAI_API_KEY - add it to .env (see .env.example)")
-            client = OpenAI(max_retries=0, timeout=cfg.get("timeout_seconds", 600))   # retries are ours, below
+            client = OpenAI(api_key=key, max_retries=0,
+                            timeout=cfg.get("timeout_seconds", 600))   # retries are ours, below
         self.client = client
 
     def call(self, request, feedback=None):
