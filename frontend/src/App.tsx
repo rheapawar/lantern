@@ -4,16 +4,19 @@ import type { User } from './api/schema'
 import { AccountControl, SignInScreen, useAuth } from './auth'
 import { API_MODE } from './config'
 import { CardScreen } from './card/CardScreen'
+import { FIRST_STEP, isStep, type StepId } from './card/steps'
 import { PcpHome } from './pcp/PcpHome'
 import { QueueScreen } from './queue/QueueScreen'
 
 // Tiny hash router: #/ (queue) and #/cards/:id. Hash keeps it working on any static host.
-type Route = { name: 'queue' } | { name: 'card'; id: string } | { name: 'internal' }
+type Route = { name: 'queue' } | { name: 'card'; id: string; step: StepId } | { name: 'internal' }
 
 function parse(hash: string): Route {
   if (hash === '#/internal') return { name: 'internal' }
-  const m = /^#\/cards\/(.+)$/.exec(hash)
-  return m ? { name: 'card', id: decodeURIComponent(m[1]) } : { name: 'queue' }
+  // #/cards/<id> or #/cards/<id>/<step>; the id is percent-encoded, so it never contains a '/'
+  const m = /^#\/cards\/([^/]+)(?:\/([a-z]+))?$/.exec(hash)
+  if (!m) return { name: 'queue' }
+  return { name: 'card', id: decodeURIComponent(m[1]), step: isStep(m[2]) ? m[2] : FIRST_STEP }
 }
 
 function useRoute(): Route {
@@ -92,7 +95,8 @@ export default function App() {
         {!needSignIn && user && user.role === 'pcp' && <PcpHome me={user} />}
         {!needSignIn && user && user.role !== 'pcp' && route.name === 'queue' && <QueueScreen key={user.id} me={user} />}
         {!needSignIn && user && user.role !== 'pcp' && route.name === 'card' && (
-          <CardScreen key={`${user.id}|${route.id}`} id={route.id} meId={user.id} />
+          // the key leaves out the step: changing step must not reload the card
+          <CardScreen key={`${user.id}|${route.id}`} id={route.id} meId={user.id} step={route.step} />
         )}
         {!needSignIn && user && user.role !== 'pcp' && route.name === 'internal' && (
           <Suspense fallback={<p className="muted">Loading…</p>}><InternalPage /></Suspense>

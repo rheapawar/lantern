@@ -82,7 +82,7 @@ export function ChartPanel({ caseId, chart, chartGroups, citedIds, profileIds = 
   const facts = (
     <section className="panel" aria-labelledby="chart-h">
       <h2 id="chart-h" className="panel-h">{profile.length > 0 ? 'For this referral' : 'Chart facts'}</h2>
-      <p className="panel-hint">Hover or tab to a value to see its source. Newest first.</p>
+      <p className="panel-hint">Hover or tab to a value to see its source. Sorted by recency</p>
 
       {pathway ? (
         <>
