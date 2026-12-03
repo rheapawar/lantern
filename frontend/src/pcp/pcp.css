@@ -1,12 +1,13 @@
-.pcp { display: grid; gap: 16px; max-width: 860px; }
+.pcp { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 860px; }
 .pcp .tabs { margin-bottom: 0; }
-.pcp-form { display: grid; gap: 14px; }
+.pcp-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }   /* a long option never widens the form */
 .pcp-field { display: grid; gap: 4px; font-size: 14px; min-width: 0; }
 .pcp-field label { font-weight: 500; }
 .pcp-field select {
-  background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 7px 8px; max-width: 100%;
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 7px 8px;
+  width: 100%; min-width: 0; text-overflow: ellipsis;
 }
-.pcp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.pcp-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
 .pcp-patient { margin: 2px 0 0; font-size: 13px; }
 .pcp-count { margin: 0; font-size: 12px; color: var(--muted); }
 .pcp-count.is-bad { color: var(--warn); }
@@ -23,4 +24,4 @@
 .pcp-reply { border-left: 3px solid var(--accent); padding: 4px 0 2px 12px; background: #fffaf3; border-radius: 0 6px 6px 0; }
 .pcp-reply-head { margin: 0 0 6px; font-size: 14px; }
 .pcp-question { margin: 0 0 6px; font-family: var(--serif); font-size: 18px; }
-@media (max-width: 640px) { .pcp-row { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .pcp-row { grid-template-columns: minmax(0, 1fr); } }
